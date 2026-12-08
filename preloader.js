@@ -1,5 +1,5 @@
-// Заставка «Матрица»: слэш → код с числом 2331 → LEADEX → слово осыпается пикселями.
-// Первый заход — 4,7 с, повторный — 2,5 с (числа в строке «const T», мс). Сайт грузится под ней.
+// Заставка «Матрица»: слэш → код с числом 2331 → /LEADEX → слово осыпается пикселями.
+// Первый заход — 7,5 с, повторный (без кода) — 5 с (числа в строке «const T», мс). Сайт грузится под ней.
 (function () {
   const get = (s, k) => { try { return s.getItem(k); } catch (e) { return null; } };
   const nav = (performance.getEntriesByType('navigation')[0] || {}).type;
@@ -16,39 +16,44 @@
   cv.width = W * D; cv.height = H * D; c.scale(D, D);
 
   // время, мс
-  const T = again ? { rain: 0, word: 0, lock: 1100, fall: 1450, end: 2500 } : { rain: 500, word: 1800, lock: 3100, fall: 3500, end: 4700 };
+  const T = again ? { rain: 0, word: 1500, lock: 3000, fall: 3600, end: 5000 } : { rain: 1000, word: 3100, lock: 5000, fall: 5700, end: 7500 };
   const clamp = (v) => Math.max(0, Math.min(1, v)), out = (k) => 1 - Math.pow(1 - k, 3);
   const MONO = "'JetBrains Mono',Menlo,Consolas,monospace", AB = '0123456789{}<>/=;:+*$#ABCDEFLX', rnd = (s) => s[Math.random() * s.length | 0];
   const FS = W < 600 ? 14 : 16, cols = Array.from({ length: Math.ceil(W / FS / 1.15) }, (_, i) => {
     const n = Math.ceil(H / FS) + 6; let s = '';
     while (s.length < n) s += Math.random() < 0.16 ? '2331' : rnd(AB);
-    return { x: i * FS * 1.15, y: -Math.random() * H * 0.7, v: 350 + Math.random() * 500, s };
+    return { x: i * FS * 1.15, y: -Math.random() * H * 0.7, v: 220 + Math.random() * 330, s };
   });
   const TAGS = ['build_id: 2331', 'v.2331', 'port 2331', '<site id="2331">', 'leads += 2331', 'GET /2331 200'].map((t, i) => ({
-    t, x: (W < 600 ? 0.06 : 0.08 + (i % 3) * 0.3) * W + (W < 600 ? (i % 2) * W * 0.36 : 0), y: H * [0.14, 0.24, 0.17, 0.8, 0.87, 0.77][i], at: T.rain + 120 + i * 110
+    t, x: (W < 600 ? 0.06 : 0.08 + (i % 3) * 0.3) * W + (W < 600 ? (i % 2) * W * 0.36 : 0), y: H * [0.14, 0.24, 0.17, 0.8, 0.87, 0.77][i], at: T.rain + 150 + i * 200
   }));
-  const WORD = 'LEADEX', FW = Math.min(W / 6.2, 150), wordFont = `800 ${FW}px 'Manrope','Inter',system-ui,sans-serif`, step = FW * 0.82, x0 = W / 2 - step * 2.5;
+  const WORD = 'LEADEX', FW = Math.min(W / 6.6, 150), wordFont = `800 ${FW}px 'Manrope','Inter',system-ui,sans-serif`, step = FW * 0.82, x0 = W / 2 - step * 2, SX = W / 2 - step * 2.9, SH = FW * 0.95; // SX, SH — место и высота слэша перед словом
   let bits = null, mixAt = -1, mix = [];
 
+  function slash(g, x, y, h) {
+    g.save(); g.translate(x, y); g.scale(h / 20, h / 20); g.fillStyle = '#C8F23B';
+    g.beginPath(); g.moveTo(-6, 10); g.lineTo(2, -10); g.lineTo(6, -10); g.lineTo(-2, 10); g.fill(); g.restore();
+  }
   function word(now) {
     c.font = wordFont; c.textAlign = 'center'; c.textBaseline = 'middle';
-    if (now - mixAt > 75) { mixAt = now; mix = Array.from(WORD, () => rnd(AB)); } // буквы меняются спокойно, не каждый кадр
+    if (now - mixAt > 110) { mixAt = now; mix = Array.from(WORD, () => rnd(AB)); } // буквы меняются спокойно, не каждый кадр
     for (let i = 0; i < 6; i++) {
       const lock = T.word + (T.lock - T.word) * (i + 1) / 6, ok = now >= lock;
       if (!ok && now < T.word) continue;
       c.fillStyle = ok ? '#fff' : 'rgba(200,242,59,.85)';
-      if (ok && now - lock < 120) c.fillStyle = '#C8F23B';
+      if (ok && now - lock < 200) c.fillStyle = '#C8F23B';
       c.fillText(ok ? WORD[i] : mix[i], x0 + i * step, H / 2);
     }
   }
   function shatter() {
-    const o = document.createElement('canvas'), bh = Math.ceil(FW * 1.3), bw = Math.ceil(step * 6.4);
+    const o = document.createElement('canvas'), bh = Math.ceil(FW * 1.3), bw = Math.ceil(step * 7.6);
     o.width = bw; o.height = bh;
     const g = o.getContext('2d'); g.font = wordFont; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff';
-    for (let i = 0; i < 6; i++) g.fillText(WORD[i], bw / 2 + (i - 2.5) * step, bh / 2);
+    for (let i = 0; i < 6; i++) g.fillText(WORD[i], bw / 2 + (i - 2) * step, bh / 2);
+    slash(g, bw / 2 + SX - W / 2, bh / 2, SH);
     const px = g.getImageData(0, 0, bw, bh).data, q = W < 600 ? 4 : 6; bits = [];
     for (let y = 0; y < bh; y += q) for (let x = 0; x < bw; x += q) {
-      if (px[(y * bw + x) * 4 + 3] > 120) bits.push({ x: W / 2 - bw / 2 + x, y: H / 2 - bh / 2 + y, q, vx: (Math.random() - 0.5) * 160, w: Math.random() * 0.35 + (1 - y / bh) * 0.15, lime: Math.random() < 0.3 });
+      if (px[(y * bw + x) * 4 + 3] > 120) { const sl = px[(y * bw + x) * 4 + 2] < 150; bits.push({ x: W / 2 - bw / 2 + x, y: H / 2 - bh / 2 + y, q, vx: (Math.random() - 0.5) * 160, w: Math.random() * 0.35 + (1 - y / bh) * 0.15, sl, lime: sl || Math.random() < 0.3 }); }
     }
   }
 
@@ -77,24 +82,24 @@
       }
       c.font = `600 ${W < 600 ? 16 : 24}px ${MONO}`;
       for (const g of TAGS) if (now > g.at && a > 0) {
-        const s = g.t.slice(0, Math.ceil((now - g.at) / 22)), w = c.measureText(s).width;
+        const s = g.t.slice(0, Math.ceil((now - g.at) / 45)), w = c.measureText(s).width;
         c.fillStyle = `rgba(7,8,10,${0.85 * a})`; c.fillRect(g.x - 8, g.y - 6, w + 16, (W < 600 ? 16 : 24) + 12);
         c.fillStyle = `rgba(200,242,59,${a})`; c.fillText(s, g.x, g.y);
       }
     }
-    if (!again && now < T.word + 250) { // слэш
-      const k = out(clamp(now / 600)), a = 1 - clamp((now - T.word) / 250), h = Math.min(H * 0.34, 260);
-      c.save(); c.globalAlpha = a; c.translate(W / 2 + (1 - k) * W * 0.6, H / 2 - (1 - k) * H * 0.9); c.scale(h / 20, h / 20);
-      c.shadowColor = '#C8F23B'; c.shadowBlur = 40; c.fillStyle = '#C8F23B';
-      c.beginPath(); c.moveTo(-6, 10); c.lineTo(2, -10); c.lineTo(6, -10); c.lineTo(-2, 10); c.fill(); c.restore();
+    if (f <= 0) { // слэш: влетает в центр, потом встаёт перед словом
+      const k = out(clamp(now / 1000)), m = clamp((now - T.word + 600) / 600), e = m * m * (3 - 2 * m), big = Math.min(H * 0.34, 260);
+      c.shadowColor = '#C8F23B'; c.shadowBlur = 40 * (1 - e);
+      slash(c, W / 2 + (1 - k) * W * 0.6 + (SX - W / 2) * e, H / 2 - (1 - k) * H * 0.9, big + (SH - big) * e);
+      c.shadowBlur = 0;
     }
     if (f <= 0) word(now);
     else { // слово осыпается
       if (!bits) shatter();
       const t = (now - T.fall) / 1000;
       for (const b of bits) {
-        const u = Math.max(0, t - b.w * 0.5), y = b.y + 1100 * u * u; if (y > H) continue;
-        c.fillStyle = b.lime && u > 0 ? '#C8F23B' : '#fff'; c.globalAlpha = 1 - clamp((f - 0.8) / 0.2);
+        const u = Math.max(0, t - b.w * 0.5), y = b.y + 750 * u * u; if (y > H) continue;
+        c.fillStyle = b.sl || (b.lime && u > 0) ? '#C8F23B' : '#fff'; c.globalAlpha = 1 - clamp((f - 0.8) / 0.2);
         c.fillRect(b.x + b.vx * u, y, b.q - 1, b.q - 1);
       }
       c.globalAlpha = 1;
