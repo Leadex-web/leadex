@@ -1,5 +1,5 @@
 // Заставка «Матрица»: слэш → код с числом 2331 → /LEADEX → «/» становится логотипом →
-// слово осыпается, частицы собираются в логотип и улетают в шапку.
+// слово осыпается, частицы снова собираются в логотип с буквами и улетают в шапку.
 // Сайт открывается на 6,5 с (повторный заход, без кода, — на 4,5 с), потом частицы ещё 4 с летят поверх него (числа в строке «const T», мс). Сайт грузится под ней.
 (function () {
   const get = (s, k) => { try { return s.getItem(k); } catch (e) { return null; } };
@@ -29,7 +29,7 @@
     t, x: (W < 600 ? 0.06 : 0.08 + (i % 3) * 0.3) * W + (W < 600 ? (i % 2) * W * 0.36 : 0), y: H * [0.14, 0.24, 0.17, 0.8, 0.87, 0.77][i], at: T.rain + 150 + i * 200
   }));
   const WORD = 'LEADEX', FW = Math.min(W / 6.6, 150), wordFont = `800 ${FW}px 'Manrope','Inter',system-ui,sans-serif`, step = FW * 0.82, x0 = W / 2 - FW * 1.56, SX = W / 2 - FW * 2.62, SH = FW * 0.85; // SX, SH — место и высота слэша перед словом
-  let bits = null, mixAt = -1, mix = [];
+  let bits = null, L0 = 0, L1 = 1, mixAt = -1, mix = [];
 
   // слэш; при m > 0 превращается в логотип: белеет, из-за него выезжает лаймовый треугольник
   function slash(g, x, y, h, m) {
@@ -61,21 +61,20 @@
     const px = g.getImageData(0, 0, bw, bh).data, q = W < 600 ? 4 : 6; bits = [];
     for (let y = 0; y < bh; y += q) for (let x = 0; x < bw; x += q) {
       const p = (y * bw + x) * 4; if (px[p + 3] < 120) continue;
-      // точка логотипа (сетка 28×28, центр 14), куда частица прилетит: белая полоска или лаймовый треугольник
-      const lime = Math.random() < 0.28, v = Math.random(), h = Math.sqrt(v);
-      const lx = lime ? 4.5 + (Math.random() * 2 - 1) * 3.5 * h : -2 - 8 * v + 4 * Math.random(), ly = lime ? 1 + 9 * h : -10 + 20 * v;
-      bits.push({ x: W / 2 - bw / 2 + x, y: H / 2 - bh / 2 + y, q, vx: (Math.random() - 0.5) * 160, w: Math.random() * 0.35 + (1 - y / bh) * 0.15,
-        sl: px[p + 2] < 150, lime, lx, ly, floor: H - 4 - Math.random() * Math.random() * H * 0.07, d: Math.random(), a: Math.random() * 6.28 });
+      const X = W / 2 - bw / 2 + x, Y = H / 2 - bh / 2 + y, logo = X < W / 2 - FW * 1.95;
+      bits.push({ x: X, y: Y, q, vx: (Math.random() - 0.5) * 160, w: Math.random() * 0.35 + (1 - y / bh) * 0.15, logo, sl: px[p + 2] < 150, lime: Math.random() < 0.3,
+        floor: H - 4 - Math.random() * Math.random() * H * 0.07, d: 0.55 * x / bw + 0.45 * Math.random(), a: Math.random() * 6.28 });
     }
+    const xs = bits.filter((b) => !b.logo).map((b) => b.x); L0 = Math.min(...xs); L1 = Math.max(...xs) + q; // края слова
   }
 
   let t0 = 0, over = false, prev = 0;
-  const io = (k) => k * k * (3 - 2 * k), mark = () => document.querySelector('.header .logo svg');
+  const io = (k) => k * k * (3 - 2 * k), mark = () => document.querySelector('.header .logo');
   // пока частицы не долетели, логотип в шапке скрыт
-  const css = document.createElement('style'); css.textContent = '.header .logo svg{opacity:0}'; document.head.appendChild(css);
+  const css = document.createElement('style'); css.textContent = '.header .logo>*{opacity:0}'; document.head.appendChild(css);
   function finish() { if (over) return; over = true; cv.remove(); css.remove();
     const m = mark();
-    if (m && m.animate) m.animate([{ transform: 'scale(1.35)', filter: 'drop-shadow(0 0 14px #C8F23B)' }, { transform: 'scale(.94)', filter: 'drop-shadow(0 0 6px #C8F23B)', offset: 0.5 }, { transform: 'none', filter: 'drop-shadow(0 0 0 rgba(200,242,59,0))' }], { duration: 700, easing: 'ease-out' });
+    if (m && m.animate) m.animate([{ transform: 'scale(1.12)', filter: 'drop-shadow(0 0 14px #C8F23B)' }, { transform: 'scale(.98)', filter: 'drop-shadow(0 0 6px #C8F23B)', offset: 0.5 }, { transform: 'none', filter: 'drop-shadow(0 0 0 rgba(200,242,59,0))' }], { duration: 700, easing: 'ease-out' });
     dispatchEvent(new Event('lx:intro-end')); }
   function frame(ts) {
     if (over) return;
@@ -115,25 +114,29 @@
     else { // слово осыпается → частицы собираются в логотип → логотип улетает в шапку
       if (!bits) shatter();
       const t = (now - T.fall) / 1000, gt = (now - T.gather) / (T.fly - T.gather - 150), ft = (now - T.fly) / (T.end - T.fly);
-      const cx = W / 2, cy = H * 0.52, U = Math.min(H * 0.3, W * 0.5, 240) / 28;
-      const m = mark(), R = m ? m.getBoundingClientRect() : { left: 16, top: 16, width: 28, height: 28 };
-      const ex = R.left + R.width / 2, ey = R.top + R.height / 2, E = R.width / 28;
+      const cx = W / 2, cy = H * 0.52, Z = 0.8, m = mark();
+      const R = m ? m.querySelector('svg').getBoundingClientRect() : { left: 16, top: 16, width: 28, height: 28 };
+      const tx = m && m.querySelector('span'), S = tx ? tx.getBoundingClientRect() : { left: 54, top: 18, width: 76, height: 24 };
+      const cs = tx ? getComputedStyle(tx) : {}, fs = parseFloat(cs.fontSize) || 17, SW = S.width - (parseFloat(cs.letterSpacing) || 0);
+      const E = R.width / 28, K = E / (SH / 20);
       for (const b of bits) {
         const u = Math.max(0, t - b.w * 0.5), g = io(clamp((gt - b.d * 0.3) / 0.7));
         let x = b.x + b.vx * Math.min(u, 1.2), y = Math.min(b.floor, b.y + 750 * u * u), z = b.q - 1;
-        if (g > 0) { // по дуге в логотип в центре
+        const hx = cx + (b.x - cx) * Z, hy = cy + (b.y - H / 2) * Z;
+        if (g > 0) { // по дуге обратно в логотип и буквы
           const sw = Math.sin(g * Math.PI) * 70;
-          x += (cx + b.lx * U - x) * g + Math.cos(b.a + g * 5) * sw; y += (cy + b.ly * U - y) * g + Math.sin(b.a + g * 5) * sw;
+          x += (hx - x) * g + Math.cos(b.a + g * 5) * sw; y += (hy - y) * g + Math.sin(b.a + g * 5) * sw; z += (b.q * Z - z) * g;
         }
         const k = io(clamp((ft - b.d * 0.35) / 0.65));
-        if (k > 0) { // по кривой в шапку, хвостом друг за другом
-          const o = Math.sin(k * Math.PI) * 26, n = 1 - k, qx = cx - (cx - ex) * 0.2, qy = ey + (cy - ey) * 0.1;
-          const sx = cx + b.lx * (U * n + E * k), sy = cy + b.ly * (U * n + E * k);
-          x = n * n * sx + 2 * n * k * qx + k * k * (ex + b.lx * E) + Math.cos(b.a) * o;
-          y = n * n * sy + 2 * n * k * qy + k * k * (ey + b.ly * E) + Math.sin(b.a) * o;
+        if (k > 0) { // по кривой в шапку: значок к значку, буквы к буквам
+          const ex = b.logo ? R.left + 10 * E + (b.x - SX) * K : S.left + (b.x - L0) / (L1 - L0) * SW;
+          const ey = b.logo ? R.top + 14 * E + (b.y - H / 2) * K : S.top + S.height / 2 + (b.y - H / 2) * fs / FW;
+          const o = Math.sin(k * Math.PI) * 18, n = 1 - k, qx = ex + (hx - ex) * 0.6, qy = ey + (cy - ey) * 0.1;
+          x = n * n * hx + 2 * n * k * qx + k * k * ex + Math.cos(b.a) * o;
+          y = n * n * hy + 2 * n * k * qy + k * k * ey + Math.sin(b.a) * o;
           z += (1.3 - z) * k;
         }
-        c.fillStyle = (g > 0.5 ? b.lime : b.sl || (b.lime && u > 0)) ? '#C8F23B' : '#fff';
+        c.fillStyle = (g > 0.5 ? b.sl : b.sl || (b.lime && u > 0)) ? '#C8F23B' : '#fff';
         c.fillRect(x, y, z, z);
       }
     }
