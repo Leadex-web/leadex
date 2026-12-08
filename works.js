@@ -29,6 +29,18 @@ window.WORKS = [
     }
   },
   {
+    id: 'psshop', url: 'https://psshop.uz', langs: 'RU · UZ',
+    cover: 'img/psshop-cover.jpg', shot: 'img/psshop-main.jpg', phones: ['img/psshop-phone-1.jpg', 'img/psshop-phone-2.jpg', 'img/psshop-phone-3.jpg'],
+    ru: { name: 'PS SHOP', niche: 'Магазин игр для PlayStation', about: 'Магазин из Ташкента: 311 цифровых игр для PS4 и PS5, подписки PS Plus и аренда PS5. Подключают удалённо, дают гарантию и на связи 24/7.' },
+    uz: { name: 'PS SHOP', niche: 'PlayStation o‘yinlari do‘koni', about: 'Toshkentdagi do‘kon: PS4 va PS5 uchun 311 ta raqamli o‘yin, PS Plus obunalari va PS5 ijarasi. Masofadan ulab beradi, kafolat beradi va 24/7 aloqada.' },
+    en: { name: 'PS SHOP', niche: 'PlayStation game store', about: 'A Tashkent store with 311 digital games for PS4 and PS5, PS Plus subscriptions and PS5 rental. Remote setup, warranty and 24/7 support.' },
+    done: {
+      ru: [['Каталог на 311 игр', 'Фильтры: PS4/PS5, хиты, новинки, VR, русская озвучка'], ['Страница каждой игры', 'Обложка, версии и цены для PS4 и PS5'], ['Корзина и поиск', 'Найти игру и оформить заказ за минуту'], ['Подписки и аренда PS5', 'Отдельные разделы с ценами и условиями'], ['Чат-помощник', 'Отвечает на вопросы и помогает выбрать игру'], ['Два языка: RU и UZ', 'Переключение одной кнопкой']],
+      uz: [['311 ta o‘yinli katalog', 'Filtrlar: PS4/PS5, xitlar, yangiliklar, VR, rus tilida ovoz'], ['Har bir o‘yin sahifasi', 'Muqova, PS4 va PS5 uchun versiyalar va narxlar'], ['Savat va qidiruv', 'O‘yinni topish va bir daqiqada buyurtma berish'], ['Obunalar va PS5 ijarasi', 'Narxlar va shartlar bilan alohida bo‘limlar'], ['Chat-yordamchi', 'Savollarga javob beradi va o‘yin tanlashga yordam beradi'], ['Ikki til: RU va UZ', 'Bir tugma bilan almashtirish']],
+      en: [['Catalog of 311 games', 'Filters: PS4/PS5, hits, new, VR, Russian voice-over'], ['A page for every game', 'Cover, PS4 and PS5 editions and prices'], ['Cart and search', 'Find a game and order in a minute'], ['Subscriptions and PS5 rental', 'Separate sections with prices and terms'], ['Chat assistant', 'Answers questions and helps pick a game'], ['Two languages: RU and UZ', 'Switch with one button']]
+    }
+  },
+  {
     id: 'salon-1', pack: 'Silver', days: '[X]', url: '',
     cover: '', shot: '', phones: ['', '', ''], avatar: '',
     ru: {
