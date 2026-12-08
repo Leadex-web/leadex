@@ -257,7 +257,8 @@ html.still .hero-scroll{height:auto}html.still .hero-scroll .v-hero{position:rel
 @media (prefers-reduced-motion:reduce){.mset svg,.lf-card.pop,.lf-row.new{animation:none}}
 
 /* Фон первого экрана: нейросеть (neuro.js) */
-.neuro{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100lvh;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(600px circle at 26% -6%,rgba(110,150,20,.2),transparent 70%),radial-gradient(620px circle at 88% 104%,rgba(20,120,100,.2),transparent 70%)}
+.neuro{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100lvh;z-index:0;pointer-events:none;overflow:hidden}
 .neuro canvas{position:absolute;inset:0;width:100%;height:100%}
-.neuro::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,8,10,.82) 12%,rgba(7,8,10,.55) 36%,rgba(7,8,10,.1) 58%),linear-gradient(0deg,#07080A,transparent 16%)}
+.neuro::before{content:'';position:absolute;inset:0;background:radial-gradient(600px circle at 26% -6%,rgba(110,150,20,.2),transparent 70%),radial-gradient(620px circle at 88% 104%,rgba(20,120,100,.2),transparent 70%)}
+.neuro::after{content:'';opacity:var(--h,1);position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,8,10,.82) 12%,rgba(7,8,10,.55) 36%,rgba(7,8,10,.1) 58%),linear-gradient(0deg,#07080A,transparent 16%)}
 @media (max-width:1000px){.neuro::after{background:linear-gradient(180deg,rgba(7,8,10,.85) 35%,rgba(7,8,10,.2) 70%)}}

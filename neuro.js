@@ -1,22 +1,29 @@
-// Фон первого экрана «Нейросеть»: светящиеся нити тянутся из ядра за собираемым сайтом,
-// по ним к ядру бегут огоньки — заявки клиентов. Включается в v2.js: HERO_BG = 'neuro'.
+// Фон «Нейросеть → северное сияние». На первом экране — яркая звезда из нитей за собираемым сайтом.
+// При прокрутке нити собираются в ленту, и она змейкой плывёт по всей странице:
+// уходит за край экрана, возвращается и проходит через стыки блоков. Включается в v2.js: HERO_BG = 'neuro'.
 (function () {
   if (typeof HERO_BG === 'undefined' || HERO_BG !== 'neuro') return;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, lite = document.documentElement.classList.contains('lite');
-  const hero = document.getElementById('top'), box = document.createElement('div'), cv = document.createElement('canvas');
-  box.className = 'neuro'; box.setAttribute('aria-hidden', 'true'); box.appendChild(cv);
-  document.getElementById('strands').before(box);
-  const c = cv.getContext('2d'), small = innerWidth < 700, SEG = 24;
-  const rnd = (a, b) => a + Math.random() * (b - a), clamp = (v) => Math.max(0, Math.min(1, v)), out = (k) => 1 - Math.pow(1 - k, 3);
+  const AURORA = 0.27; // яркость ленты ниже первого экрана: 0 — не видно, 1 — как звезда
 
-  // нити: короткие у ядра, длинные через экран, свободные вдали
-  const n = lite ? [50, 14, 8] : small ? [80, 24, 14] : [150, 50, 44];
-  const F = [];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, lite = document.documentElement.classList.contains('lite');
+  const $ = (id) => document.getElementById(id);
+  const hero = $('top'), about = $('ab'), box = document.createElement('div'), cv = document.createElement('canvas');
+  box.className = 'neuro'; box.setAttribute('aria-hidden', 'true'); box.appendChild(cv);
+  if (reduce) box.style.position = 'absolute';
+  $('strands').before(box);
+  const c = cv.getContext('2d'), small = innerWidth < 700, SEG = 36, PART = SEG / 3;
+  const rnd = (a, b) => a + Math.random() * (b - a), clamp = (v) => Math.max(0, Math.min(1, v));
+  const out = (k) => 1 - Math.pow(1 - k, 3), io = (k) => k * k * (3 - 2 * k), mix = (a, b, k) => a + (b - a) * k;
+
+  // ---------- Нити: короткие у ядра, длинные через экран, свободные вдали ----------
+  const n = lite ? [40, 14, 8] : small ? [64, 24, 14] : [130, 50, 40], F = [];
   const add = (kind) => F.push({
     kind, th: rnd(0, 6.283), len: kind === 0 ? 0.08 + 0.26 * Math.pow(Math.random(), 1.4) : kind === 1 ? rnd(0.45, 1.1) : rnd(0.12, 0.4),
     ox: Math.random(), oy: Math.random(), a1: rnd(0.15, 0.6), f1: rnd(1.5, 4), p1: rnd(0, 6.28), a2: rnd(0.2, 0.9), f2: rnd(4, 8), p2: rnd(0, 6.28), sp: rnd(0.25, 0.7),
     hue: Math.random() < 0.25 ? rnd(150, 172) : rnd(70, 84), tip: Math.random() < 0.5 ? rnd(155, 180) : rnd(74, 90),
-    al: kind === 0 ? rnd(0.2, 0.5) : kind === 1 ? rnd(0.16, 0.36) : rnd(0.13, 0.28), wide: Math.random() < 0.3, late: Math.random() * 0.4, pts: new Float32Array((SEG + 1) * 2)
+    al: kind === 0 ? rnd(0.2, 0.5) : kind === 1 ? rnd(0.16, 0.36) : rnd(0.13, 0.28), wide: Math.random() < 0.3, late: Math.random() * 0.4,
+    lane: rnd(-1, 1), head: rnd(0.95, 1.3), ral: rnd(0.14, 0.42), // место в ленте, длина и яркость в ней
+    pts: new Float32Array((SEG + 1) * 2)
   });
   n.forEach((q, kind) => { for (let i = 0; i < q; i++) add(kind); });
   const runners = F.filter((f) => f.kind < 2);
@@ -24,56 +31,128 @@
   const dot = document.createElement('canvas'); dot.width = dot.height = 64;
   { const g = dot.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.18, 'rgba(225,255,130,.85)'); r.addColorStop(0.5, 'rgba(200,242,59,.18)'); r.addColorStop(1, 'rgba(200,242,59,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); }
 
-  let W, H, D, mx = 0, my = 0, tx = 0, ty = 0, flash = 0, born = 0, t = 0, prev = 0, on = true;
-  function size() {
-    W = innerWidth; H = box.clientHeight || innerHeight; D = lite ? 1 : Math.min(devicePixelRatio || 1, 1.5);
-    cv.width = W * D; cv.height = H * D;
-    if (reduce) draw(1, 0);
+  let W, H, D, mob, mx = 0, my = 0, tx = 0, ty = 0, flash = 0, born = 0, t = 0, prev = 0, s = scrollY, en = 0, lastY = scrollY, docH = 0, chk = 0;
+
+  // ---------- Путь змейки (в координатах страницы): стык блоков → за край → следующий стык ----------
+  let way = [], S1 = 1; // S1 — прокрутка, к которой звезда полностью стала лентой
+  function route() {
+    docH = document.documentElement.scrollHeight;
+    const sy = scrollY, hr = hero.getBoundingClientRect(), hb = hr.bottom + sy;
+    S1 = mob ? H * 0.7 : Math.max(H * 0.5, hr.height - innerHeight);
+    const cx = W * (mob ? 0.66 : 0.71), cy = H * (mob ? 0.8 : 0.52);
+    way = [[S1 + cy - H * 1.1, W * 1.15], [S1 + cy, cx]];
+    let side = -1, last = S1 + cy;
+    const put = (y, x) => { way.push([y, x]); last = y; };
+    const edge = () => { const x = side < 0 ? -0.2 * W : 1.2 * W; side = -side; return x; };
+    const tops = [...document.querySelectorAll('main > section')].map((e) => e.getBoundingClientRect().top + sy).filter((y) => y > hb - 10);
+    tops.push(docH);
+    for (const y of tops) {
+      if (y - last < H * 0.75) continue;
+      const a = last, loops = Math.max(1, Math.round((y - a) / (H * 1.25)));
+      for (let i = 0; i < loops; i++) put(a + (y - a) * (i + 0.5) / loops, edge());
+      put(y, W * 0.5);
+    }
+    way.push([last + H * 1.2, edge()]);
   }
-  function draw(grow, spread) {
-    c.setTransform(D, 0, 0, D, 0, 0); c.clearRect(0, 0, W, H); c.globalCompositeOperation = 'lighter'; c.lineCap = 'round';
-    const mob = W < 1000, R = mob ? Math.max(W, H * 0.6) : Math.max(H, W * 0.62);
+  function pathX(y) { // плавная кривая через точки пути
+    let i = 0; while (i < way.length - 2 && way[i + 1][0] < y) i++;
+    const A = way[Math.max(0, i - 1)], P = way[i], Q = way[i + 1], B = way[Math.min(way.length - 1, i + 2)];
+    const h = Q[0] - P[0], u = clamp((y - P[0]) / h), u2 = u * u, u3 = u2 * u;
+    const ta = i ? (Q[1] - A[1]) / (Q[0] - A[0]) * h : Q[1] - P[1], tb = (B[1] - P[1]) / (B[0] - P[0]) * h;
+    return (2 * u3 - 3 * u2 + 1) * P[1] + (u3 - 2 * u2 + u) * ta + (-2 * u3 + 3 * u2) * Q[1] + (u3 - u2) * tb;
+  }
+
+  function size() {
+    W = innerWidth; H = box.clientHeight || innerHeight; D = lite || small ? 1.25 : Math.min(devicePixelRatio || 1, 1.5); mob = W < 1000;
+    cv.width = W * D; cv.height = H * D; route();
+    if (reduce) draw(1);
+  }
+
+  // ---------- Кадр ----------
+  const M = 72, RX = new Float32Array(M + 1), RY = new Float32Array(M + 1), NX = new Float32Array(M + 1), NY = new Float32Array(M + 1), WD = new Float32Array(M + 1);
+  function draw(grow) {
+    c.setTransform(D, 0, 0, D, 0, 0); c.clearRect(0, 0, W, H); c.globalCompositeOperation = 'lighter'; c.lineCap = c.lineJoin = 'round';
+    const R = mob ? Math.max(W, H * 0.6) : Math.max(H, W * 0.62), p = reduce ? 0 : s / S1;
     const cx = W * (mob ? 0.66 : 0.71) + mx * 26, cy = H * (mob ? 0.8 : 0.52) + my * 18;
+    const ribbon = p > 0.04, base = Math.max(s, S1);
+    const tail = mix(cy, -H * 0.3, io(clamp((p - 0.85) / 0.55))), reach = H * 1.35; // хвост ленты держится за ядро, потом отпускает
+    if (ribbon) {
+      for (let j = 0; j <= M; j++) {
+        const v = tail + (reach - tail) * j / M, Y = base + v;
+        RX[j] = pathX(Y) + Math.sin(Y * 0.0032 + t * 0.55) * W * 0.035 + Math.sin(Y * 0.0071 - t * 0.8) * 12 * (1 + en) + mx * 26; RY[j] = v;
+        // лента то сжимается в жгут, то раскрывается занавесом
+        const f = Math.sin(Y / H * 2.1 + t * 0.22); WD[j] = Math.min(W, H) * (0.05 + 0.17 * f * f) * (1 + en * 0.35);
+      }
+      if (p < 1.4) { const k = 1 - io(clamp((p - 0.85) / 0.55)), dx = (cx - RX[0]) * k; for (let j = 0; j <= M; j++) { const q = Math.pow(1 - j / M, 2); RX[j] += dx * q; WD[j] *= 1 - k * q * q; } }
+      for (let j = 0; j <= M; j++) {
+        const a = Math.max(0, j - 1), b = Math.min(M, j + 1), dx = RX[b] - RX[a], dy = RY[b] - RY[a], l = Math.hypot(dx, dy) || 1;
+        NX[j] = dy / l; NY[j] = -dx / l;
+      }
+      // мягкое сияние вокруг ленты
+      const gm = io(clamp((p - 0.3) / 0.6)) * grow;
+      if (!lite && gm > 0.01) for (let i = -1; i <= 1; i++) {
+        c.beginPath();
+        for (let j = 0; j <= M; j += 2) { const o = i * WD[j] * (0.7 + 0.2 * Math.sin(t * 0.5 + j * 0.1 + i)); j ? c.lineTo(RX[j] + NX[j] * o, RY[j] + NY[j] * o) : c.moveTo(RX[0] + NX[0] * o, RY[0] + NY[0] * o); }
+        const hue = (i ? 158 : 78) + Math.sin(t * 0.3 + i * 2) * 14;
+        for (const w of [0.2, 0.11, 0.05]) { c.lineWidth = Math.min(W, H) * w; c.strokeStyle = `hsla(${hue.toFixed(0)},80%,50%,${(0.016 * gm * (1 + en * 0.6)).toFixed(4)})`; c.stroke(); }
+      }
+    }
     for (const f of F) {
       const k = out(clamp((grow - f.late) / 0.6)); if (k <= 0) continue;
-      const step = f.len * R * k * (1 + spread * 0.35) / SEG, p = f.pts;
-      let x = f.kind === 2 ? f.ox * W + mx * 10 : cx, y = f.kind === 2 ? f.oy * H + my * 8 : cy;
-      p[0] = x; p[1] = y;
-      for (let j = 1; j <= SEG; j++) {
-        const s = j / SEG, h = f.th + f.a1 * Math.sin(f.f1 * s + f.p1 + t * f.sp * 0.5) + f.a2 * s * Math.sin(f.f2 * s + f.p2 - t * f.sp);
-        x += Math.cos(h) * step; y += Math.sin(h) * step; p[j * 2] = x; p[j * 2 + 1] = y;
+      const m = ribbon ? io(clamp((p - 0.06 - f.late * 0.5) / 0.75)) : 0, P = f.pts;
+      if (m < 1) {
+        const step = f.len * R * k / SEG;
+        let x = f.kind === 2 ? f.ox * W + mx * 10 : cx, y = f.kind === 2 ? f.oy * H + my * 8 : cy;
+        P[0] = x; P[1] = y;
+        for (let j = 1; j <= SEG; j++) {
+          const q = j / SEG, h = f.th + f.a1 * Math.sin(f.f1 * q + f.p1 + t * f.sp * 0.5) + f.a2 * q * Math.sin(f.f2 * q + f.p2 - t * f.sp);
+          x += Math.cos(h) * step; y += Math.sin(h) * step; P[j * 2] = x; P[j * 2 + 1] = y;
+        }
       }
-      // три части: ярче у ядра, тише в середине, цветной кончик
-      for (let q = 0; q < 3; q++) {
-        const a = f.al * (f.kind === 2 ? [0.5, 1, 0.6] : f.kind === 1 ? [0.9, 0.75, 1] : [1, 0.75, 0.9])[q], from = q * 8;
-        c.beginPath(); c.moveTo(p[from * 2], p[from * 2 + 1]);
-        for (let j = from + 1; j <= from + 8; j++) c.lineTo(p[j * 2], p[j * 2 + 1]);
-        const col = `hsla(${(q === 2 ? f.tip : f.hue).toFixed(0)},85%,${q === 0 && f.kind === 0 ? 70 : 58}%,`;
-        if (f.wide && !lite) { c.strokeStyle = col + a * 0.22 + ')'; c.lineWidth = 5; c.stroke(); }
-        c.strokeStyle = col + a + ')'; c.lineWidth = q === 2 ? 0.8 : 1.2; c.stroke();
+      if (m > 0) for (let j = 0; j <= SEG; j++) {
+        const u = Math.min(M, j / SEG * M * Math.min(1, f.head)), a = Math.min(M - 1, u | 0), w = u - a;
+        const o = WD[a] * (f.lane + 0.22 * Math.sin(j * 0.16 + f.p1 + t * f.sp * (1.2 + en))) + 8 * f.lane;
+        // начало нити чуть раньше, конец чуть позже — лента сужается, как хвост
+        const gx = mix(RX[a], RX[a + 1], w) + mix(NX[a], NX[a + 1], w) * o, gy = mix(RY[a], RY[a + 1], w) + mix(NY[a], NY[a + 1], w) * o;
+        // сначала подтягивается конец у ядра, кончик догоняет
+        const e = m >= 1 ? 1 : io(clamp(m * 1.5 - 0.5 * j / SEG));
+        P[j * 2] = e >= 1 ? gx : mix(P[j * 2], gx, e); P[j * 2 + 1] = e >= 1 ? gy : mix(P[j * 2 + 1], gy, e);
+      }
+      const hs = m * Math.sin(t * 0.35 + f.p1) * 16;
+      // звезда рисуется тремя частями с цветным кончиком, лента — одной ровной линией
+      const parts = m >= 1 ? 1 : 3, N = m >= 1 ? SEG : PART;
+      for (let q = 0; q < parts; q++) {
+        const star = f.al * (f.kind === 2 ? [0.5, 1, 0.6] : f.kind === 1 ? [0.9, 0.75, 1] : [1, 0.75, 0.9])[q];
+        const a = m > 0 ? mix(star, f.ral * AURORA * (1 + en * 0.5) * k, m) : star, from = q * N;
+        c.beginPath(); c.moveTo(P[from * 2], P[from * 2 + 1]);
+        for (let j = from + 1; j <= from + N; j++) c.lineTo(P[j * 2], P[j * 2 + 1]);
+        const col = `hsla(${((q === 2 ? mix(f.tip, f.hue, m) : f.hue) + hs).toFixed(0)},85%,${q === 0 && f.kind === 0 ? 70 - 10 * m : 60}%,`;
+        if (f.wide && !lite) { c.strokeStyle = col + (a * 0.2).toFixed(3) + ')'; c.lineWidth = 5; c.stroke(); }
+        c.strokeStyle = col + a.toFixed(3) + ')'; c.lineWidth = q === 2 ? 0.8 + 0.4 * m : 1.2; c.stroke();
       }
     }
-    const pop = 1 + flash * 0.5, glow = (r, a) => { c.globalAlpha = a * grow; c.drawImage(dot, cx - r, cy - r, r * 2, r * 2); };
-    glow(R * 0.16 * pop, 0.35); glow(46 * pop, 0.9);
-    if (grow > 0.8) for (const s of sparks) {
-      const u = (1 - s.k) * SEG, j = Math.min(SEG - 1, u | 0), m = u - j, p = s.f.pts, r = 7 + 4 * s.k;
-      c.globalAlpha = Math.min(1, s.k * 6) * 0.95;
-      c.drawImage(dot, p[j * 2] + (p[j * 2 + 2] - p[j * 2]) * m - r, p[j * 2 + 1] + (p[j * 2 + 3] - p[j * 2 + 1]) * m - r, r * 2, r * 2);
+    const core = grow * (1 - io(clamp((p - 0.25) / 0.6)));
+    if (core > 0.01) { const pop = 1 + flash * 0.5, glow = (r, a) => { c.globalAlpha = a * core; c.drawImage(dot, cx - r, cy - r, r * 2, r * 2); }; glow(R * 0.16 * pop, 0.35); glow(46 * pop * (0.5 + 0.5 * core), 0.9); }
+    const sa = mix(0.95, 0.6, clamp(p));
+    if (grow > 0.8) for (const q of sparks) {
+      const u = (1 - q.k) * SEG, j = Math.min(SEG - 1, u | 0), m = u - j, P = q.f.pts, r = 7 + 4 * q.k * (1 - clamp(p));
+      c.globalAlpha = Math.min(1, q.k * 6) * sa;
+      c.drawImage(dot, mix(P[j * 2], P[j * 2 + 2], m) - r, mix(P[j * 2 + 1], P[j * 2 + 3], m) - r, r * 2, r * 2);
     }
     c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+    box.style.setProperty('--h', (1 - io(clamp((p - 0.5) / 0.7))).toFixed(3)); // затемнение под заголовком — только на первом экране
   }
   function frame(ts) {
     requestAnimationFrame(frame);
-    const r = hero.getBoundingClientRect(), vis = clamp(r.bottom / innerHeight);
-    if (vis <= 0.01) { if (on) { on = false; box.style.visibility = 'hidden'; } prev = ts; return; }
-    if (!on) { on = true; box.style.visibility = ''; }
     const dt = Math.min(0.05, (ts - prev) / 1000 || 0); prev = ts;
-    box.style.opacity = Math.pow(vis, 1.6).toFixed(3);
-    box.style.transform = r.bottom < innerHeight ? `translate3d(0,${(r.bottom - innerHeight).toFixed(1)}px,0)` : 'none'; // уезжает вместе с первым экраном
+    if (ts - chk > 700) { chk = ts; if (Math.abs(document.documentElement.scrollHeight - docH) > 4) route(); }
+    const y = scrollY; s += (y - s) * Math.min(1, dt * 6); // лента догоняет прокрутку с лёгкой задержкой
+    en += (Math.min(1, Math.abs(y - lastY) / Math.max(dt, 0.008) / 2600) - en) * Math.min(1, dt * 4); lastY = y;
     if (!born) return;
-    t += dt; mx += (tx - mx) * 0.04; my += (ty - my) * 0.04; flash *= Math.exp(-dt * 4);
-    for (const s of sparks) { s.k += s.v * dt; if (s.k >= 1) { s.k = 0; s.f = runners[Math.random() * runners.length | 0]; flash = Math.min(1, flash + 0.35); } }
-    draw(clamp((ts - born) / 2600), clamp(-r.top / Math.max(1, r.height - H)));
+    t += dt * (1 + en * 2); mx += (tx - mx) * 0.04; my += (ty - my) * 0.04; flash *= Math.exp(-dt * 4);
+    for (const q of sparks) { q.k += q.v * dt; if (q.k >= 1) { q.k = 0; q.f = runners[Math.random() * runners.length | 0]; flash = Math.min(1, flash + 0.35); } }
+    if (about) { const r = about.getBoundingClientRect(); if (r.bottom > H && -r.top / (r.height - innerHeight) > 0.4) return; } // под лаймовым экраном «О нас» не видно
+    draw(clamp((ts - born) / 2600));
   }
   let last = innerWidth; size();
   addEventListener('resize', () => { if (innerWidth !== last || innerWidth >= 1000) { last = innerWidth; size(); } });

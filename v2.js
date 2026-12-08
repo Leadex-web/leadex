@@ -1,7 +1,7 @@
 // ===== ПЕРЕКЛЮЧАТЕЛИ АНИМАЦИЙ — поменяйте слово в кавычках =====
 const BONUS_ANIMATION = 'magnet';    // блок бонусов: 'magnet' (магнит) или 'phone' (смартфон)
 const REVEAL_ANIMATION = 'triangle'; // раскрытие «О нас»: 'triangle' (треугольник) или 'slash' (лезвие)
-const HERO_BG = 'neuro';             // фон первого экрана: 'neuro' (нейросеть) или 'lines' (прежние световые линии)
+const HERO_BG = 'neuro';             // фон сайта: 'neuro' (нейросеть и северное сияние) или 'lines' (прежние световые линии)
 
 // Анимации главной: световые линии, сборка сайта, интеграции, бегущая строка,
 // бонусы, заявка летит в таблицу, «О нас», счётчики, шаги.
@@ -54,7 +54,7 @@ const HERO_BG = 'neuro';             // фон первого экрана: 'neu
     mx += (tmx - mx) * 0.04; my += (tmy - my) * 0.04;
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     ctx.clearRect(0, 0, W, H);
-    const lit = HERO_BG === 'neuro' ? dim * (1 - heroK) : dim; // на первом экране вместо линий нейросеть
+    const lit = HERO_BG === 'neuro' ? 0 : dim; // вместо линий — нейросеть и северное сияние (neuro.js)
     if (lit < 0.02) return;
     ctx.globalCompositeOperation = 'lighter';
     if (!born) born = now;
