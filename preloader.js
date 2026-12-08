@@ -1,6 +1,6 @@
 // Заставка «Матрица»: слэш → код с числом 2331 → /LEADEX → «/» становится логотипом →
 // слово осыпается, частицы снова собираются в логотип с буквами и улетают в шапку.
-// Код «Матрицы» показывается при каждом заходе и обновлении страницы. Сайт открывается на 6,5 с, потом частицы ещё 4 с летят поверх него (числа в строке «const T», мс). Сайт грузится под ней.
+// Код «Матрицы» показывается при каждом заходе и обновлении страницы. Сайт открывается на 3 с, потом частицы ещё 2 с летят поверх него (числа в строке «const T», мс). Сайт грузится под ней.
 (function () {
   const get = (s, k) => { try { return s.getItem(k); } catch (e) { return null; } };
   const nav = (performance.getEntriesByType('navigation')[0] || {}).type;
@@ -16,7 +16,7 @@
   cv.width = W * D; cv.height = H * D; c.scale(D, D);
 
   // время, мс
-  const T = { rain: 1000, word: 3100, lock: 5000, logo: 5200, fall: 6500, gather: 7900, fly: 9200, end: 10500 };
+  const T = { rain: 300, word: 1300, lock: 2300, logo: 2400, fall: 3000, gather: 3700, fly: 4300, end: 5000 };
   const clamp = (v) => Math.max(0, Math.min(1, v)), out = (k) => 1 - Math.pow(1 - k, 3);
   const MONO = "'JetBrains Mono',Menlo,Consolas,monospace", AB = '0123456789{}<>/=;:+*$#ABCDEFLX', rnd = (s) => s[Math.random() * s.length | 0];
   // «Матрица»: катакана вперемешку с кодом, символы мигают и меняются, у столбцов разная глубина
@@ -32,7 +32,7 @@
   const scan = (() => { const o = document.createElement('canvas'); o.width = 1; o.height = 3; const g = o.getContext('2d'); g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(0, 0, 1, 1); return c.createPattern(o, 'repeat'); })();
   let glitchAt = 0, glitchY = 0, glitchH = 0, glitchDX = 0;
   const TAGS = ['build_id: 2331', 'v.2331', 'port 2331', '<site id="2331">', 'leads += 2331', 'GET /2331 200'].map((t, i) => ({
-    t, x: (W < 600 ? 0.06 : 0.08 + (i % 3) * 0.3) * W + (W < 600 ? (i % 2) * W * 0.36 : 0), y: H * [0.14, 0.24, 0.17, 0.8, 0.87, 0.77][i], at: T.rain + 150 + i * 200
+    t, x: (W < 600 ? 0.06 : 0.08 + (i % 3) * 0.3) * W + (W < 600 ? (i % 2) * W * 0.36 : 0), y: H * [0.14, 0.24, 0.17, 0.8, 0.87, 0.77][i], at: T.rain + 100 + i * 120
   }));
   const WORD = 'LEADEX', FW = Math.min(W / 6.6, 150), wordFont = `800 ${FW}px 'Manrope','Inter',system-ui,sans-serif`, step = FW * 0.82, x0 = W / 2 - FW * 1.56, SX = W / 2 - FW * 2.62, SH = FW * 0.85; // SX, SH — место и высота слэша перед словом
   let bits = null, L0 = 0, L1 = 1, mixAt = -1, mix = [];
@@ -87,7 +87,7 @@
     if (!t0) t0 = prev = ts;
     const now = ts - t0, dt = Math.min(0.05, (ts - prev) / 1000); prev = ts;
     if (now >= T.end) return finish();
-    const f = clamp((now - T.fall) / 1400);
+    const f = clamp((now - T.fall) / 700);
     c.clearRect(0, 0, W, H);
     if (f > 0) { cv.style.background = 'none'; cv.style.pointerEvents = 'none'; c.globalAlpha = 1 - out(clamp(f * 1.25)); c.fillStyle = '#07080A'; c.fillRect(0, 0, W, H); c.globalAlpha = 1; }
 
@@ -116,7 +116,7 @@
       c.font = `600 ${W < 600 ? 16 : 24}px ${MONO}`;
       const TH = W < 600 ? 16 : 24, blink = (now / 400 | 0) % 2;
       for (const g of TAGS) if (now > g.at && a > 0) {
-        const n = Math.ceil((now - g.at) / 45), done = n >= g.t.length;
+        const n = Math.ceil((now - g.at) / 30), done = n >= g.t.length;
         let s = g.t.slice(0, n);
         if (!done) s = s.slice(0, -2) + rnd(GL) + rnd(GL); // последние буквы ещё «расшифровываются»
         const w = c.measureText(s).width, jit = Math.random() < 0.04 ? (Math.random() - 0.5) * 8 : 0;
@@ -138,9 +138,9 @@
       }
     }
     if (f <= 0) { // слэш: влетает в центр, потом встаёт перед словом
-      const k = out(clamp(now / 1000)), m = clamp((now - T.word + 600) / 600), e = m * m * (3 - 2 * m), big = Math.min(H * 0.34, 260);
+      const k = out(clamp(now / 600)), m = clamp((now - T.word + 400) / 400), e = m * m * (3 - 2 * m), big = Math.min(H * 0.34, 260);
       c.shadowColor = '#C8F23B'; c.shadowBlur = 40 * (1 - e);
-      slash(c, W / 2 + (1 - k) * W * 0.6 + (SX - W / 2) * e, H / 2 - (1 - k) * H * 0.9, big + (SH - big) * e, io(clamp((now - T.logo) / 800)));
+      slash(c, W / 2 + (1 - k) * W * 0.6 + (SX - W / 2) * e, H / 2 - (1 - k) * H * 0.9, big + (SH - big) * e, io(clamp((now - T.logo) / 500)));
       c.shadowBlur = 0;
     }
     if (f <= 0) word(now);
