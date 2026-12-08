@@ -1,20 +1,14 @@
-// Эффекты Leadex: заставка, поле точек, курсор, наклон карточек, магнитные кнопки,
-// бегущая строка от прокрутки, счётчики, переходы между страницами.
+// Эффекты Leadex: поле точек, курсор, наклон карточек, магнитные кнопки,
+// бегущая строка от прокрутки, счётчики. Переход между страницами — в glass.css и glass.js.
 (function () {
   const html = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const ss = {
-    get: (k) => { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
-    set: (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) {} },
-    del: (k) => { try { sessionStorage.removeItem(k); } catch (e) {} }
-  };
-  const done = () => { html.classList.remove('fx-cover', 'fx-cover-lime', 'fx-hold'); html.classList.add('fx-go'); };
+  const done = () => { html.classList.add('fx-go'); };
   if (reduce) { done(); return; }
   html.classList.add('fx');
 
   const fine = matchMedia('(pointer: fine)').matches;
   const ease = (t) => 1 - Math.pow(1 - t, 3);
-  const lang = () => (window.LX ? LX.lang() : 'ru');
 
   // ---------- Заголовок по словам ----------
   function split(el) {
@@ -57,55 +51,6 @@
   }
 
   function go() { done(); setTimeout(counters, 500); }
-
-  // ---------- Заставка / переход ----------
-  function intro() {
-    const fromLink = ss.get('fx-trans');
-    ss.del('fx-trans');
-    if (fromLink) {
-      const w = document.createElement('div'); w.className = 'fx-wipe'; w.style.transform = 'none';
-      document.body.appendChild(w); html.classList.remove('fx-cover', 'fx-cover-lime');
-      w.animate([{ transform: 'none' }, { transform: 'translateY(-100%)' }], { duration: 650, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' }).onfinish = () => w.remove();
-      setTimeout(go, 250);
-      return;
-    }
-    if (ss.get('fx-intro')) { go(); return; }
-    ss.set('fx-intro', '1');
-
-    const ov = document.createElement('div'); ov.className = 'fx-ov'; ov.setAttribute('aria-hidden', 'true');
-    ov.innerHTML = '<svg width="64" height="64" viewBox="0 0 28 28"><path class="a" d="M4 24 L12 4 L16 4 L8 24 Z" fill="#fff"/><path class="b" d="M15 24 L22 24 L18.5 15 Z" fill="#C8F23B"/></svg>' +
-      '<div class="fx-word">' + 'LEADEX'.split('').map((c, i) => `<span style="animation-delay:${0.45 + i * 0.06}s">${c}</span>`).join('') + '</div>' +
-      '<div class="fx-count"><span>0</span><i>%</i></div>';
-    const wipe = document.createElement('div'); wipe.className = 'fx-wipe';
-    document.body.append(ov, wipe);
-    html.classList.remove('fx-cover', 'fx-cover-lime');
-
-    const num = ov.querySelector('.fx-count span'), t0 = performance.now();
-    const count = (now) => { const p = Math.min(1, (now - t0) / 1300); num.textContent = Math.round(ease(p) * 100); if (p < 1) requestAnimationFrame(count); };
-    requestAnimationFrame(count);
-
-    setTimeout(() => {
-      wipe.animate([{ transform: 'translateY(100%)' }, { transform: 'none' }], { duration: 480, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' }).onfinish = () => {
-        ov.remove();
-        go();
-        wipe.animate([{ transform: 'none' }, { transform: 'translateY(-100%)' }], { duration: 650, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' }).onfinish = () => wipe.remove();
-      };
-    }, 1450);
-  }
-
-  // Уход на другую страницу — салатовая шторка
-  document.addEventListener('click', (e) => {
-    const a = e.target.closest('a[href]');
-    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target === '_blank') return;
-    const url = new URL(a.href, location.href);
-    if (url.origin !== location.origin || (url.pathname === location.pathname && url.search === location.search)) return;
-    e.preventDefault();
-    const w = document.createElement('div'); w.className = 'fx-wipe'; document.body.appendChild(w);
-    w.animate([{ transform: 'translateY(100%)' }, { transform: 'none' }], { duration: 480, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' }).onfinish = () => {
-      ss.set('fx-trans', '1'); location.href = url.href;
-    };
-  });
-  addEventListener('pageshow', (e) => { if (e.persisted) { document.querySelectorAll('.fx-wipe').forEach((w) => w.remove()); done(); } });
 
   // ---------- Поле точек ----------
   function field() {
@@ -185,7 +130,7 @@
       const link = !view && e.target.closest('a, button, input, label');
       ring.classList.toggle('is-view', !!view); dot.classList.toggle('is-view', !!view);
       ring.classList.toggle('is-link', !!link);
-      if (view) label.textContent = lang() === 'uz' ? 'Ochish' : 'Открыть';
+      if (view) label.textContent = LX.t().c_open_cursor;
     }, { passive: true });
     document.addEventListener('pointerleave', () => html.classList.remove('fx-cursor-on'));
     addEventListener('pointerdown', () => ring.classList.add('is-down'));
@@ -257,7 +202,7 @@
     splitAll();
     if (window.LX) LX.onLang(splitAll);
     field(); cursor(); tilt(); scrollFx();
-    intro();
+    go();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

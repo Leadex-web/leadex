@@ -58,21 +58,14 @@
 
   if (!fine) return;
 
-  // 3. Свет за курсором на стеклянных карточках + 3D-наклон
-  const LIGHT = '.glass, .plan, .card, .extras, .person';
+  // 3. 3D-наклон карточек (свет за курсором — в glass.js)
   const TILT = '.plan, .card, .bc';
   document.addEventListener('pointermove', (e) => {
-    const el = e.target.closest(LIGHT);
-    if (el) {
-      const r = el.getBoundingClientRect();
-      el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-      el.style.setProperty('--my', (e.clientY - r.top) + 'px');
-    }
     const t = e.target.closest(TILT);
     if (t) {
       const r = t.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-      t.style.transform = `perspective(900px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg) translateY(-4px)`;
+      t.style.transform = `perspective(900px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg) translateY(-6px) scale(${t.classList.contains('card') ? 1.025 : 1})`;
     }
     // 4. Магнитные кнопки
     const b = e.target.closest('.btn-acc, .head-cta, .cta-form .btn');

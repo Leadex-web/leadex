@@ -3,70 +3,61 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Leadex — сайты, которые приводят клиентов</title>
+<script>/* слабый телефон — упрощаем эффекты */if((navigator.deviceMemory&&navigator.deviceMemory<=2)||(navigator.hardwareConcurrency<=4&&matchMedia("(pointer:coarse)").matches))document.documentElement.classList.add("lite")</script>
+<title>Leadex — сильный бизнес начинается с сайта</title>
 
 
-<meta name="description" content="Студия сайтов в Ташкенте. Сайты для салонов, клиник, учебных центров, магазинов и кафе. RU + UZ, заявки в Telegram.">
+<meta name="description" content="Студия сайтов в Ташкенте. Сайты любой сложности для любого бизнеса: от визитки до интернет-магазина. RU, UZ, EN, заявки в Telegram.">
+<script>/* вернулись с проекта — показываем страницу сразу целиком */try{if(sessionStorage.getItem("lx-restore")){var l=document.createElement("link");l.rel="expect";l.href="#page-end";l.blocking="render";document.head.appendChild(l)}}catch(e){}</script>
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='6' fill='%230A0A0A'/%3E%3Cpath d='M4 24 L12 4 L16 4 L8 24 Z' fill='%23fff'/%3E%3Cpath d='M15 24 L22 24 L18.5 15 Z' fill='%23C8F23B'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2027d">
-<link rel="stylesheet" href="v2.css?v=2027d">
+<link rel="stylesheet" href="styles.css?v=2028a">
+<link rel="stylesheet" href="v2.css?v=2028a">
+<link rel="stylesheet" href="glass.css?v=2028a">
+<link rel="stylesheet" href="v3.css?v=2028a">
 </head>
 <body class="v2">
+<script src="preloader.js?v=2028a"></script>
 <canvas id="strands" aria-hidden="true"></canvas>
 <div class="grain" aria-hidden="true"></div>
 <main>
   <!-- Первый экран -->
-  <section id="top" class="wrap v-hero">
-    <div class="v-hero-copy">
-      <p class="chip in" style="animation-delay:.05s"><i></i><span data-i18n="v_chip"></span></p>
-      <h1 class="in" style="animation-delay:.15s" data-i18n-html="v_h1"></h1>
-      <p class="v-lead in" style="animation-delay:.3s" data-i18n="v_lead"></p>
-      <div class="actions in" style="animation-delay:.45s">
-        <button type="button" class="btn btn-acc" data-quiz data-i18n="v_btn1"></button>
-        <a class="btn btn-glass" href="#works"><span class="play" aria-hidden="true">▸</span><span data-i18n="v_btn2"></span></a>
+  <section id="top" class="hero-scroll">
+    <div class="wrap v-hero">
+      <div class="v-hero-copy">
+        <h1 class="in" style="animation-delay:.15s" data-i18n-html="v_h1"></h1>
+        <p class="v-lead in" style="animation-delay:.3s" data-i18n="v_lead"></p>
+        <div class="actions in" style="animation-delay:.45s">
+          <button type="button" class="btn btn-acc" data-quiz data-i18n="v_btn1"></button>
+          <a class="btn btn-glass" href="#works"><span class="play" aria-hidden="true">▸</span><span data-i18n="v_btn2"></span></a>
+        </div>
       </div>
-      <p class="mono in" style="animation-delay:.6s" data-i18n="v_mono"></p>
-    </div>
-
-    <div class="flow glass in" style="animation-delay:.35s" aria-hidden="true">
-      <div class="flow-head"><span data-i18n="v_flow_t"></span><span class="mono" data-i18n="v_flow_m"></span><span class="run"><i></i><span data-i18n="v_flow_run"></span></span></div>
-      <div class="flow-body">
-        <svg class="flow-lines" viewBox="0 0 520 250" preserveAspectRatio="none">
-          <path id="e1" d="M150 125 C190 125 190 125 228 125"/>
-          <path id="e2" d="M352 125 C380 125 380 42 405 42"/>
-          <path id="e3" d="M352 125 C380 125 380 208 405 208"/>
-        </svg>
-        <div class="node n1"><b data-i18n="v_n1"></b><small class="mono" data-i18n="v_n1s"></small></div>
-        <div class="node n2"><b data-i18n="v_n2"></b><small class="mono" data-i18n="v_n2s"></small></div>
-        <div class="node n3"><b data-i18n="v_n3"></b><small class="mono" data-i18n="v_n3s"></small></div>
-        <div class="node n4"><b data-i18n="v_n4"></b><small class="mono" data-i18n="v_n4s"></small></div>
-        <span class="tag mono t1" data-i18n="v_yes"></span><span class="tag mono t2" data-i18n="v_no"></span>
-        <span class="pulse" id="pulse"></span>
-      </div>
-      <div class="flow-log"><p class="mono" data-i18n="v_last"></p><ul id="leadlog"></ul></div>
+      <!-- Сайт собирается из блоков при прокрутке (v2.js) -->
+      <div class="asm" id="asm" aria-hidden="true"></div>
     </div>
   </section>
 
-  <!-- Подключаем к -->
+  <!-- Интеграции -->
   <section class="wrap conn">
-    <p class="mono" data-i18n="v_conn"></p>
+    <h2 class="v-h3 conn-h reveal" data-i18n="v_conn"></h2>
     <div class="conn-row" id="conn"></div>
-    <div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+    <div class="marquee" id="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
   </section>
 
-  <!-- Визитка vs заявки -->
-  <section class="wrap v-sec split">
-    <div>
-      <p class="chip"><i></i><span data-i18n="v_glue_chip"></span></p>
-      <h2 class="v-h reveal" data-i18n-html="v_glue"></h2>
-    </div>
-    <p class="v-p reveal" data-i18n="v_glue_p"></p>
-    <div class="glass runcard reveal" id="runcard">
-      <div class="run-head mono"><span data-i18n="v_run_t"></span></div>
-      <ul id="runlist"></ul>
+  <!-- Бонусы -->
+  <section class="bn-scroll" id="bn">
+    <div class="wrap bn-stick">
+      <div class="bn-head">
+        <div>
+          <p class="chip"><i></i><span data-i18n="v_glue_chip"></span></p>
+          <h2 class="v-h reveal" data-i18n-html="v_glue"></h2>
+        </div>
+        <p class="v-p reveal" data-i18n="v_glue_p"></p>
+      </div>
+      <div class="bn-stage" id="bn-stage"></div>
     </div>
   </section>
 
@@ -76,7 +67,7 @@
       <div class="tg-top"><span class="tg-ava">L</span><b data-i18n="v_tg_from"></b><small class="mono" data-i18n="v_tg_now"></small></div>
       <div class="tg-msg">
         <p class="tg-title" data-i18n="v_tg_msg"></p>
-        <dl><dt class="mono">👤</dt><dd data-i18n="v_tg_who"></dd><dt class="mono">✂︎</dt><dd data-i18n="v_tg_what"></dd></dl>
+        <dl><dt data-i18n="v_tg_lwho"></dt><dd data-i18n="v_tg_who"></dd><dt data-i18n="v_tg_lwhat"></dt><dd data-i18n="v_tg_what"></dd></dl>
         <div class="tg-btns"><span class="b-acc">✓ <span data-i18n="v_tg_b1"></span></span><span>⏸ <span data-i18n="v_tg_b2"></span></span></div>
       </div>
     </div>
@@ -88,15 +79,22 @@
       <h3 class="v-h3 reveal" data-i18n-html="v_bars_h"></h3>
       <p class="v-p" data-i18n="v_bars_p"></p>
     </div>
-    <div class="glass bars reveal" id="bars">
-      <p class="mono"><span data-i18n="v_bars_l"></span><b id="bars-sum">0</b></p>
-      <div class="iso" id="iso"></div>
-    </div>
+    <div class="lf reveal" id="lf" aria-hidden="true"></div>
   </section>
 
-  <!-- Лаймовая вспышка -->
-  <section class="wipe" id="wipe" aria-hidden="true">
-    <div class="wipe-stick"><div class="wipe-panel" id="wipe-panel"><span class="wipe-logo"><svg viewBox="0 0 28 28" width="34" height="34"><path d="M4 24 L12 4 L16 4 L8 24 Z" fill="#C8F23B"/><path d="M15 24 L22 24 L18.5 15 Z" fill="#C8F23B"/></svg></span></div></div>
+  <!-- О нас: раскрытие из логотипа -->
+  <section class="ab" id="ab">
+    <span class="ab-anchor" id="about"></span>
+    <div class="ab-stick">
+      <div class="ab-lime"></div>
+      <div class="ab-half ab-l"></div><div class="ab-half ab-r"></div>
+      <div class="ab-blade"></div>
+      <div class="ab-in wrap">
+        <div class="ab-logo"><i></i><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 24 L12 4 L16 4 L8 24 Z" fill="#fff"/><path class="ab-tri" d="M15 24 L22 24 L18.5 15 Z" fill="#C8F23B"/></svg></div>
+        <h2 class="ab-h" data-i18n="ab_h"></h2>
+        <div class="ab-cards" id="ab-cards"></div>
+      </div>
+    </div>
   </section>
 
   <!-- Надёжность -->
@@ -107,11 +105,11 @@
     </div>
     <div class="bento">
       <div class="glass bc reveal"><h4 data-i18n="v_b1"></h4><p data-i18n="v_b1p"></p>
-        <div class="langdemo" id="langdemo"><span>RU</span><span>UZ</span><i></i></div></div>
+        <div class="langdemo" id="langdemo"><span>RU</span><span>UZ</span><span>EN</span><i></i></div></div>
       <div class="glass bc reveal"><h4 data-i18n="v_b2"></h4><p data-i18n="v_b2p"></p>
         <div class="speed" id="speed"></div></div>
       <div class="glass bc reveal"><h4 data-i18n="v_b3"></h4><p data-i18n="v_b3p"></p>
-        <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50"/><circle class="arc" id="ring" cx="60" cy="60" r="50"/></svg><b id="ring-n">0%</b></div></div>
+        <div class="dev" id="dev" aria-hidden="true"><div class="dev-f"><u></u><b></b><span><i></i><i></i><i></i></span></div></div></div>
     </div>
   </section>
 
@@ -141,15 +139,17 @@
     </div>
     <div class="switch-wrap">
       <div class="switch" role="group" id="pay-switch">
-        <button type="button" data-pay="full" data-i18n="pay_full"></button>
+        <span class="pay-w"><button type="button" data-pay="full"><span data-i18n="pay_full"></span><em>−5%</em></button><button type="button" class="pay-i" id="pay-i" aria-describedby="pay-tip" aria-expanded="false">i</button><span class="pay-tip" id="pay-tip" role="tooltip" data-i18n="pay_tip"></span></span>
         <button type="button" data-pay="split" data-i18n="pay_split"></button>
       </div>
     </div>
     <div class="plans" id="plans"></div>
+    <p class="parts reveal" data-i18n="parts"></p>
     <p class="free-all" id="free-all"></p>
     <div class="extras reveal">
       <p data-i18n="extras_title"></p>
       <small class="xsub" data-i18n="extras_sub"></small>
+      <p class="xnote" data-i18n="extras_note"></p>
       <div class="xgrid" id="extras"></div>
     </div>
     <div class="bm">
@@ -174,19 +174,13 @@
     <div class="steps" id="steps-grid"></div>
   </section>
 
-  <!-- Команда -->
-  <section id="team" class="wrap v-sec">
-    <h2 class="v-h reveal" style="margin-bottom:40px" data-i18n="team_title"></h2>
-    <div class="team" id="team-grid"></div>
-  </section>
-
   <!-- Призыв -->
   <section id="quiz-cta" class="wrap v-sec">
     <div class="v-cta reveal">
       <div class="beams beams-cta" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="v-cta-side glass">
         <span class="big-logo" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M4 24 L12 4 L16 4 L8 24 Z" fill="#fff"/><path d="M15 24 L22 24 L18.5 15 Z" fill="#C8F23B"/></svg></span>
-        <p class="mono" data-i18n="v_mono"></p>
+        <div class="contacts" id="contacts"></div>
       </div>
       <div class="v-cta-main">
         <h2 data-i18n-html="v_cta_h"></h2>
@@ -200,11 +194,13 @@
   </section>
 </main>
 
-<script src="i18n.js?v=2027d"></script>
-<script src="works.js?v=2027d"></script>
-<script src="common.js?v=2027d"></script>
-<script src="home.js?v=2027d"></script>
-<script src="v2.js?v=2027d"></script>
-<script src="fx2.js?v=2027d"></script>
+<script src="i18n.js?v=2028a"></script>
+<script src="works.js?v=2028a"></script>
+<script src="common.js?v=2028a"></script>
+<script src="home.js?v=2028a"></script>
+<script src="v2.js?v=2028a"></script>
+<script src="fx2.js?v=2028a"></script>
+<script src="glass.js?v=2028a"></script>
+<i id="page-end" hidden></i>
 </body>
 </html>

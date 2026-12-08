@@ -15,7 +15,7 @@
 
     document.getElementById('case').innerHTML = `
     <section class="wrap case-top">
-      <a class="backlink" href="index.html#works">${esc(d.c_back)}</a>
+      <a class="back-fix lg" href="index.html#works" data-home>${esc(d.c_back)}</a>
       <div class="tags"><span class="pill-line">${esc(x.niche)}</span><span class="pill" style="font-size:14px;padding:6px 14px">${esc(w.pack)}</span></div>
       <h1>${esc(x.name)}</h1>
       <p class="soft" style="margin:24px 0 0;font-size:20px;line-height:1.55;max-width:680px">${esc(x.about)}</p>
@@ -23,7 +23,7 @@
         <div><span>${esc(d.c_niche)}</span><b>${esc(x.niche)}</b></div>
         <div><span>${esc(d.c_pack)}</span><b>${esc(w.pack)}</b></div>
         <div><span>${esc(d.c_term)}</span><b>${esc(w.days)} ${esc(d.c_days)}</b></div>
-        <div><span>${esc(d.c_langs)}</span><b>RU + UZ</b></div>
+        <div><span>${esc(d.c_langs)}</span><b>RU · UZ · EN</b></div>
       </div>
     </section>
 
@@ -55,7 +55,7 @@
       </div>
       <figure class="quote">
         <blockquote>«${esc(x.review)}»</blockquote>
-        <figcaption><div class="ava">${w.avatar ? `<img src="${esc(w.avatar)}" alt="">` : '[Ф]'}</div><div><div style="font-weight:600">${esc(x.person)}</div><div class="muted" style="font-size:15px">${esc(x.role)}</div></div></figcaption>
+        <figcaption><div class="ava">${w.avatar ? `<img src="${esc(w.avatar)}" alt="">` : '[…]'}</div><div><div style="font-weight:600">${esc(x.person)}</div><div class="muted" style="font-size:15px">${esc(x.role)}</div></div></figcaption>
       </figure>
     </section>
 
@@ -67,12 +67,20 @@
     </section>
 
     <section class="wrap" style="padding-bottom:80px">
+      <div style="margin-bottom:32px"><a class="btn btn-glass" href="index.html#works" data-home>${esc(d.c_all)}</a></div>
       <div class="cta">
         <div><h2>${esc(d.c_cta)}</h2><p>${esc(d.c_cta_sub)}</p></div>
         <button type="button" class="btn btn-dark" data-quiz style="font-size:17px;padding:18px 32px"><span>${esc(d.cta_btn)}</span> <span class="arrow" aria-hidden="true">→</span></button>
       </div>
     </section>`;
   }
+
+  // «Назад» и «Все проекты»: на главную, в то же место, откуда ушли
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-home]');
+    if (!a) return;
+    try { if (sessionStorage.getItem('lx-home-y') !== null) { sessionStorage.setItem('lx-restore', '1'); a.href = 'index.html'; } } catch (_) {}
+  });
 
   LX.init(false);
   LX.onLang(render);

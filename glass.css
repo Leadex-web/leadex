@@ -1,0 +1,98 @@
+/* ===== Liquid Glass: общий стиль стекла для всех страниц ===== */
+:root{
+  --lg-bg:linear-gradient(160deg,rgba(255,255,255,.115),rgba(255,255,255,.04) 40%,rgba(255,255,255,.065)),rgba(13,15,12,.5);
+  --lg-edge:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 1px rgba(255,255,255,.075),inset 0 -1px 0 rgba(255,255,255,.06),inset 0 16px 28px -18px rgba(255,255,255,.2);
+  --lg-drop:0 24px 60px -24px rgba(0,0,0,.75);
+  --lg-blur:blur(18px) saturate(1.7);
+  --spring:cubic-bezier(.3,1.9,.5,1);
+}
+.glass,.lg,.plan,.card,.extras,.perks,.table-box,.quiz,.lang,.switch,.btn-glass,.btn-line,.case .done-grid>div,.case .results>div,.case .quote,.case .next,.case .facts{
+  background:var(--lg-bg)!important;border:0!important;box-shadow:var(--lg-edge),var(--lg-drop);
+  -webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur)}
+/* скругления как в iOS */
+.glass,.plan,.v2 .plan,.card,.v2 .card,.extras,.perks,.table-box,.bonus,.quiz,.case .quote,.case .next,.case .results>div{border-radius:30px}
+.case .done-grid>div,.faq-item.lg{border-radius:24px}
+.chip{border-radius:999px!important;border:0!important;background:var(--lg-bg)!important;box-shadow:var(--lg-edge);padding:7px 14px!important}
+.opt,.field input{border-radius:18px!important}
+/* преломление фона — на некрупном стекле, чтобы не тормозило */
+html.lg-bend :is(.lang,.switch,.btn-glass,.callpop,.back-fix,.cbtn,.ab-c,.v2 .header){backdrop-filter:blur(7px) url(#lg-bend) blur(3px) saturate(1.7)}
+
+/* Грань стекла + лаймовый блик за курсором */
+.glass,.lg,.plan,.card,.extras,.bonus,.table-box,.next,.quote,.done-grid>div,.results>div{position:relative}
+:is(.glass,.lg,.plan,.card,.extras,.bonus,.ab-c,.case .next,.case .quote,.case .done-grid>div,.case .results>div)::before{
+  content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:3;
+  background:radial-gradient(240px circle at var(--mx,-400px) var(--my,-400px),rgba(225,255,120,.95),transparent 65%),linear-gradient(140deg,rgba(255,255,255,.55),rgba(255,255,255,.04) 28%,rgba(255,255,255,.02) 68%,rgba(255,255,255,.32));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+:is(.glass,.lg,.plan,.card,.extras,.bonus,.ab-c,.quiz,.case .next,.case .quote,.case .done-grid>div,.case .results>div)::after{
+  content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;opacity:0;transition:opacity .4s;
+  background:radial-gradient(380px circle at var(--mx,50%) var(--my,0),rgba(255,255,255,.12),rgba(200,242,59,.06) 35%,transparent 60%)}
+:is(.glass,.lg,.plan,.card,.extras,.bonus,.ab-c,.case .next,.case .quote,.case .done-grid>div,.case .results>div):hover::after{opacity:1}
+
+/* Кнопки */
+.btn{position:relative;transition:transform .25s cubic-bezier(.2,.7,.2,1),scale .55s var(--spring),background-color .3s}
+.btn:hover{opacity:1}
+.btn-acc,.v2 .btn-acc,.plan:not(.hot) .btn,.cta-form .btn{
+  background:radial-gradient(120px circle at var(--mx,50%) var(--my,-20px),rgba(255,255,255,.6),transparent 70%),linear-gradient(180deg,#DCFB6C,#C8F23B 45%,#B7E12A);color:var(--ink);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -8px 14px -8px rgba(90,120,0,.45),inset 0 0 0 1px rgba(255,255,255,.28),0 10px 30px -10px rgba(200,242,59,.55)}
+.plan:not(.hot) .btn{background:radial-gradient(120px circle at var(--mx,50%) var(--my,-20px),rgba(255,255,255,.3),transparent 70%),rgba(255,255,255,.13);color:#fff;box-shadow:var(--lg-edge)}
+.plan.hot .btn,.btn-dark,.cta-form .btn{background:radial-gradient(120px circle at var(--mx,50%) var(--my,-20px),rgba(255,255,255,.35),transparent 70%),#0C0E08;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.1)}
+:is(.btn,.opt,.cbtn,.back-fix,.lang button,.switch button,.card,.bn-c,.cmp-tabs button,.quiz-close,.conn-row b){transition-property:transform,scale,border-color,box-shadow,background-color,color,opacity;transition-duration:.35s,.55s,.35s,.35s,.3s,.3s,.4s;transition-timing-function:ease-out,var(--spring),ease,ease,ease,ease,ease}
+:is(.btn,.opt,.cbtn,.back-fix,.lang button,.switch button,.card,.bn-c,.cmp-tabs button,.quiz-close):active{scale:.955}
+
+/* Переключатели */
+.lang{padding:4px;gap:2px;border-radius:999px}
+.lang button{padding:6px 10px}
+.lang button[aria-pressed="true"],.switch button[aria-pressed="true"]{background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(255,255,255,.86));color:var(--ink);box-shadow:inset 0 1px 1px #fff,0 4px 14px rgba(0,0,0,.35)}
+.v2 .switch button[aria-pressed="true"]{background:linear-gradient(180deg,#DCFB6C,#C8F23B 50%,#B7E12A)}
+
+/* Шапка */
+.header{background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03)),rgba(8,9,8,.74)!important;border-bottom:0!important;box-shadow:inset 0 -1px 0 rgba(255,255,255,.1),inset 0 1px 0 rgba(255,255,255,.1);-webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur)}
+.head-cta{white-space:nowrap}
+.nav-call{display:none!important}
+.callpop{position:fixed;z-index:45;padding:18px 20px;border-radius:26px;display:grid;gap:8px;min-width:230px;background:var(--lg-bg),rgba(13,15,12,.75)!important;animation:lg-pop .45s var(--spring) both;transform-origin:80% 0}
+.callpop.lg{position:fixed}
+.callpop small{color:#A7AC9E;font-size:13px}
+.callpop b{font-size:21px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;user-select:all}
+@keyframes lg-pop{from{opacity:0;scale:.8}to{opacity:1;scale:1}}
+
+/* Квиз */
+.modal{background:rgba(4,5,4,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.quiz{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 45%),rgba(16,18,14,.82)!important;animation:lg-up .5s cubic-bezier(.2,.9,.3,1.15)}
+@keyframes lg-up{from{translate:0 24px}to{translate:0 0}}
+.opt,.field input{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.opt[aria-pressed="true"]{background:linear-gradient(180deg,#DCFB6C,#C8F23B)}
+.quiz-close{background:rgba(255,255,255,.07)}
+
+/* Кнопка «Назад» на странице проекта */
+.back-fix{position:fixed!important;left:max(16px,calc((100vw - 1280px)/2 - 100px));top:88px;z-index:19;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;color:#fff;text-decoration:none;font-weight:600;font-size:15px;background:var(--lg-bg),rgba(13,15,12,.6)!important}
+.case .case-top{padding-top:104px}
+.case .facts{gap:0}.case .facts>div{background:none;box-shadow:inset -1px 0 0 rgba(255,255,255,.07)}
+body.case{background:radial-gradient(1100px 700px at 85% -10%,rgba(200,242,59,.09),transparent 60%),radial-gradient(900px 700px at 0 60%,rgba(120,200,255,.05),transparent 60%),var(--bg);background-attachment:fixed}
+html.fx .case .next::after{z-index:2}
+
+/* Переход между страницами */
+::view-transition-old(root){animation:vt-out .35s cubic-bezier(.4,0,.7,.2) both}
+::view-transition-new(root){animation:vt-in .5s cubic-bezier(.2,.7,.2,1) both}
+::view-transition-group(case-shot){animation-duration:.6s;animation-timing-function:cubic-bezier(.3,.9,.2,1)}
+.big-shot{view-transition-name:case-shot}
+@keyframes vt-out{to{opacity:0;scale:.98;filter:blur(6px)}}
+@keyframes vt-in{from{opacity:0;translate:0 24px}}
+html.page-in body{transition:opacity .26s;animation:vt-fade .4s both}
+html.page-out body{opacity:0;animation:none}
+@keyframes vt-fade{from{opacity:0}}
+
+@media (max-width:1180px) and (min-width:901px){.v2 .nav,.nav{gap:16px!important;font-size:13.5px!important}.head-cta{padding:10px 14px!important;font-size:13px!important}}
+@media (max-width:900px){
+  .nav{background:#0E100C!important}
+  .nav-call.btn{display:inline-flex!important;margin-top:12px;color:var(--ink)!important;border-top:0;padding:14px 0}
+}
+@media (max-width:400px){.lang button{padding:6px 7px;font-size:12px}.head-right{gap:8px}.header .wrap{gap:8px}.logo span{font-size:15px!important;letter-spacing:.06em}}
+
+/* Слабые устройства и «уменьшить движение» */
+html.lite *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.lite{--lg-bg:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.04)),rgba(18,20,16,.88)}
+@media (prefers-reduced-motion:reduce){
+
+  .quiz,.callpop{animation:none}
+  :is(.btn,.opt,.cbtn,.card):active{scale:1}
+}

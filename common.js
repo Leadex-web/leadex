@@ -5,8 +5,10 @@
   const LOGO = '<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 24 L12 4 L16 4 L8 24 Z" fill="#FFFFFF"/><path d="M15 24 L22 24 L18.5 15 Z" fill="#C8F23B"/></svg>';
   const TRI = '<svg width="14" height="14" viewBox="0 0 28 28" aria-hidden="true"><path d="M7 24 L21 24 L14 6 Z" fill="#C8F23B"/></svg>';
 
+  const TEL = 'tel:' + window.LEADEX.phone.replace(/\s/g, '');
+
   function getLang() {
-    try { const l = localStorage.getItem('lx-lang'); if (l === 'ru' || l === 'uz') return l; } catch (e) {}
+    try { const l = localStorage.getItem('lx-lang'); if (window.I18N[l]) return l; } catch (e) {}
     return 'ru';
   }
   let lang = getLang();
@@ -29,6 +31,10 @@
     document.querySelectorAll('[data-i18n-html]').forEach((el) => {
       const v = d[el.dataset.i18nHtml]; if (typeof v === 'string') el.innerHTML = v;
     });
+    if (document.body.classList.contains('v2')) { // заголовок вкладки и описание — только на главной
+      document.title = d.title;
+      const m = document.querySelector('meta[name="description"]'); if (m) m.content = d.descr;
+    }
     document.querySelectorAll('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
     const burger = document.querySelector('.burger'); if (burger) burger.setAttribute('aria-label', d.menu);
   }
@@ -39,17 +45,19 @@
     <header class="header"><div class="wrap">
       <a class="logo" href="${p}#top">${LOGO}<span>LEADEX</span></a>
       <nav class="nav" id="nav">
+        <a href="${p}#about" data-i18n="nav_about"></a>
         <a href="${p}#works" data-i18n="nav_works"></a>
         <a href="${p}#prices" data-i18n="nav_prices"></a>
         <a href="${p}#steps" data-i18n="nav_steps"></a>
-        <a href="${p}#team" data-i18n="nav_team"></a>
+        <a class="btn btn-acc nav-call" href="${TEL}" data-call data-i18n="discuss"></a>
       </nav>
       <div class="head-right">
         <div class="lang" role="group" aria-label="Language">
           <button type="button" data-lang="ru">RU</button>
           <button type="button" data-lang="uz">UZ</button>
+          <button type="button" data-lang="en">EN</button>
         </div>
-        <button type="button" class="btn btn-acc btn-sm head-cta" data-quiz data-i18n="discuss"></button>
+        <a class="btn btn-acc btn-sm head-cta" href="${TEL}" data-call data-i18n="discuss"></a>
         <button type="button" class="burger" aria-expanded="false" aria-controls="nav">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
@@ -57,13 +65,37 @@
     </div></header>`;
   }
 
+  // Ссылка на соцсеть. Пока в i18n.js стоит '#', клик ничего не делает.
+  const link = (url, html, cls = '') => (url === '#'
+    ? `<a href="#" data-soon class="${cls}">${html}</a>`
+    : `<a href="${esc(url)}" target="_blank" rel="noopener" class="${cls}">${html}</a>`);
+
+  // Кнопка «Связаться с менеджером»: на телефоне звонит, на компьютере показывает номер
+  function callPop(a) {
+    const old = document.querySelector('.callpop');
+    if (old) { old.remove(); if (old._for === a) return; }
+    const d = t(), p = document.createElement('div');
+    p.className = 'callpop lg'; p._for = a; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', d.call_title);
+    p.innerHTML = `<small>${esc(d.call_title)}</small><b>${esc(window.LEADEX.phone)}</b><button type="button" class="btn btn-acc btn-sm">${esc(d.copy_btn)}</button>`;
+    document.body.appendChild(p);
+    const r = a.getBoundingClientRect();
+    p.style.top = r.bottom + 12 + 'px';
+    p.style.left = Math.max(16, Math.min(r.right - p.offsetWidth, innerWidth - p.offsetWidth - 16)) + 'px';
+    const b = p.querySelector('button'); b.focus();
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(window.LEADEX.phone); } catch (e) {
+        const i = document.createElement('textarea'); i.value = window.LEADEX.phone; document.body.appendChild(i); i.select(); document.execCommand('copy'); i.remove();
+      }
+      b.textContent = t().copied; setTimeout(() => p.remove(), 1400);
+    });
+  }
+
   function footer() {
     const L = window.LEADEX;
-    const phone = L.phone ? `<a href="tel:${esc(L.phone.replace(/\s/g, ''))}">${esc(L.phone)}</a>` : '<span data-i18n="phone"></span>';
     return `
     <footer class="wrap footer">
       <span class="brand">LEADEX</span>
-      <div><a href="${esc(L.telegram)}" target="_blank" rel="noopener">Telegram</a><a href="${esc(L.instagram)}" target="_blank" rel="noopener">Instagram</a>${phone}</div>
+      <div>${link(L.telegram, 'Telegram')}${link(L.instagram, 'Instagram')}<a href="${TEL}">${esc(L.phone)}</a></div>
       <span data-i18n="copy"></span>
     </footer>`;
   }
@@ -85,9 +117,10 @@
   const Q = { step: 0, answers: [], state: 'ask', error: '', name: '', contact: '' };
   function pack() {
     const i = Q.answers[1] == null ? -1 : Q.answers[1]; // номер ответа на вопрос «Что вам нужно?»
-    if (i === 0) return ['Silver', '399 $'];
-    if (i === 2) return ['Platinum', '1299 $'];
-    return ['Gold', '749 $'];
+    const usd = t().usd;
+    if (i === 0) return ['Silver', usd(399)];
+    if (i === 2) return ['Platinum', usd(1299)];
+    return ['Gold', usd(749)];
   }
 
   function quizHTML() {
@@ -112,7 +145,7 @@
           <label class="field"><span>${esc(d.q_contact)}</span><input name="contact" autocomplete="tel" placeholder="${esc(d.q_contact_ph)}" value="${esc(Q.contact)}" required></label>
           <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
           ${Q.error ? `<p class="err" role="alert">${esc(Q.error)}</p>` : ''}
-          ${Q.error === d.q_fail ? `<a class="btn btn-line" style="width:100%;margin-bottom:12px" href="${esc(window.LEADEX.telegram)}" target="_blank" rel="noopener">${esc(d.q_tg)}</a>` : ''}
+          ${Q.error === d.q_fail ? `<a class="btn btn-line" style="width:100%;margin-bottom:12px" href="${window.LEADEX.telegram === '#' ? TEL : esc(window.LEADEX.telegram)}" ${window.LEADEX.telegram === '#' ? '' : 'target="_blank" rel="noopener"'}>${esc(window.LEADEX.telegram === '#' ? window.LEADEX.phone : d.q_tg)}</a>` : ''}
           <button type="submit" class="btn btn-acc" style="width:100%" ${busy ? 'disabled' : ''}>${esc(busy ? d.q_sending : d.q_send)}</button>
         </form>`;
     }
@@ -205,16 +238,21 @@
     document.body.insertAdjacentHTML('afterbegin', header(home));
     document.body.insertAdjacentHTML('beforeend', footer());
     document.addEventListener('click', (e) => {
+      if (e.target.closest('[data-soon]')) e.preventDefault();
+      const call = e.target.closest('[data-call]');
+      if (call && matchMedia('(pointer: fine)').matches) { e.preventDefault(); callPop(call); }
+      else if (!e.target.closest('.callpop')) { const p = document.querySelector('.callpop'); if (p) p.remove(); }
       const b = e.target.closest('.lang button'); if (b) setLang(b.dataset.lang);
       const burger = e.target.closest('.burger');
       const nav = document.getElementById('nav');
       if (burger) { const open = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', String(open)); }
       else if (e.target.closest('.nav a')) { nav.classList.remove('open'); document.querySelector('.burger').setAttribute('aria-expanded', 'false'); }
     });
+    document.addEventListener('keydown', (e) => { const p = e.key === 'Escape' && document.querySelector('.callpop'); if (p) { p.remove(); p._for.focus(); } });
     initQuiz();
     listeners.push(() => renderQuiz());
     document.documentElement.lang = lang;
   }
 
-  window.LX = { esc, CHECK, TRI, t, lang: () => lang, onLang: (fn) => listeners.push(fn), applyStatic, reveal, init };
+  window.LX = { openQuiz, link, TEL, esc, CHECK, TRI, t, lang: () => lang, onLang: (fn) => listeners.push(fn), applyStatic, reveal, init };
 })();

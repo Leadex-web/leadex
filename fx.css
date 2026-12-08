@@ -1,25 +1,5 @@
 /* ===== Эффекты Leadex. Выключаются сами, если в системе включено «уменьшить движение». ===== */
 
-/* Шторка до запуска скрипта (чтобы не мигало) */
-html.fx-cover::after,html.fx-cover-lime::after{content:'';position:fixed;inset:0;z-index:999;background:#0A0A0A;animation:fx-safety 0s 3.5s forwards}
-html.fx-cover-lime::after{background:#C8F23B}
-@keyframes fx-safety{to{opacity:0;visibility:hidden}}
-html.fx-hold .in,html.fx-hold .mark{animation-play-state:paused}
-
-/* Заставка */
-.fx-ov{position:fixed;inset:0;z-index:1000;background:#0A0A0A;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
-.fx-ov svg path{transform-box:fill-box}
-.fx-ov .a{transform-origin:50% 100%;animation:fx-bar .6s cubic-bezier(.7,0,.2,1) both}
-.fx-ov .b{transform-origin:50% 100%;animation:fx-pop .5s .35s cubic-bezier(.3,1.6,.5,1) both}
-@keyframes fx-bar{from{transform:translateY(-120%) skewX(-20deg);opacity:0}to{transform:none;opacity:1}}
-@keyframes fx-pop{from{transform:scale(0) rotate(-90deg)}to{transform:none}}
-.fx-word{display:flex;gap:.18em;font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(28px,5vw,56px);letter-spacing:.12em;overflow:hidden}
-.fx-word span{display:inline-block;animation:fx-letter .7s cubic-bezier(.2,.8,.2,1) both}
-@keyframes fx-letter{from{transform:translateY(110%)}to{transform:none}}
-.fx-count{position:absolute;right:32px;bottom:24px;font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(56px,10vw,140px);line-height:1;color:#1F1F1F;font-variant-numeric:tabular-nums}
-.fx-count i{font-style:normal;color:#C8F23B}
-.fx-wipe{position:fixed;inset:0;z-index:1001;background:#C8F23B;transform:translateY(100%);pointer-events:none}
-
 /* Полоса прокрутки сверху */
 .fx-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:40;background:#C8F23B;transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
 
@@ -88,7 +68,7 @@ html.fx .cta::after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-
 @keyframes fx-shine{0%,60%{left:-60%}100%{left:130%}}
 
 @media (prefers-reduced-motion:reduce){
-  .fx-ov,.fx-wipe,.fx-field,.fx-dot,.fx-ring,.fx-progress{display:none!important}
+  .fx-field,.fx-dot,.fx-ring,.fx-progress{display:none!important}
   html.fx body::before,.plan.hot::before,.plan.hot::after,html.fx .cta::after{animation:none!important}
   .fx-wi{transform:none!important;transition:none!important}
 }
