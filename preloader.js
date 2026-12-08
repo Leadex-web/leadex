@@ -8,6 +8,7 @@
   const again = get(localStorage, 'lx-intro');
   try { localStorage.setItem('lx-intro', '1'); } catch (e) {}
 
+  window.lxIntro = true;
   const cv = document.createElement('canvas');
   cv.setAttribute('aria-hidden', 'true');
   cv.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;z-index:9999;background:#07080A;cursor:pointer';
@@ -112,7 +113,7 @@
     }
     if (f <= 0) word(now);
     else { // слово осыпается → частицы собираются в логотип → логотип улетает в шапку
-      if (!bits) shatter();
+      if (!bits) { shatter(); dispatchEvent(new Event('lx:reveal')); }
       const t = (now - T.fall) / 1000, gt = (now - T.gather) / (T.fly - T.gather - 150), ft = (now - T.fly) / (T.end - T.fly);
       const cx = W / 2, cy = H * 0.52, Z = 0.8, m = mark();
       const R = m ? m.querySelector('svg').getBoundingClientRect() : { left: 16, top: 16, width: 28, height: 28 };
