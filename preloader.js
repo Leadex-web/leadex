@@ -1,12 +1,10 @@
 // Заставка «Матрица»: слэш → код с числом 2331 → /LEADEX → «/» становится логотипом →
 // слово осыпается, частицы снова собираются в логотип с буквами и улетают в шапку.
-// Сайт открывается на 6,5 с (повторный заход, без кода, — на 4,5 с), потом частицы ещё 4 с летят поверх него (числа в строке «const T», мс). Сайт грузится под ней.
+// Код «Матрицы» показывается при каждом заходе и обновлении страницы. Сайт открывается на 6,5 с, потом частицы ещё 4 с летят поверх него (числа в строке «const T», мс). Сайт грузится под ней.
 (function () {
   const get = (s, k) => { try { return s.getItem(k); } catch (e) { return null; } };
   const nav = (performance.getEntriesByType('navigation')[0] || {}).type;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || get(sessionStorage, 'lx-restore') || nav === 'back_forward') return;
-  const again = get(localStorage, 'lx-intro');
-  try { localStorage.setItem('lx-intro', '1'); } catch (e) {}
 
   window.lxIntro = true;
   const cv = document.createElement('canvas');
@@ -18,7 +16,7 @@
   cv.width = W * D; cv.height = H * D; c.scale(D, D);
 
   // время, мс
-  const T = again ? { rain: 0, word: 1500, lock: 3000, logo: 3200, fall: 4500, gather: 5900, fly: 7200, end: 8500 } : { rain: 1000, word: 3100, lock: 5000, logo: 5200, fall: 6500, gather: 7900, fly: 9200, end: 10500 };
+  const T = { rain: 1000, word: 3100, lock: 5000, logo: 5200, fall: 6500, gather: 7900, fly: 9200, end: 10500 };
   const clamp = (v) => Math.max(0, Math.min(1, v)), out = (k) => 1 - Math.pow(1 - k, 3);
   const MONO = "'JetBrains Mono',Menlo,Consolas,monospace", AB = '0123456789{}<>/=;:+*$#ABCDEFLX', rnd = (s) => s[Math.random() * s.length | 0];
   // «Матрица»: катакана вперемешку с кодом, символы мигают и меняются, у столбцов разная глубина
@@ -93,7 +91,7 @@
     c.clearRect(0, 0, W, H);
     if (f > 0) { cv.style.background = 'none'; cv.style.pointerEvents = 'none'; c.globalAlpha = 1 - out(clamp(f * 1.25)); c.fillStyle = '#07080A'; c.fillRect(0, 0, W, H); c.globalAlpha = 1; }
 
-    if (!again && now > T.rain && f < 1) { // код столбцами
+    if (now > T.rain && f < 1) { // код столбцами
       c.font = `500 ${FS}px ${MONO}`; c.textAlign = 'left'; c.textBaseline = 'top';
       const a = clamp((now - T.rain) / 200) * (1 - clamp((now - T.lock + 150) / 350));
       if (a > 0) for (const k of cols) {
