@@ -5,7 +5,7 @@
 // langs — на каких языках сайт клиента (по умолчанию RU · UZ · EN).
 window.WORKS = [
   {
-    id: 'aroma-team', url: 'https://smoke-web.github.io/aroma-team/', langs: 'RU · UZ',
+    id: 'aroma-team', url: 'https://leadex-web.github.io/aroma-team/', langs: 'RU · UZ',
     cover: 'img/aroma-cover.jpg', shot: 'img/aroma-main.jpg', phones: ['img/aroma-phone-1.jpg', 'img/aroma-phone-2.jpg', 'img/aroma-phone-3.jpg'],
     ru: { name: 'Aroma-Team', niche: 'Ароматизация помещений', about: 'Компания из Ташкента: подбирает ароматы и устанавливает аромадиффузоры для магазинов, отелей, ресторанов и офисов в пяти городах Узбекистана.' },
     uz: { name: 'Aroma-Team', niche: 'Xonalarni xushbo‘ylash', about: 'Toshkentdagi kompaniya: O‘zbekistonning beshta shahrida do‘konlar, mehmonxonalar, restoranlar va ofislar uchun xushbo‘y hidlar tanlaydi hamda aromadiffuzorlar o‘rnatadi.' },
