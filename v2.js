@@ -117,7 +117,7 @@ const REVEAL_ANIMATION = 'triangle'; // раскрытие «О нас»: 'trian
       q.el.style.opacity = (0.6 + 0.4 * e).toFixed(2);
     });
     el.style.setProperty('--win', out3(clamp((asmP - 0.3) / 0.6)).toFixed(3));
-    el.classList.toggle('done', asmP > 0.97);
+    el.classList.toggle('built', asmP > 0.97);
   }
 
   // ---------- Интеграции ----------
