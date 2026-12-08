@@ -80,10 +80,11 @@ const REVEAL_ANIMATION = 'triangle'; // раскрытие «О нас»: 'trian
   // ---------- Первый экран: сайт собирается ----------
   // [класс, x, y (в долях сцены), поворот, масштаб, начало]
   const PIECES = [
-    ['a-bar', 0.06, -0.5, -9, 0.9, 0], ['a-nav', -0.06, -0.35, 12, 0.95, 0.05], ['a-copy', -0.1, 0.12, -14, 0.9, 0.12],
-    ['a-img', 0.3, -0.3, 16, 0.85, 0.16], ['a-btn', 0.34, 0.2, -22, 1.2, 0.24], ['a-c1', -0.12, 0.42, 22, 0.95, 0.28],
-    ['a-c2', 0.06, 0.5, -14, 1.1, 0.32], ['a-c3', 0.2, 0.1, 24, 0.95, 0.36], ['a-form', 0.12, 0.5, 9, 0.9, 0.4]
+    ['a-bar', 0.16, -0.42, -10, 0.66, 0], ['a-nav', -0.16, -0.2, 13, 0.72, 0.05], ['a-copy', -0.16, 0.16, -16, 0.72, 0.12],
+    ['a-img', 0.3, -0.26, 18, 0.7, 0.16], ['a-btn', 0.36, 0.06, -24, 0.9, 0.24], ['a-c1', -0.2, 0.42, 24, 0.8, 0.28],
+    ['a-c2', -0.02, 0.24, -16, 0.85, 0.32], ['a-c3', 0.2, 0.06, 26, 0.8, 0.36], ['a-form', 0.24, 0.48, 10, 0.62, 0.4]
   ];
+  const AIR = 0.35; // видимость разлетевшихся блоков: 0 — не видно, 1 — полностью
   let pieces = [], asmP = 0;
   function buildAsm() {
     const t = d(), card = (i) => `<div class="pc a-c${i + 1}"><svg viewBox="0 0 28 28"><path d="M7 24 L21 24 L14 6 Z" fill="#C8F23B"/></svg><b>${esc(t.asm_cards[i])}</b><u></u><u></u></div>`;
@@ -114,7 +115,7 @@ const REVEAL_ANIMATION = 'triangle'; // раскрытие «О нас»: 'trian
       const e = io3(clamp((asmP - q.a) / 0.58)), k = 1 - e;
       const fx = Math.sin(t * 0.7 + i * 1.7) * 8 * k, fy = Math.cos(t * 0.6 + i * 2.1) * 8 * k;
       q.el.style.transform = k < 0.001 ? 'none' : `translate3d(${(q.x * r.width * far * k + fx).toFixed(1)}px,${(q.y * r.height * 0.6 * far * k + fy).toFixed(1)}px,0) rotate(${(q.r * k).toFixed(2)}deg) scale(${(1 + (q.s - 1) * k).toFixed(3)})`;
-      q.el.style.opacity = (0.6 + 0.4 * e).toFixed(2);
+      q.el.style.opacity = (AIR + (1 - AIR) * e).toFixed(2);
     });
     el.style.setProperty('--win', out3(clamp((asmP - 0.3) / 0.6)).toFixed(3));
     el.classList.toggle('built', asmP > 0.97);
