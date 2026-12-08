@@ -1,0 +1,220 @@
+// Общее для всех страниц: язык, шапка, подвал, анимации, квиз.
+(function () {
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const CHECK = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>';
+  const LOGO = '<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 24 L12 4 L16 4 L8 24 Z" fill="#FFFFFF"/><path d="M15 24 L22 24 L18.5 15 Z" fill="#C8F23B"/></svg>';
+  const TRI = '<svg width="14" height="14" viewBox="0 0 28 28" aria-hidden="true"><path d="M7 24 L21 24 L14 6 Z" fill="#C8F23B"/></svg>';
+
+  function getLang() {
+    try { const l = localStorage.getItem('lx-lang'); if (l === 'ru' || l === 'uz') return l; } catch (e) {}
+    return 'ru';
+  }
+  let lang = getLang();
+  const listeners = [];
+  const t = () => window.I18N[lang];
+
+  function setLang(l) {
+    lang = l;
+    try { localStorage.setItem('lx-lang', l); } catch (e) {}
+    document.documentElement.lang = l;
+    applyStatic();
+    listeners.forEach((fn) => fn());
+  }
+
+  function applyStatic() {
+    const d = t();
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const v = d[el.dataset.i18n]; if (typeof v === 'string') el.textContent = v;
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+      const v = d[el.dataset.i18nHtml]; if (typeof v === 'string') el.innerHTML = v;
+    });
+    document.querySelectorAll('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    const burger = document.querySelector('.burger'); if (burger) burger.setAttribute('aria-label', d.menu);
+  }
+
+  function header(home) {
+    const p = home ? '' : 'index.html';
+    return `
+    <header class="header"><div class="wrap">
+      <a class="logo" href="${p}#top">${LOGO}<span>LEADEX</span></a>
+      <nav class="nav" id="nav">
+        <a href="${p}#works" data-i18n="nav_works"></a>
+        <a href="${p}#prices" data-i18n="nav_prices"></a>
+        <a href="${p}#steps" data-i18n="nav_steps"></a>
+        <a href="${p}#team" data-i18n="nav_team"></a>
+      </nav>
+      <div class="head-right">
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="ru">RU</button>
+          <button type="button" data-lang="uz">UZ</button>
+        </div>
+        <button type="button" class="btn btn-acc btn-sm head-cta" data-quiz data-i18n="discuss"></button>
+        <button type="button" class="burger" aria-expanded="false" aria-controls="nav">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div></header>`;
+  }
+
+  function footer() {
+    const L = window.LEADEX;
+    const phone = L.phone ? `<a href="tel:${esc(L.phone.replace(/\s/g, ''))}">${esc(L.phone)}</a>` : '<span data-i18n="phone"></span>';
+    return `
+    <footer class="wrap footer">
+      <span class="brand">LEADEX</span>
+      <div><a href="${esc(L.telegram)}" target="_blank" rel="noopener">Telegram</a><a href="${esc(L.instagram)}" target="_blank" rel="noopener">Instagram</a>${phone}</div>
+      <span data-i18n="copy"></span>
+    </footer>`;
+  }
+
+  // Плавное появление при прокрутке
+  let io;
+  function reveal(root) {
+    const els = (root || document).querySelectorAll('.reveal:not(.seen)');
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      els.forEach((e) => e.classList.add('seen')); return;
+    }
+    io = io || new IntersectionObserver((list) => list.forEach((en) => {
+      if (en.isIntersecting) { en.target.classList.add('seen'); io.unobserve(en.target); }
+    }), { rootMargin: '0px 0px -8% 0px' });
+    els.forEach((e) => io.observe(e));
+  }
+
+  // ---------- Квиз ----------
+  const Q = { step: 0, answers: [], state: 'ask', error: '', name: '', contact: '' };
+  function pack() {
+    const i = Q.answers[1] == null ? -1 : Q.answers[1]; // номер ответа на вопрос «Что вам нужно?»
+    if (i === 0) return ['Silver', '399 $'];
+    if (i === 2) return ['Platinum', '1299 $'];
+    return ['Gold', '749 $'];
+  }
+
+  function quizHTML() {
+    const d = t();
+    const shown = Q.state === 'done' ? 4 : Q.step + 1;
+    const label = Q.state === 'done' ? d.q_done_label : d.q_step(Q.step + 1);
+    let body = '';
+    if (Q.state === 'done') {
+      body = `<div class="done"><div class="ok">${CHECK.replace('stroke-width="2.6"', 'stroke="#0A0A0A" stroke-width="3"').replace('width="20" height="20"', 'width="28" height="28"')}</div>
+        <h2 id="quiz-title">${esc(d.q_thanks)}</h2><p class="soft" style="margin:0">${esc(d.q_thanks_sub)}</p></div>`;
+    } else if (Q.step < 3) {
+      const cur = d.quiz[Q.step];
+      body = `<h2 id="quiz-title">${esc(cur.q)}</h2><div class="opts">` +
+        cur.o.map((o, i) => `<button type="button" class="opt" data-opt="${i}" aria-pressed="${Q.answers[Q.step] === i}">${esc(o)}</button>`).join('') + '</div>';
+    } else {
+      const [p, price] = pack();
+      const busy = Q.state === 'sending';
+      body = `<h2 id="quiz-title" style="margin-bottom:8px">${esc(d.q_pack(p))}</h2>
+        <p class="soft" style="margin:0 0 20px">${esc(d.q_price(price))}</p>
+        <form id="quiz-form" novalidate>
+          <label class="field"><span>${esc(d.q_name)}</span><input name="name" autocomplete="name" placeholder="${esc(d.q_name_ph)}" value="${esc(Q.name)}" required></label>
+          <label class="field"><span>${esc(d.q_contact)}</span><input name="contact" autocomplete="tel" placeholder="${esc(d.q_contact_ph)}" value="${esc(Q.contact)}" required></label>
+          <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+          ${Q.error ? `<p class="err" role="alert">${esc(Q.error)}</p>` : ''}
+          ${Q.error === d.q_fail ? `<a class="btn btn-line" style="width:100%;margin-bottom:12px" href="${esc(window.LEADEX.telegram)}" target="_blank" rel="noopener">${esc(d.q_tg)}</a>` : ''}
+          <button type="submit" class="btn btn-acc" style="width:100%" ${busy ? 'disabled' : ''}>${esc(busy ? d.q_sending : d.q_send)}</button>
+        </form>`;
+    }
+    const back = Q.state !== 'done' && Q.step > 0 ? `<button type="button" class="back" data-back>${esc(d.q_back)}</button>` : '';
+    return `<div class="quiz" role="dialog" aria-modal="true" aria-labelledby="quiz-title">
+      <button type="button" class="quiz-close" data-close aria-label="${esc(d.q_close)}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div class="quiz-meta"><span>${esc(label)}</span><span>${esc(d.q_time)}</span></div>
+      <div class="bar"><div style="width:${Math.round((shown / 4) * 100)}%"></div></div>
+      ${body}${back}</div>`;
+  }
+
+  let modal, lastFocus;
+  function renderQuiz(focusFirst) {
+    if (!modal || modal.hidden) return;
+    modal.innerHTML = quizHTML();
+    if (focusFirst) {
+      const f = modal.querySelector('.opt, input[name="name"], .done h2, .quiz-close');
+      if (f) { if (f.tagName === 'H2') f.tabIndex = -1; f.focus(); }
+    }
+  }
+  function openQuiz() {
+    lastFocus = document.activeElement;
+    if (Q.state === 'done') { Q.step = 0; Q.answers = []; Q.state = 'ask'; }
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    dispatchEvent(new Event('lx:quiz-open'));
+    renderQuiz(true);
+  }
+  function closeQuiz() {
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    dispatchEvent(new Event('lx:quiz-close'));
+    if (lastFocus) lastFocus.focus();
+  }
+
+  async function submit(form) {
+    const d = t();
+    const fd = new FormData(form);
+    Q.name = String(fd.get('name') || '').trim();
+    Q.contact = String(fd.get('contact') || '').trim();
+    if (fd.get('website')) { Q.state = 'done'; renderQuiz(true); return; } // бот-ловушка
+    if (!Q.name || Q.contact.length < 4) { Q.error = d.q_need; renderQuiz(); return; }
+    let last = 0; try { last = +localStorage.getItem('lx-sent') || 0; } catch (e) {}
+    if (Date.now() - last < 60000) { Q.error = d.q_wait; renderQuiz(); return; }
+
+    const ru = window.I18N.ru.quiz;
+    const payload = {
+      business: ru[0].o[Q.answers[0]], need: ru[1].o[Q.answers[1]], when: ru[2].o[Q.answers[2]],
+      pack: pack()[0], name: Q.name.slice(0, 100), contact: Q.contact.slice(0, 100),
+      lang, page: location.pathname + location.search, website: ''
+    };
+    Q.state = 'sending'; Q.error = ''; renderQuiz();
+    try {
+      const r = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      try { localStorage.setItem('lx-sent', String(Date.now())); } catch (e) {}
+      Q.state = 'done'; Q.name = ''; Q.contact = '';
+      renderQuiz(true);
+    } catch (e) {
+      Q.state = 'ask'; Q.error = d.q_fail; renderQuiz();
+    }
+  }
+
+  function initQuiz() {
+    modal = document.createElement('div');
+    modal.className = 'modal'; modal.hidden = true;
+    document.body.appendChild(modal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal || e.target.closest('[data-close]')) return closeQuiz();
+      const o = e.target.closest('[data-opt]');
+      if (o) { Q.answers = Q.answers.slice(0, Q.step); Q.answers[Q.step] = +o.dataset.opt; Q.step++; Q.error = ''; return renderQuiz(true); }
+      if (e.target.closest('[data-back]')) { Q.step = Math.max(0, Q.step - 1); Q.error = ''; return renderQuiz(true); }
+    });
+    modal.addEventListener('submit', (e) => { e.preventDefault(); submit(e.target); });
+    modal.addEventListener('input', (e) => { if (e.target.name === 'name') Q.name = e.target.value; if (e.target.name === 'contact') Q.contact = e.target.value; });
+    modal.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeQuiz();
+      if (e.key === 'Tab') { // держим фокус внутри окна
+        const f = [...modal.querySelectorAll('button:not([disabled]), input:not([tabindex="-1"]), a[href]')];
+        if (!f.length) return;
+        if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+      }
+    });
+    document.addEventListener('click', (e) => { if (e.target.closest('[data-quiz]')) { e.preventDefault(); openQuiz(); } });
+    if (location.hash === '#quiz') setTimeout(openQuiz, 300);
+  }
+
+  function init(home) {
+    document.body.insertAdjacentHTML('afterbegin', header(home));
+    document.body.insertAdjacentHTML('beforeend', footer());
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest('.lang button'); if (b) setLang(b.dataset.lang);
+      const burger = e.target.closest('.burger');
+      const nav = document.getElementById('nav');
+      if (burger) { const open = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', String(open)); }
+      else if (e.target.closest('.nav a')) { nav.classList.remove('open'); document.querySelector('.burger').setAttribute('aria-expanded', 'false'); }
+    });
+    initQuiz();
+    listeners.push(() => renderQuiz());
+    document.documentElement.lang = lang;
+  }
+
+  window.LX = { esc, CHECK, TRI, t, lang: () => lang, onLang: (fn) => listeners.push(fn), applyStatic, reveal, init };
+})();

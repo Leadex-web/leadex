@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leadex — сайты, которые приводят клиентов</title>
+<meta name="description" content="Студия сайтов в Ташкенте. Сайты для салонов, клиник, учебных центров, магазинов и кафе. RU + UZ, заявки в Telegram.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='6' fill='%230A0A0A'/%3E%3Cpath d='M4 24 L12 4 L16 4 L8 24 Z' fill='%23fff'/%3E%3Cpath d='M15 24 L22 24 L18.5 15 Z' fill='%23C8F23B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var c=document.documentElement.classList;c.add('fx-hold');if(sessionStorage.getItem('fx-trans'))c.add('fx-cover-lime');else if(!sessionStorage.getItem('fx-intro'))c.add('fx-cover');setTimeout(function(){c.remove('fx-hold','fx-cover','fx-cover-lime')},4000)}}catch(e){}</script>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="fx.css">
+<link rel="stylesheet" href="build.css">
+</head>
+<body>
+<main>
+  <!-- Первый экран -->
+  <section id="top" class="wrap hero">
+    <p class="eyebrow in" style="animation-delay:.05s" data-i18n="hero_eyebrow"></p>
+    <h1 class="in" style="animation-delay:.15s" data-i18n-html="hero_h1"></h1>
+    <p class="lead in" style="animation-delay:.3s" data-i18n="hero_lead"></p>
+    <div class="actions in" style="animation-delay:.45s">
+      <a class="btn btn-white" href="#works" data-i18n="hero_btn1"></a>
+      <button type="button" class="btn btn-line" data-quiz data-i18n="hero_btn2"></button>
+    </div>
+    <div class="facts in" style="animation-delay:.6s">
+      <div><b data-i18n="f1b"></b><span data-i18n="f1s"></span></div>
+      <div><b data-i18n="f2b"></b><span data-i18n="f2s"></span></div>
+      <div><b data-i18n="f3b"></b><span data-i18n="f3s"></span></div>
+      <div><b data-i18n="f4b"></b><span data-i18n="f4s"></span></div>
+    </div>
+  </section>
+
+  <!-- Бегущая строка -->
+  <div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+
+  <!-- Манифест -->
+  <section class="wrap manifesto"><p class="mf" data-i18n-html="manifesto"></p></section>
+
+  <!-- Работы -->
+  <section id="works" class="wrap sec">
+    <div class="sec-head">
+      <h2 class="sec-title reveal" data-i18n="works_title"></h2>
+      <p class="muted" data-i18n="works_hint"></p>
+    </div>
+    <div class="works" id="works-grid"></div>
+  </section>
+
+  <!-- Тарифы -->
+  <section id="prices" class="wrap sec" style="padding-top:96px;padding-bottom:96px">
+    <div class="center">
+      <p class="eyebrow" data-i18n="prices_eyebrow"></p>
+      <h2 class="reveal" data-i18n="prices_title"></h2>
+      <p class="soft" data-i18n="prices_lead"></p>
+    </div>
+    <div class="switch-wrap">
+      <div class="switch" role="group" id="pay-switch">
+        <button type="button" data-pay="full" data-i18n="pay_full"></button>
+        <button type="button" data-pay="split" data-i18n="pay_split"></button>
+      </div>
+    </div>
+    <div class="plans" id="plans"></div>
+
+    <div class="extras reveal">
+      <p data-i18n="extras_title"></p>
+      <div class="extras-grid" id="extras"></div>
+    </div>
+
+    <div style="display:flex;justify-content:center;margin-top:40px">
+      <button type="button" class="btn btn-line" id="table-btn" aria-expanded="false" aria-controls="table-box"></button>
+    </div>
+    <div class="table-box" id="table-box" hidden></div>
+
+    <div class="faq reveal">
+      <h3 data-i18n="faq_title"></h3>
+      <div id="faq"></div>
+    </div>
+  </section>
+
+  <!-- Как работаем -->
+  <section id="steps" class="wrap sec">
+    <h2 class="sec-title reveal" style="margin-bottom:40px" data-i18n="steps_title"></h2>
+    <div class="steps" id="steps-grid"></div>
+  </section>
+
+  <!-- Команда -->
+  <section id="team" class="wrap sec">
+    <h2 class="sec-title reveal" style="margin-bottom:40px" data-i18n="team_title"></h2>
+    <div class="team" id="team-grid"></div>
+  </section>
+
+  <!-- Призыв к квизу -->
+  <section id="quiz-cta" class="wrap sec">
+    <div class="cta reveal">
+      <div>
+        <h2 data-i18n="cta_title"></h2>
+        <p data-i18n="cta_sub"></p>
+      </div>
+      <button type="button" class="btn btn-dark" data-quiz style="font-size:17px;padding:18px 32px"><span data-i18n="cta_btn"></span> <span class="arrow" aria-hidden="true">→</span></button>
+    </div>
+  </section>
+</main>
+
+<script src="i18n.js"></script>
+<script src="works.js"></script>
+<script src="common.js"></script>
+<script src="home.js"></script>
+<script src="fx.js"></script>
+<script src="fx-scroll.js"></script>
+<script src="build.js"></script>
+</body>
+</html>
