@@ -1,7 +1,33 @@
 // Портфолио. Чтобы добавить работу — скопируйте один блок { ... } и поменяйте данные.
 // Картинки положите в папку img/ и впишите путь, например 'img/dental-main.jpg'.
 // Пустая строка '' = на сайте будет серая заглушка.
+// Необязательные поля можно не писать: pack, days, task, before, results, review — тогда этот блок просто не показывается.
+// langs — на каких языках сайт клиента (по умолчанию RU · UZ · EN).
 window.WORKS = [
+  {
+    id: 'aroma-team', url: 'https://smoke-web.github.io/aroma-team/', langs: 'RU · UZ',
+    cover: 'img/aroma-cover.jpg', shot: 'img/aroma-main.jpg', phones: ['img/aroma-phone-1.jpg', 'img/aroma-phone-2.jpg', 'img/aroma-phone-3.jpg'],
+    ru: { name: 'Aroma-Team', niche: 'Ароматизация помещений', about: 'Компания из Ташкента: подбирает ароматы и устанавливает аромадиффузоры для магазинов, отелей, ресторанов и офисов в пяти городах Узбекистана.' },
+    uz: { name: 'Aroma-Team', niche: 'Xonalarni xushbo‘ylash', about: 'Toshkentdagi kompaniya: O‘zbekistonning beshta shahrida do‘konlar, mehmonxonalar, restoranlar va ofislar uchun xushbo‘y hidlar tanlaydi hamda aromadiffuzorlar o‘rnatadi.' },
+    en: { name: 'Aroma-Team', niche: 'Ambient scenting', about: 'A Tashkent company that selects fragrances and installs scent diffusers for shops, hotels, restaurants and offices in five cities of Uzbekistan.' },
+    done: {
+      ru: [['Каталог диффузоров', 'Фильтр по площади и сортировка по цене'], ['Каталог ароматов', 'Фильтр по типу, ноты каждого аромата'], ['Заявки в Telegram', 'Форма сразу открывает чат с компанией'], ['Два языка: RU и UZ', 'Переключение одной кнопкой'], ['Цены и условия', 'Аппараты, обслуживание, скидка новым клиентам'], ['Версия для телефона', 'Удобно выбирать и заказывать с мобильного']],
+      uz: [['Diffuzorlar katalogi', 'Maydon bo‘yicha filtr, narx bo‘yicha saralash'], ['Hidlar katalogi', 'Turi bo‘yicha filtr, har bir hidning notalari'], ['Arizalar Telegramda', 'Forma kompaniya bilan chatni darhol ochadi'], ['Ikki til: RU va UZ', 'Bir tugma bilan almashtirish'], ['Narxlar va shartlar', 'Qurilmalar, xizmat, yangi mijozlarga chegirma'], ['Telefon uchun versiya', 'Mobil qurilmadan tanlash va buyurtma berish qulay']],
+      en: [['Diffuser catalog', 'Filter by room size, sort by price'], ['Fragrance catalog', 'Filter by type, notes for every scent'], ['Leads in Telegram', 'The form opens a chat with the company'], ['Two languages: RU and UZ', 'Switch with one button'], ['Prices and terms', 'Devices, service, new-client discount'], ['Mobile version', 'Easy to choose and order from a phone']]
+    }
+  },
+  {
+    id: 'lesya-haircolor', url: 'https://lesyacolor.me',
+    cover: 'img/lesya-cover.jpg', shot: 'img/lesya-main.jpg', phones: ['img/lesya-phone-1.jpg', 'img/lesya-phone-2.jpg', 'img/lesya-phone-3.jpg'],
+    ru: { name: 'Lesya Haircolor', niche: 'Мастер-колорист', about: 'Леся — колорист из Ташкента. Окрашивание, блонд и сложные техники, а перед каждой работой диагностика волос.' },
+    uz: { name: 'Lesya Haircolor', niche: 'Kolorist usta', about: 'Lesya — toshkentlik kolorist. Soch bo‘yash, blond va murakkab texnikalar, har bir ishdan oldin esa soch diagnostikasi.' },
+    en: { name: 'Lesya Haircolor', niche: 'Hair colorist', about: 'Lesya is a hair colorist in Tashkent. Coloring, blonde and complex techniques, with a hair diagnosis before every session.' },
+    done: {
+      ru: [['Авторский дизайн', 'Тёплые тона и атмосфера под стиль мастера'], ['Три языка: RU, UZ, EN', 'Переключение одной кнопкой'], ['Услуги', 'Что входит и сколько времени занимает'], ['Диагностика волос', 'Как проходит и что оценивает мастер'], ['Правила записи', 'Предоплата, перенос и опоздания — всё понятно заранее'], ['Запись в Telegram', 'Клиент пишет мастеру в один клик']],
+      uz: [['Mualliflik dizayni', 'Usta uslubiga mos iliq ranglar va kayfiyat'], ['Uchta til: RU, UZ, EN', 'Bir tugma bilan almashtirish'], ['Xizmatlar', 'Nimalar kiradi va qancha vaqt oladi'], ['Soch diagnostikasi', 'Qanday o‘tadi va usta nimani baholaydi'], ['Yozilish qoidalari', 'Oldindan to‘lov, ko‘chirish, kechikish — hammasi oldindan aniq'], ['Telegram orqali yozilish', 'Mijoz ustaga bir bosishda yozadi']],
+      en: [['Custom design', 'Warm tones and a mood to match her style'], ['Three languages: RU, UZ, EN', 'Switch with one button'], ['Services', 'What’s included and how long it takes'], ['Hair diagnosis', 'How it works and what is assessed'], ['Booking rules', 'Deposit, rescheduling and lateness, clear upfront'], ['Booking in Telegram', 'Clients message her in one tap']]
+    }
+  },
   {
     id: 'salon-1', pack: 'Silver', days: '[X]', url: '',
     cover: '', shot: '', phones: ['', '', ''], avatar: '',

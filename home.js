@@ -15,7 +15,7 @@
       const img = w.cover ? `<img src="${esc(w.cover)}" alt="${esc(x.name)}" loading="lazy">` : esc(d.shot);
       return `<a class="card ${rv}" href="case.html?id=${encodeURIComponent(w.id)}">
         <div class="shot"><div class="shot-in">${img}</div></div>
-        <div class="card-body"><div><b>${esc(x.name)}</b><small>${esc(x.niche)}</small></div><span class="pill">${esc(w.pack)}</span></div>
+        <div class="card-body"><div><b>${esc(x.name)}</b><small>${esc(x.niche)}</small></div>${w.pack ? `<span class="pill">${esc(w.pack)}</span>` : ''}</div>
       </a>`;
     }).join('');
 

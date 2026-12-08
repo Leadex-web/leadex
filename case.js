@@ -11,19 +11,21 @@
   function render() {
     const d = t(), lang = LX.lang(), x = w[lang], nx = next[lang];
     document.title = `${x.name} — Leadex`;
-    const lab = (s) => `<p class="eyebrow" style="margin:0">${esc(s)}</p>`;
+    let no = 0;
+    const num = (s) => s.replace(/^\d+/, () => String(++no).padStart(2, '0')); // номера разделов по порядку
+    const lab = (s) => `<p class="eyebrow" style="margin:0">${esc(num(s))}</p>`;
 
     document.getElementById('case').innerHTML = `
     <section class="wrap case-top">
       <a class="back-fix lg" href="index.html#works" data-home>${esc(d.c_back)}</a>
-      <div class="tags"><span class="pill-line">${esc(x.niche)}</span><span class="pill" style="font-size:14px;padding:6px 14px">${esc(w.pack)}</span></div>
+      <div class="tags"><span class="pill-line">${esc(x.niche)}</span>${w.pack ? `<span class="pill" style="font-size:14px;padding:6px 14px">${esc(w.pack)}</span>` : ''}</div>
       <h1>${esc(x.name)}</h1>
       <p class="soft" style="margin:24px 0 0;font-size:20px;line-height:1.55;max-width:680px">${esc(x.about)}</p>
       <div class="facts small" style="margin-top:56px">
         <div><span>${esc(d.c_niche)}</span><b>${esc(x.niche)}</b></div>
-        <div><span>${esc(d.c_pack)}</span><b>${esc(w.pack)}</b></div>
-        <div><span>${esc(d.c_term)}</span><b>${esc(w.days)} ${esc(d.c_days)}</b></div>
-        <div><span>${esc(d.c_langs)}</span><b>RU · UZ · EN</b></div>
+        ${w.pack ? `<div><span>${esc(d.c_pack)}</span><b>${esc(w.pack)}</b></div>` : ''}
+        ${w.days ? `<div><span>${esc(d.c_term)}</span><b>${esc(w.days)} ${esc(d.c_days)}</b></div>` : ''}
+        <div><span>${esc(d.c_langs)}</span><b>${esc(w.langs || 'RU · UZ · EN')}</b></div>
       </div>
     </section>
 
@@ -32,10 +34,10 @@
       ${w.url ? `<div style="margin-top:16px;display:flex;justify-content:flex-end"><a class="btn btn-line" href="${esc(w.url)}" target="_blank" rel="noopener">${esc(d.c_open)}</a></div>` : ''}
     </section>
 
-    <section class="wrap sec row">
+    ${x.task ? `<section class="wrap sec row">
       <div>${lab(d.c_task)}</div>
-      <div><h2>${esc(x.task)}</h2><p class="soft">${esc(x.before)}</p></div>
-    </section>
+      <div><h2>${esc(x.task)}</h2><p class="soft">${esc(x.before || '')}</p></div>
+    </section>` : ''}
 
     <section class="wrap sec row">
       <div>${lab(d.c_did)}</div>
@@ -43,21 +45,21 @@
     </section>
 
     <section class="wrap sec" style="border-top:1px solid var(--line)">
-      <p class="eyebrow" style="margin-bottom:32px">${esc(d.c_phone)}</p>
+      <p class="eyebrow" style="margin-bottom:32px">${esc(num(d.c_phone))}</p>
       <div class="phones">${w.phones.map((p, i) => `<div class="phone">${img(p, x.name, d.c_screen(i + 1))}</div>`).join('')}</div>
     </section>
 
-    <section class="wrap sec" style="border-top:1px solid var(--line)">
-      <p class="eyebrow" style="margin-bottom:32px">${esc(d.c_result)}</p>
+    ${x.results || x.review ? `<section class="wrap sec" style="border-top:1px solid var(--line)">
+      <p class="eyebrow" style="margin-bottom:32px">${esc(num(d.c_result))}</p>
       <div class="results">
-        ${x.results.map(([n, s]) => `<div><b>${esc(n)}</b><span>${esc(s)}</span></div>`).join('')}
-        <div><b>${esc(w.days)} ${esc(d.c_days)}</b><span>${esc(d.c_from_brief)}</span></div>
+        ${(x.results || []).map(([n, s]) => `<div><b>${esc(n)}</b><span>${esc(s)}</span></div>`).join('')}
+        ${w.days ? `<div><b>${esc(w.days)} ${esc(d.c_days)}</b><span>${esc(d.c_from_brief)}</span></div>` : ''}
       </div>
-      <figure class="quote">
+      ${x.review ? `<figure class="quote">
         <blockquote>«${esc(x.review)}»</blockquote>
         <figcaption><div class="ava">${w.avatar ? `<img src="${esc(w.avatar)}" alt="">` : '[…]'}</div><div><div style="font-weight:600">${esc(x.person)}</div><div class="muted" style="font-size:15px">${esc(x.role)}</div></div></figcaption>
-      </figure>
-    </section>
+      </figure>` : ''}
+    </section>` : ''}
 
     <section class="wrap sec" style="border-top:1px solid var(--line)">
       <a class="next" href="case.html?id=${encodeURIComponent(next.id)}">
