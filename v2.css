@@ -182,8 +182,6 @@
   transition:opacity .9s cubic-bezier(.2,.7,.2,1),filter .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i) * 70ms)}
 .split.go .sw{opacity:1;filter:none;transform:none}
 .v-hero h1.split .sw{transition-delay:calc(.15s + var(--i) * 90ms)}
-/* Safari: размытие на каждом слове во время появления очень дорогое — там слова просто выплывают */
-html.sf .split .sw{filter:none}
 .v-h.reveal.split,.v-h3.reveal.split,.v-cta-main h2{opacity:1;translate:none}
 /* Текст загорается при прокрутке */
 .v-p.lit .lw{color:#4E5347;transition:color .35s}
