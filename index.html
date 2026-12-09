@@ -4,10 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>/* слабый телефон — упрощаем эффекты */if((navigator.deviceMemory&&navigator.deviceMemory<=2)||(navigator.hardwareConcurrency<=4&&matchMedia("(pointer:coarse)").matches))document.documentElement.classList.add("lite");/* Safari (и все браузеры на iPhone) тяжело перерисовывают размытия поверх анимации — облегчаем */if(/AppleWebKit/.test(navigator.userAgent)&&!/Chrome|Chromium|Edg|OPR/.test(navigator.userAgent))document.documentElement.classList.add("sf")</script>
+<!-- prerender:meta -->
 <title>Leadex — сильный бизнес начинается с сайта</title>
-
-
 <meta name="description" content="Студия сайтов в Ташкенте. Сайты любой сложности для любого бизнеса: от визитки до интернет-магазина. RU, UZ, EN, заявки в Telegram.">
+<link rel="canonical" href="https://leadex-web.github.io/leadex/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Leadex">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://leadex-web.github.io/leadex/">
+<meta property="og:title" content="Leadex — сильный бизнес начинается с сайта">
+<meta property="og:description" content="Студия сайтов в Ташкенте. Сайты любой сложности для любого бизнеса: от визитки до интернет-магазина. RU, UZ, EN, заявки в Telegram.">
+<meta property="og:image" content="https://leadex-web.github.io/leadex/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /prerender:meta -->
 <script>/* вернулись с проекта — показываем страницу сразу целиком */try{if(sessionStorage.getItem("lx-restore")){var l=document.createElement("link");l.rel="expect";l.href="#page-end";l.blocking="render";document.head.appendChild(l)}}catch(e){}</script>
 <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='6' fill='%230A0A0A'/%3E%3Cpath d='M4 24 L12 4 L16 4 L8 24 Z' fill='%23fff'/%3E%3Cpath d='M15 24 L22 24 L18.5 15 Z' fill='%23C8F23B'/%3E%3C/svg%3E">
@@ -28,11 +39,11 @@
   <section id="top" class="hero-scroll">
     <div class="wrap v-hero">
       <div class="v-hero-copy">
-        <h1 class="in" style="animation-delay:.15s" data-i18n-html="v_h1"></h1>
-        <p class="v-lead in" style="animation-delay:.3s" data-i18n="v_lead"></p>
+        <h1 class="in" style="animation-delay:.15s" data-i18n-html="v_h1">Сильный бизнес начинается с <i>сайта.</i></h1>
+        <p class="v-lead in" style="animation-delay:.3s" data-i18n="v_lead">Неважно, чем вы занимаетесь, — мы соберём сайт любой сложности под ваш бизнес: от простой визитки до интернет-магазина.</p>
         <div class="actions in" style="animation-delay:.45s">
-          <button type="button" class="btn btn-acc" data-quiz data-i18n="v_btn1"></button>
-          <a class="btn btn-glass" href="#works"><span class="play" aria-hidden="true">▸</span><span data-i18n="v_btn2"></span></a>
+          <button type="button" class="btn btn-acc" data-quiz data-i18n="v_btn1">Обсудить проект</button>
+          <a class="btn btn-glass" href="#works"><span class="play" aria-hidden="true">▸</span><span data-i18n="v_btn2">Наше портфолио</span></a>
         </div>
       </div>
       <!-- Сайт собирается из блоков при прокрутке (v2.js) -->
@@ -42,7 +53,7 @@
 
   <!-- Интеграции -->
   <section class="wrap conn">
-    <h2 class="v-h3 conn-h reveal" data-i18n="v_conn"></h2>
+    <h2 class="v-h3 conn-h reveal" data-i18n="v_conn">Интеграции, которые подключим к вашему сайту</h2>
     <div class="conn-row" id="conn"></div>
     <div class="marquee" id="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
   </section>
@@ -52,10 +63,10 @@
     <div class="wrap bn-stick">
       <div class="bn-head">
         <div>
-          <p class="chip"><i></i><span data-i18n="v_glue_chip"></span></p>
-          <h2 class="v-h reveal" data-i18n-html="v_glue"></h2>
+          <p class="chip"><i></i><span data-i18n="v_glue_chip">зачем сайт</span></p>
+          <h2 class="v-h reveal" data-i18n-html="v_glue">Мы не продаём визитки. Мы <i>запускаем</i> бизнес.</h2>
         </div>
-        <p class="v-p reveal" data-i18n="v_glue_p"></p>
+        <p class="v-p reveal" data-i18n="v_glue_p">Каждый клиент Leadex получает пакет бонусов бесплатно — без доплат и скрытых условий.</p>
       </div>
       <div class="bn-stage" id="bn-stage"></div>
     </div>
@@ -64,20 +75,20 @@
   <!-- Telegram + таблица -->
   <section class="wrap v-sec duo">
     <div class="glass tg reveal">
-      <div class="tg-top"><span class="tg-ava">L</span><b data-i18n="v_tg_from"></b><small class="mono" data-i18n="v_tg_now"></small></div>
+      <div class="tg-top"><span class="tg-ava">L</span><b data-i18n="v_tg_from">Leadex · бот</b><small class="mono" data-i18n="v_tg_now">сейчас</small></div>
       <div class="tg-msg">
-        <p class="tg-title" data-i18n="v_tg_msg"></p>
-        <dl><dt data-i18n="v_tg_lwho"></dt><dd data-i18n="v_tg_who"></dd><dt data-i18n="v_tg_lwhat"></dt><dd data-i18n="v_tg_what"></dd></dl>
-        <div class="tg-btns"><span class="b-acc">✓ <span data-i18n="v_tg_b1"></span></span><span>⏸ <span data-i18n="v_tg_b2"></span></span></div>
+        <p class="tg-title" data-i18n="v_tg_msg">Новая заявка с сайта</p>
+        <dl><dt data-i18n="v_tg_lwho">Клиент:</dt><dd data-i18n="v_tg_who">Мадина, +998 90 *** ** 12</dd><dt data-i18n="v_tg_lwhat">Услуга:</dt><dd data-i18n="v_tg_what">Маникюр, завтра в 15:00</dd></dl>
+        <div class="tg-btns"><span class="b-acc">✓ <span data-i18n="v_tg_b1">Позвонить</span></span><span>⏸ <span data-i18n="v_tg_b2">Позже</span></span></div>
       </div>
     </div>
     <div class="duo-copy">
-      <h3 class="v-h3 reveal" data-i18n-html="v_tg_h"></h3>
-      <p class="v-p" data-i18n="v_tg_p"></p>
+      <h3 class="v-h3 reveal" data-i18n-html="v_tg_h">Заявки там, где вы <i>уже</i> есть</h3>
+      <p class="v-p" data-i18n="v_tg_p">Не нужно заходить в админку. Заявка приходит в Telegram — отвечаете клиенту в одно касание.</p>
     </div>
     <div class="duo-copy">
-      <h3 class="v-h3 reveal" data-i18n-html="v_bars_h"></h3>
-      <p class="v-p" data-i18n="v_bars_p"></p>
+      <h3 class="v-h3 reveal" data-i18n-html="v_bars_h">Каждая заявка <i>на учёте</i></h3>
+      <p class="v-p" data-i18n="v_bars_p">Каждая заявка с сайта автоматически сохраняется в Google Таблицу со всеми данными клиента и параллельно приходит в Telegram-бот.</p>
     </div>
     <div class="lf reveal" id="lf" aria-hidden="true"></div>
   </section>
@@ -91,7 +102,7 @@
       <div class="ab-blade"></div>
       <div class="ab-in wrap">
         <div class="ab-logo"><i></i><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 24 L12 4 L16 4 L8 24 Z" fill="#fff"/><path class="ab-tri" d="M15 24 L22 24 L18.5 15 Z" fill="#C8F23B"/></svg></div>
-        <h2 class="ab-h" data-i18n="ab_h"></h2>
+        <h2 class="ab-h" data-i18n="ab_h">Мы — Leadex.</h2>
         <div class="ab-cards" id="ab-cards"></div>
       </div>
     </div>
@@ -100,15 +111,15 @@
   <!-- Надёжность -->
   <section class="wrap v-sec">
     <div class="sec-row">
-      <div><p class="chip"><i></i><span data-i18n="v_bento_chip"></span></p><h2 class="v-h reveal" data-i18n-html="v_bento_h"></h2></div>
-      <p class="v-p" data-i18n="v_bento_p"></p>
+      <div><p class="chip"><i></i><span data-i18n="v_bento_chip">надёжность</span></p><h2 class="v-h reveal" data-i18n-html="v_bento_h">Проработаем каждый <i>пиксель.</i></h2></div>
+      <p class="v-p" data-i18n="v_bento_p">Быстрая загрузка, три языка и удобство на любом устройстве — телефоне, компьютере, планшете. Проработаем каждую деталь, чтобы клиенту было приятно пользоваться вашим сайтом.</p>
     </div>
     <div class="bento">
-      <div class="glass bc reveal"><h4 data-i18n="v_b1"></h4><p data-i18n="v_b1p"></p>
+      <div class="glass bc reveal"><h4 data-i18n="v_b1">Три языка в каждом сайте</h4><p data-i18n="v_b1p">Русский, узбекский и английский — клиент выбирает сам, одной кнопкой</p>
         <div class="langdemo" id="langdemo"><span>RU</span><span>UZ</span><span>EN</span><i></i></div></div>
-      <div class="glass bc reveal"><h4 data-i18n="v_b2"></h4><p data-i18n="v_b2p"></p>
+      <div class="glass bc reveal"><h4 data-i18n="v_b2">Открывается мгновенно</h4><p data-i18n="v_b2p">Лёгкие страницы без лишнего. Даже на слабом мобильном интернете.</p>
         <div class="speed" id="speed"></div></div>
-      <div class="glass bc reveal"><h4 data-i18n="v_b3"></h4><p data-i18n="v_b3p"></p>
+      <div class="glass bc reveal"><h4 data-i18n="v_b3">Удобно с любого устройства</h4><p data-i18n="v_b3p">Телефон, планшет или компьютер — сайт одинаково удобен везде</p>
         <div class="dev" id="dev" aria-hidden="true"><div class="dev-f"><u></u><b></b><span><i></i><i></i><i></i></span></div></div></div>
     </div>
   </section>
@@ -116,16 +127,16 @@
   <!-- Работы -->
   <section id="works" class="wrap v-sec">
     <div class="sec-head">
-      <h2 class="v-h reveal" data-i18n="works_title"></h2>
-      <p class="muted" data-i18n="works_hint"></p>
+      <h2 class="v-h reveal" data-i18n="works_title">Наши работы</h2>
+      <p class="muted" data-i18n="works_hint">Нажмите на проект — откроется его история</p>
     </div>
     <div class="works" id="works-grid"></div>
   </section>
 
   <!-- Цифры -->
   <section class="wrap v-sec">
-    <p class="chip"><i></i><span data-i18n="v_stats_chip"></span></p>
-    <h2 class="v-h reveal" data-i18n-html="v_stats_h"></h2>
+    <p class="chip"><i></i><span data-i18n="v_stats_chip">в цифрах</span></p>
+    <h2 class="v-h reveal" data-i18n-html="v_stats_h">Говорим <i>цифрами.</i></h2>
     <div class="stats" id="stats"></div>
   </section>
 
@@ -133,23 +144,23 @@
   <section id="prices" class="wrap v-sec beams-host">
     <div class="beams" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <div class="center">
-      <p class="chip"><i></i><span data-i18n="prices_eyebrow"></span></p>
-      <h2 class="v-h reveal" data-i18n="prices_title"></h2>
-      <p class="soft" data-i18n="prices_lead"></p>
+      <p class="chip"><i></i><span data-i18n="prices_eyebrow">Тарифы</span></p>
+      <h2 class="v-h reveal" data-i18n="prices_title">Тарифы на 2027 год</h2>
+      <p class="soft" data-i18n="prices_lead">В тарифе интеграции идут в подарок — дешевле, чем собирать по отдельности. Цены зафиксированы на 2027 год.</p>
     </div>
     <div class="switch-wrap">
       <div class="switch" role="group" id="pay-switch">
-        <span class="pay-w"><button type="button" data-pay="full"><span data-i18n="pay_full"></span><em>−5%</em></button><button type="button" class="pay-i" id="pay-i" aria-describedby="pay-tip" aria-expanded="false">i</button><span class="pay-tip" id="pay-tip" role="tooltip" data-i18n="pay_tip"></span></span>
-        <button type="button" data-pay="split" data-i18n="pay_split"></button>
+        <span class="pay-w"><button type="button" data-pay="full"><span data-i18n="pay_full">Сразу 100%</span><em>−5%</em></button><button type="button" class="pay-i" id="pay-i" aria-describedby="pay-tip" aria-expanded="false">i</button><span class="pay-tip" id="pay-tip" role="tooltip" data-i18n="pay_tip">Скидка 5% при полной оплате сразу</span></span>
+        <button type="button" data-pay="split" data-i18n="pay_split">Частями 50 / 50</button>
       </div>
     </div>
     <div class="plans" id="plans"></div>
-    <p class="parts reveal" data-i18n="parts"></p>
+    <p class="parts reveal" data-i18n="parts">Сайт можно собрать по частям — не обязательно брать тариф. Но в тарифе выходит дешевле.</p>
     <p class="free-all" id="free-all"></p>
     <div class="extras reveal">
-      <p data-i18n="extras_title"></p>
-      <small class="xsub" data-i18n="extras_sub"></small>
-      <p class="xnote" data-i18n="extras_note"></p>
+      <p data-i18n="extras_title">Интеграции и доп. услуги</p>
+      <small class="xsub" data-i18n="extras_sub">Можно добавить к любому тарифу или собрать сайт под себя</small>
+      <p class="xnote" data-i18n="extras_note">Часть интеграций уже включена в тарифы — отдельно покупать не нужно.</p>
       <div class="xgrid" id="extras"></div>
     </div>
     <div class="bm">
@@ -163,14 +174,14 @@
     </div>
     <div class="table-box" id="table-box" hidden></div>
     <div class="faq reveal">
-      <h3 data-i18n="faq_title"></h3>
+      <h3 data-i18n="faq_title">Условия работы</h3>
       <div id="faq"></div>
     </div>
   </section>
 
   <!-- Как работаем -->
   <section id="steps" class="wrap v-sec">
-    <h2 class="v-h reveal" style="margin-bottom:40px" data-i18n="steps_title"></h2>
+    <h2 class="v-h reveal" style="margin-bottom:40px" data-i18n="steps_title">Как мы работаем</h2>
     <div class="steps" id="steps-grid"></div>
   </section>
 
@@ -183,11 +194,11 @@
         <div class="contacts" id="contacts"></div>
       </div>
       <div class="v-cta-main">
-        <h2 data-i18n-html="v_cta_h"></h2>
-        <p data-i18n="v_cta_p"></p>
+        <h2 data-i18n-html="v_cta_h">Сайт, который вы <i>давно</i> хотели.</h2>
+        <p data-i18n="v_cta_p">Ответьте на 4 вопроса — пришлём цену в Telegram в течение дня.</p>
         <form class="cta-form" id="cta-form">
-          <input type="text" name="contact" autocomplete="tel" data-i18n-ph="v_cta_ph">
-          <button type="submit" class="btn btn-dark" data-i18n="v_cta_btn"></button>
+          <input type="text" name="contact" autocomplete="tel" data-i18n-ph="v_cta_ph" placeholder="Ваш Telegram или телефон">
+          <button type="submit" class="btn btn-dark" data-i18n="v_cta_btn">Узнать цену</button>
         </form>
       </div>
     </div>
