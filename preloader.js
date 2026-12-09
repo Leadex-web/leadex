@@ -1,9 +1,10 @@
 // Заставка «Матрица»: слэш → код с числом 2331 → /LEADEX → «/» становится логотипом →
-// слово осыпается, частицы снова собираются в логотип с буквами и улетают в шапку.
+// слово осыпается, частицы падают вниз, лежат там 1 с и летят прямо на место логотипа в шапке.
 // Показывается, когда на сайт заходят снаружи: по ссылке, вводом адреса, из закладки, а также при обновлении страницы.
 // Не показывается: при переходе внутри сайта (логотип и меню на странице работы, «← Назад»), кнопками браузера «Назад/Вперёд»
 // и если на устройстве отключены анимации.
-// Сайт открывается на 3 с, потом частицы ещё 2 с летят поверх него (числа в строке «const T», мс). Сайт грузится под ней.
+// Сайт открывается на 3 с, потом частицы падают, лежат 1 с и за 1 с летят в шапку (числа в строке «const T», мс; fly и end
+// уточняются по факту приземления). Сайт грузится под ней.
 (function () {
   const get = (s, k) => { try { return s.getItem(k); } catch (e) { return null; } };
   const nav = (performance.getEntriesByType('navigation')[0] || {}).type;
@@ -26,7 +27,8 @@
   cv.width = W * D; cv.height = H * D; c.scale(D, D);
 
   // время, мс
-  const T = { rain: 300, word: 1300, lock: 2300, logo: 2400, fall: 3000, fly: 5200, end: 6200 }; // fall→fly: падение (~1,2 с) и 1 с лежат внизу
+  const T = { rain: 300, word: 1300, lock: 2300, logo: 2400, fall: 3000, fly: 5200, end: 6200 }; // fly/end пересчитываются в shatter(): последняя частица легла + REST
+  const REST = 1000, FLY = 1000; // сколько частицы лежат внизу и сколько летят в шапку, мс
   const clamp = (v) => Math.max(0, Math.min(1, v)), out = (k) => 1 - Math.pow(1 - k, 3);
   const MONO = "'JetBrains Mono',Menlo,Consolas,monospace", AB = '0123456789{}<>/=;:+*$#ABCDEFLX', rnd = (s) => s[Math.random() * s.length | 0];
   // «Матрица»: катакана вперемешку с кодом, символы мигают и меняются, у столбцов разная глубина
@@ -89,6 +91,10 @@
       bits.push({ x: X, y: Y, q, vx: (Math.random() - 0.5) * 160, w: Math.random() * 0.35 + (1 - y / bh) * 0.15, logo, sl: px[p + 2] < 150, lime: Math.random() < 0.3,
         floor: H - 4 - Math.random() * Math.random() * H * 0.07, d: 0.55 * x / bw + 0.45 * Math.random(), a: Math.random() * 6.28 });
     }
+    let land = 0; // когда приземлилась последняя частица (с), от начала падения
+    for (const b of bits) { b.u = Math.sqrt(Math.max(0, b.floor - b.y) / 750); land = Math.max(land, b.w * 0.5 + b.u); }
+    T.fly = T.fall + land * 1000 + REST; T.end = T.fly + FLY;
+    clearTimeout(guard); guard = setTimeout(finish, T.end - (performance.now() - t0) + 1200);
     const xs = bits.filter((b) => !b.logo).map((b) => b.x); L0 = Math.min(...xs); L1 = Math.max(...xs) + q; // края слова
   }
 
@@ -172,7 +178,8 @@
       const E = R.width / 28, K = E / (SH / 20);
       for (const b of bits) {
         const u = Math.max(0, t - b.w * 0.5);
-        let x = b.x + b.vx * Math.min(u, 1.2), y = Math.min(b.floor, b.y + 750 * u * u), z = b.q - 1;
+        let x = b.x + b.vx * Math.min(u, b.u), // по полу не скользят: снос вбок только пока падают
+            y = Math.min(b.floor, b.y + 750 * u * u), z = b.q - 1;
         const k = io(clamp((ft - b.d * 0.35) / 0.65));
         if (k > 0) { // с пола по дуге в шапку: значок к значку, буквы к буквам
           const ex = b.logo ? R.left + 10 * E + (b.x - SX) * K : S.left + (b.x - L0) / (L1 - L0) * SW;
@@ -192,6 +199,6 @@
   requestAnimationFrame(frame);
   cv.addEventListener('click', finish);
   addEventListener('keydown', finish, { once: true });
-  setTimeout(finish, T.end + 1200); // страховка
+  let guard = setTimeout(finish, T.end + 1200); // страховка, переставляется в shatter()
   }
 })();
