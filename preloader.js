@@ -1,10 +1,19 @@
 // Заставка «Матрица»: слэш → код с числом 2331 → /LEADEX → «/» становится логотипом →
 // слово осыпается, частицы снова собираются в логотип с буквами и улетают в шапку.
-// Код «Матрицы» показывается при каждом заходе и обновлении страницы. Сайт открывается на 3 с, потом частицы ещё 2 с летят поверх него (числа в строке «const T», мс). Сайт грузится под ней.
+// Показывается при каждом заходе на сайт: по ссылке, вводом адреса, обновлением, кнопкой «Назад» с другого сайта, из восстановленной вкладки.
+// Не показывается только при возврате со страницы работы (case.html) и если на устройстве отключены анимации.
+// Сайт открывается на 3 с, потом частицы ещё 2 с летят поверх него (числа в строке «const T», мс). Сайт грузится под ней.
 (function () {
   const get = (s, k) => { try { return s.getItem(k); } catch (e) { return null; } };
-  const nav = (performance.getEntriesByType('navigation')[0] || {}).type;
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || get(sessionStorage, 'lx-restore') || nav === 'back_forward') return;
+  const take = (k) => { const v = get(sessionStorage, k); try { sessionStorage.removeItem(k); } catch (e) {} return v; };
+  const back = (performance.getEntriesByType('navigation')[0] || {}).type === 'back_forward';
+  const fromCase = take('lx-from-case'); // ставит case.js, когда уходят со страницы работы
+  if (!(back && fromCase)) run();
+  // страница вернулась из кэша браузера (кнопка «Назад») — скрипт сам не перезапускается
+  addEventListener('pageshow', (e) => { if (e.persisted && !take('lx-from-case')) run(); });
+
+  function run() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || get(sessionStorage, 'lx-restore')) return;
 
   window.lxIntro = true;
   const cv = document.createElement('canvas');
@@ -188,4 +197,5 @@
   cv.addEventListener('click', finish);
   addEventListener('keydown', finish, { once: true });
   setTimeout(finish, T.end + 1200); // страховка
+  }
 })();

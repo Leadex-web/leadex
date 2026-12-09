@@ -89,6 +89,9 @@
     try { if (sessionStorage.getItem('lx-home-y') !== null) { sessionStorage.setItem('lx-restore', '1'); a.href = 'index.html'; } } catch (_) {}
   });
 
+  // уходим со страницы работы — на главной заставку при возврате «Назад» не показываем (preloader.js)
+  addEventListener('pagehide', () => { try { sessionStorage.setItem('lx-from-case', '1'); } catch (_) {} });
+
   LX.init(false);
   LX.onLang(render);
   LX.applyStatic();
