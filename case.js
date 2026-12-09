@@ -13,15 +13,17 @@
     document.title = `${x.name} — Leadex`;
     let no = 0;
     const num = (s) => s.replace(/^\d+/, () => String(++no).padStart(2, '0')); // номера разделов по порядку
-    const lab = (s) => `<p class="eyebrow" style="margin:0">${esc(num(s))}</p>`;
+    const lab = (s) => `<p class="chip" style="margin:0"><i></i><span>${esc(num(s))}</span></p>`;
+    const accent = (s) => esc(s).replace(/(\S+)$/, '<i>$1</i>'); // последнее слово — курсивом, как на главной
+    const host = w.url ? w.url.replace(/^https?:\/\//, '').replace(/\/$/, '') : x.name.toLowerCase().replace(/\s+/g, '') + '.uz';
 
     document.getElementById('case').innerHTML = `
     <section class="wrap case-top">
       <a class="back-fix lg" href="index.html#works" data-home>${esc(d.c_back)}</a>
-      <div class="tags"><span class="pill-line">${esc(x.niche)}</span>${w.pack ? `<span class="pill" style="font-size:14px;padding:6px 14px">${esc(w.pack)}</span>` : ''}</div>
-      <h1>${esc(x.name)}</h1>
-      <p class="soft" style="margin:24px 0 0;font-size:20px;line-height:1.55;max-width:680px">${esc(x.about)}</p>
-      <div class="facts small" style="margin-top:56px">
+      <div class="tags"><p class="chip"><i></i><span>${esc(d.works_title)}</span></p>${w.pack ? `<span class="pill" style="font-size:14px;padding:6px 14px">${esc(w.pack)}</span>` : ''}</div>
+      <h1 class="in">${esc(x.name)}<span class="sub"><i>${esc(x.niche)}.</i></span></h1>
+      <p class="v-lead in" style="animation-delay:.15s">${esc(x.about)}</p>
+      <div class="facts small in" style="margin-top:56px;animation-delay:.3s">
         <div><span>${esc(d.c_niche)}</span><b>${esc(x.niche)}</b></div>
         ${w.pack ? `<div><span>${esc(d.c_pack)}</span><b>${esc(w.pack)}</b></div>` : ''}
         ${w.days ? `<div><span>${esc(d.c_term)}</span><b>${esc(w.days)} ${esc(d.c_days)}</b></div>` : ''}
@@ -30,8 +32,11 @@
     </section>
 
     <section class="wrap" style="padding-bottom:80px">
-      <div class="big-shot">${img(w.shot, x.name, d.c_shot)}</div>
-      ${w.url ? `<div style="margin-top:16px;display:flex;justify-content:flex-end"><a class="btn btn-line" href="${esc(w.url)}" target="_blank" rel="noopener">${esc(d.c_open)}</a></div>` : ''}
+      <div class="shot-frame glass">
+        <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>${esc(host)}</span></div>
+        <div class="big-shot">${img(w.shot, x.name, d.c_shot)}</div>
+      </div>
+      ${w.url ? `<div style="margin-top:20px;display:flex;justify-content:flex-end"><a class="btn btn-acc" href="${esc(w.url)}" target="_blank" rel="noopener">${esc(d.c_open)}</a></div>` : ''}
     </section>
 
     ${x.task ? `<section class="wrap sec row">
@@ -45,12 +50,12 @@
     </section>
 
     <section class="wrap sec" style="border-top:1px solid var(--line)">
-      <p class="eyebrow" style="margin-bottom:32px">${esc(num(d.c_phone))}</p>
+      <p class="chip" style="margin-bottom:32px"><i></i><span>${esc(num(d.c_phone))}</span></p>
       <div class="phones">${w.phones.map((p, i) => `<div class="phone">${img(p, x.name, d.c_screen(i + 1))}</div>`).join('')}</div>
     </section>
 
     ${x.results || x.review ? `<section class="wrap sec" style="border-top:1px solid var(--line)">
-      <p class="eyebrow" style="margin-bottom:32px">${esc(num(d.c_result))}</p>
+      <p class="chip" style="margin-bottom:32px"><i></i><span>${esc(num(d.c_result))}</span></p>
       <div class="results">
         ${(x.results || []).map(([n, s]) => `<div><b>${esc(n)}</b><span>${esc(s)}</span></div>`).join('')}
         ${w.days ? `<div><b>${esc(w.days)} ${esc(d.c_days)}</b><span>${esc(d.c_from_brief)}</span></div>` : ''}
@@ -71,7 +76,7 @@
     <section class="wrap" style="padding-bottom:80px">
       <div style="margin-bottom:32px"><a class="btn btn-glass" href="index.html#works" data-home>${esc(d.c_all)}</a></div>
       <div class="cta">
-        <div><h2>${esc(d.c_cta)}</h2><p>${esc(d.c_cta_sub)}</p></div>
+        <div><h2>${accent(d.c_cta)}</h2><p>${esc(d.c_cta_sub)}</p></div>
         <button type="button" class="btn btn-dark" data-quiz style="font-size:17px;padding:18px 32px"><span>${esc(d.cta_btn)}</span> <span class="arrow" aria-hidden="true">→</span></button>
       </div>
     </section>`;

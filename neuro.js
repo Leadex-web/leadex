@@ -2,7 +2,7 @@
 // Когда начинают листать, нити собираются в ленту, и дальше она сама плавает мутной дымкой
 // на фоне всего сайта: змейкой, за край экрана и обратно. От прокрутки не зависит. Включается в v2.js: HERO_BG = 'neuro'.
 (function () {
-  if (typeof HERO_BG === 'undefined' || HERO_BG !== 'neuro') return;
+  if (typeof HERO_BG !== 'undefined' && HERO_BG !== 'neuro') return; // на страницах работ v2.js нет — фон включён
   const AURORA = 0.5; // яркость дымки: 0 — не видно, 1 — ярко
   const BLUR = 12;    // мутность дымки, пикселей
   const DRIFT = 0.09; // скорость дымки: сколько экранов проплывает за секунду
@@ -37,7 +37,7 @@
 
   // ---------- Путь змейки: плавает сама, за край экрана и обратно ----------
   let S1 = 1; // S1 — прокрутка, к которой звезда полностью стала лентой
-  const route = () => { S1 = mob ? H * 0.7 : Math.max(H * 0.5, hero.getBoundingClientRect().height - innerHeight); };
+  const route = () => { S1 = mob ? H * 0.7 : Math.max(H * 0.5, hero ? hero.getBoundingClientRect().height - innerHeight : 0); };
   const pathX = (y) => W * (0.5 + 0.5 * Math.sin(y / H * 1.7 + 2.6) + 0.22 * Math.sin(y / H * 0.73 + t * 0.05));
 
   function size() {
