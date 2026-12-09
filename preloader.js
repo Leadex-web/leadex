@@ -1,10 +1,10 @@
 // Заставка «Матрица»: слэш → код с числом 2331 → /LEADEX → «/» становится логотипом →
-// слово осыпается, частицы снова собираются в логотип с буквами и улетают в шапку.
-// Показывается при первом заходе на сайт снаружи (по ссылке, вводом адреса, из закладки) и потом не чаще раза в 30 дней.
+// слово осыпается, частицы падают вниз, лежат там 1 с и летят прямо на место логотипа в шапке.
+// Показывается при первом заходе на сайт снаружи (по ссылке, вводом адреса, из закладки) и потом не чаще раза в 30 дней (SEEN_DAYS).
 // Не показывается: при переходе внутри сайта (логотип и меню на странице работы, «← Назад»), кнопками браузера «Назад/Вперёд»
-// и если на устройстве отключены анимации.
-// Сайт открывается через ~1,9 с, потом частицы ещё ~1,2 с летят поверх него (числа в «const T», мс, делятся на SPEED). Сайт грузится под ней.
-// Показывается один раз в 30 дней (SEEN_DAYS). Пропускается кликом, клавишей, колесом мыши или касанием.
+// и если на устройстве отключены анимации. Пропускается кликом, клавишей, колесом мыши или касанием.
+// Начало (код, слово, логотип) идёт в SPEED раз быстрее чисел в «const T»: сайт открывается через ~1,9 с.
+// Потом частицы падают, лежат REST и за FLY летят в шапку — это настоящие мс, SPEED на них не влияет. Сайт грузится под заставкой.
 (function () {
   const get = (s, k) => { try { return s.getItem(k); } catch (e) { return null; } };
   const nav = (performance.getEntriesByType('navigation')[0] || {}).type;
@@ -32,8 +32,9 @@
   cv.width = W * D; cv.height = H * D; c.scale(D, D);
 
   // время, мс
-  const SPEED = 1.6; // во сколько раз быстрее исходной заставки: сайт открывается через ~1,9 с, частицы долетают к ~3,9 с
-  const T = { rain: 300, word: 1300, lock: 2300, logo: 2400, fall: 3000, fly: 5200, end: 6200 }; // fall→fly: падение (~1,2 с) и 1 с лежат внизу
+  const SPEED = 1.6; // во сколько раз быстрее исходной заставки идут код, слово и падение
+  const T = { rain: 300, word: 1300, lock: 2300, logo: 2400, fall: 3000, fly: 5200, end: 6200 }; // fly/end пересчитываются в shatter(): последняя частица легла + REST
+  const REST = 1000 * SPEED, FLY = 1000 * SPEED; // частицы лежат внизу 1 с и летят в шапку 1 с (в настоящих мс)
   const clamp = (v) => Math.max(0, Math.min(1, v)), out = (k) => 1 - Math.pow(1 - k, 3);
   const MONO = "'JetBrains Mono',Menlo,Consolas,monospace", AB = '0123456789{}<>/=;:+*$#ABCDEFLX', rnd = (s) => s[Math.random() * s.length | 0];
   // «Матрица»: катакана вперемешку с кодом, символы мигают и меняются, у столбцов разная глубина
@@ -96,6 +97,10 @@
       bits.push({ x: X, y: Y, q, vx: (Math.random() - 0.5) * 160, w: Math.random() * 0.35 + (1 - y / bh) * 0.15, logo, sl: px[p + 2] < 150, lime: Math.random() < 0.3,
         floor: H - 4 - Math.random() * Math.random() * H * 0.07, d: 0.55 * x / bw + 0.45 * Math.random(), a: Math.random() * 6.28 });
     }
+    let land = 0; // когда приземлилась последняя частица (с), от начала падения
+    for (const b of bits) { b.u = Math.sqrt(Math.max(0, b.floor - b.y) / 750); land = Math.max(land, b.w * 0.5 + b.u); }
+    T.fly = T.fall + land * 1000 + REST; T.end = T.fly + FLY;
+    clearTimeout(guard); guard = setTimeout(finish, T.end / SPEED - (performance.now() - t0) + 1200);
     const xs = bits.filter((b) => !b.logo).map((b) => b.x); L0 = Math.min(...xs); L1 = Math.max(...xs) + q; // края слова
   }
 
@@ -179,15 +184,19 @@
       const E = R.width / 28, K = E / (SH / 20);
       for (const b of bits) {
         const u = Math.max(0, t - b.w * 0.5);
-        let x = b.x + b.vx * Math.min(u, 1.2), y = Math.min(b.floor, b.y + 750 * u * u), z = b.q - 1;
+        let x = b.x + b.vx * Math.min(u, b.u), // по полу не скользят: снос вбок только пока падают
+            y = Math.min(b.floor, b.y + 750 * u * u), z = b.q - 1;
         const k = io(clamp((ft - b.d * 0.35) / 0.65));
         if (k > 0) { // с пола по дуге в шапку: значок к значку, буквы к буквам
           const ex = b.logo ? R.left + 10 * E + (b.x - SX) * K : S.left + (b.x - L0) / (L1 - L0) * SW;
           const ey = b.logo ? R.top + 14 * E + (b.y - SY) * K : S.top + S.height / 2 + (b.y - H / 2) * fs / FW;
-          const o = Math.sin(k * Math.PI) * 24, n = 1 - k, qx = x + (ex - x) * 0.35, qy = ey + (y - ey) * 0.15;
-          const sx = x, sy = y;
-          x = n * n * sx + 2 * n * k * qx + k * k * ex + Math.cos(b.a) * o;
-          y = n * n * sy + 2 * n * k * qy + k * k * ey + Math.sin(b.a) * o;
+          // дуга «налево и наверх»: сначала уходят влево вдоль низа, у левого края загибаются вверх к логотипу
+          const o = Math.sin(k * Math.PI) * 18, n = 1 - k, sx = x, sy = y;
+          const p1x = sx + (ex - sx) * 0.75, p1y = sy - (sy - ey) * 0.05; // почти горизонтально влево
+          const p2x = ex - W * 0.04, p2y = ey + (sy - ey) * 0.45;          // у левого края вверх
+          const a3 = n * n * n, b3 = 3 * n * n * k, c3 = 3 * n * k * k, d3 = k * k * k;
+          x = a3 * sx + b3 * p1x + c3 * p2x + d3 * ex + Math.cos(b.a) * o;
+          y = a3 * sy + b3 * p1y + c3 * p2y + d3 * ey + Math.sin(b.a) * o;
           z += (1.3 - z) * k;
         }
         c.fillStyle = (k > 0.3 ? b.sl : b.sl || (b.lime && u > 0)) ? '#C8F23B' : '#fff';
@@ -201,6 +210,6 @@
   addEventListener('keydown', finish, { once: true });
   addEventListener('wheel', finish, { once: true, passive: true });
   addEventListener('touchstart', finish, { once: true, passive: true });
-  setTimeout(finish, T.end / SPEED + 1200); // страховка
+  let guard = setTimeout(finish, T.end / SPEED + 1200); // страховка, переставляется в shatter()
   }
 })();
