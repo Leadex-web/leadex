@@ -260,6 +260,8 @@ const HERO_BG = 'neuro';             // фон сайта: 'neuro' (нейрос
   // ---------- «О нас»: раскрытие из логотипа ----------
   about.classList.add(REVEAL_ANIMATION);
   const aLime = about.querySelector('.ab-lime'), aLogo = about.querySelector('.ab-logo'), aH = about.querySelector('.ab-h');
+  const aRim = about.querySelector('.ab-rim'), aSheen = about.querySelector('.ab-sheen'), aEdge = about.querySelector('.ab-edge');
+  let aGlass = false;
   const aL = about.querySelector('.ab-l'), aR = about.querySelector('.ab-r'), aBlade = about.querySelector('.ab-blade'), aStick = about.querySelector('.ab-stick');
   let aCards = [], aFrom = [], aDy = 0, aX = 0, aBase = 64;
   function buildAbout() {
@@ -295,7 +297,15 @@ const HERO_BG = 'neuro';             // фон сайта: 'neuro' (нейрос
       const k = clamp(p / 0.36), u0 = aBase * 0.62 * sc / 28, uMax = Math.max((1.4 * W + 1.3 * H) / 6, H / 2.6);
       const u = u0 * Math.pow(uMax / u0, io3(k));
       const cx = aX + 4.5 * u0, cy = H / 2 + 7 * u0 - (aDy - dy);
-      aLime.style.clipPath = k >= 1 ? 'none' : `polygon(${cx.toFixed(1)}px ${(cy - 6 * u).toFixed(1)}px,${(cx + 3.5 * u).toFixed(1)}px ${(cy + 3 * u).toFixed(1)}px,${(cx - 3.5 * u).toFixed(1)}px ${(cy + 3 * u).toFixed(1)}px)`;
+      const pts = [[cx, cy - 6 * u], [cx + 3.5 * u, cy + 3 * u], [cx - 3.5 * u, cy + 3 * u]].map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`);
+      aLime.style.clipPath = k >= 1 ? 'none' : `polygon(${pts.map((q) => q.replace(' ', 'px ') + 'px').join(',')})`;
+      // стекло: сначала почти прозрачное и мутное, к концу раскрытия плавно заливается лаймом
+      const fill = 0.26 + 0.74 * io3(clamp((k - 0.62) / 0.38)), glass = k > 0 && k < 1;
+      aLime.style.setProperty('--fill', fill.toFixed(3));
+      if (glass !== aGlass) { aGlass = glass; aLime.classList.toggle('frost', glass); }
+      const rim = glass ? 1 - clamp((k - 0.7) / 0.3) : 0;
+      aRim.style.opacity = rim.toFixed(3);
+      if (rim > 0) { const pp = pts.join(' '); aSheen.setAttribute('points', pp); aEdge.setAttribute('points', pp); }
       aLogo.style.setProperty('--plate', clamp((k - 0.12) / 0.2));
     }
     const h = out3(clamp((p - 0.38) / 0.1));

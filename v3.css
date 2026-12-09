@@ -102,6 +102,13 @@
 .ab-stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .ab-lime,.ab-half{position:absolute;inset:0}
 .ab-lime{background:radial-gradient(rgba(10,10,10,.09) 1px,transparent 1px) 0 0/18px 18px,var(--acc);clip-path:polygon(50% 50%,50% 50%,50% 50%)}
+/* треугольник «О нас» — мутное стекло (как Liquid Glass): пока растёт, сквозь него видно размытый фон; к концу заливается лаймом */
+.ab.triangle .ab-lime{--fill:1;background:radial-gradient(rgba(10,10,10,.09) 1px,transparent 1px) 0 0/18px 18px,linear-gradient(160deg,rgba(255,255,255,calc(.3*(1 - var(--fill)))),rgba(255,255,255,calc(.1*(1 - var(--fill)))) 45%,rgba(255,255,255,calc(.06*(1 - var(--fill)))));background-color:rgba(200,242,59,var(--fill))}
+.ab.triangle .ab-lime.frost{-webkit-backdrop-filter:blur(26px) saturate(1.7) brightness(1.45);backdrop-filter:blur(26px) saturate(1.7) brightness(1.45)}
+html.sf .ab.triangle .ab-lime.frost,html.lite .ab.triangle .ab-lime.frost{-webkit-backdrop-filter:blur(14px) saturate(1.6) brightness(1.45);backdrop-filter:blur(14px) saturate(1.6) brightness(1.45)}
+.ab-rim{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none;overflow:visible}
+.ab.triangle .ab-rim{display:block}
+html.still .ab-rim{display:none!important}
 .ab-half{display:none;background:var(--bg);opacity:0;will-change:transform}
 .ab.slash .ab-half{display:block}
 .ab-l{clip-path:polygon(-60% 0,calc(50% + 20vh) 0,calc(50% - 20vh) 100%,-60% 100%)}
@@ -114,9 +121,9 @@
 .ab-logo svg{position:relative;width:62%;height:62%}
 .ab-h{position:relative;z-index:2;margin:20px 0 30px;font-weight:500;font-size:clamp(36px,5vw,72px);letter-spacing:-.045em;line-height:1;text-align:center;opacity:0}
 .ab-cards{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.ab-c{position:relative;padding:22px 24px;border-radius:28px;font-size:16px;line-height:1.45;color:#141A00;opacity:0;will-change:transform;
-  background:linear-gradient(160deg,rgba(255,255,255,.62),rgba(255,255,255,.28) 50%,rgba(255,255,255,.4));box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(255,255,255,.4),0 20px 40px -18px rgba(50,70,0,.5);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.ab-c b{display:block;margin-bottom:4px;font-weight:700;font-size:18px}
+.ab-c{position:relative;padding:22px 24px;border-radius:28px;font-size:16px;line-height:1.45;color:#C9CEBE;opacity:0;will-change:transform;
+  background:linear-gradient(160deg,rgba(22,24,16,.94),rgba(11,12,8,.9) 55%,rgba(18,20,12,.92));box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.06),0 22px 44px -18px rgba(30,45,0,.65)}
+.ab-c b{display:block;margin-bottom:4px;font-weight:700;font-size:18px;color:#fff}
 html.still .ab{height:auto}html.still .ab-stick{position:relative;height:auto;padding:80px 0}html.still .ab-anchor{top:0}
 html.still .ab-lime{clip-path:none!important}html.still .ab-h,html.still .ab-c{opacity:1}html.still .ab-logo{--plate:1}html.still :is(.ab-half,.ab-blade){display:none}
 html.still .hero-scroll{height:auto}html.still .hero-scroll .v-hero{position:relative;height:auto;min-height:100svh}html.still .asm{--win:1}
