@@ -17,7 +17,7 @@
   function run() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || get(sessionStorage, 'lx-restore')) return;
   // Заставку видят один раз: при повторных визитах в течение SEEN_DAYS дней и при обновлении страницы её нет.
-  // Посмотреть её снова: добавьте к адресу ?intro (например, leadex.uz/?intro).
+  // Посмотреть её снова: добавьте к адресу ?intro (например, https://leadex-web.github.io/leadex/?intro).
   const SEEN_DAYS = 30, seen = +get(localStorage, 'lx-intro') || 0;
   if (!/[?&]intro\b/.test(location.search) && Date.now() - seen < SEEN_DAYS * 864e5) return;
   try { localStorage.setItem('lx-intro', String(Date.now())); } catch (e) {}
