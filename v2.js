@@ -8,12 +8,6 @@ const HERO_BG = 'neuro';             // фон сайта: 'neuro' (нейрос
 (function () {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const lite = document.documentElement.classList.contains('lite');
-  // Safari прокручивает страницу отдельно от скриптов, и блоки, которые двигает скрипт, отстают и дёргаются рывками.
-  // Там ход анимации догоняет прокрутку плавно (как у сборки сайта на первом экране), а не прыгает за ней.
-  const SF = document.documentElement.classList.contains('sf');
-  let fdt = 0.016;
-  const follow = (o, p) => { if (!SF || o.v < 0 || Math.abs(p - o.v) > 0.5) return (o.v = p); o.v += (p - o.v) * Math.min(1, fdt * 12); if (Math.abs(p - o.v) < 0.0005) o.v = p; return o.v; };
-  const bnF = { v: -1 }, abF = { v: -1 };
   const $ = (id) => document.getElementById(id);
   const esc = LX.esc, d = () => LX.t();
   const clamp = (v) => Math.max(0, Math.min(1, v));
@@ -183,7 +177,7 @@ const HERO_BG = 'neuro';             // фон сайта: 'neuro' (нейрос
   function bonus() {
     const r = box(bn);
     if (r.bottom < -100 || r.top > H + 100) return;
-    const p = pin ? follow(bnF, clamp((H * 0.35 - r.top) / (r.height - H + H * 0.25))) : 0;
+    const p = pin ? clamp((H * 0.35 - r.top) / (r.height - H + H * 0.25)) : 0;
     if (BONUS_ANIMATION === 'phone') return bonusPhone(p);
     const gr = pin ? null : box(stage.firstElementChild);
     cards.forEach((c, i) => {
@@ -287,7 +281,7 @@ const HERO_BG = 'neuro';             // фон сайта: 'neuro' (нейрос
     const hb = box(hero).bottom;
     heroK = clamp(hb / H);
     if (r.bottom < 0 || r.top > H) { dim = Math.max(0.35, Math.min(1, hb / H + 0.2)); return; }
-    const p = follow(abF, clamp(-r.top / (r.height - H)));
+    const p = clamp(-r.top / (r.height - H));
     dim = Math.max(0.35, Math.min(1, hb / H + 0.2)) * (p > 0.36 && r.bottom > H * 0.98 ? 0 : 1);
     const up = io3(clamp((p - 0.3) / 0.14)), big = 2.4, sc = big + (1 - big) * up, dy = aDy * (1 - up);
     aLogo.style.transform = `translate3d(0,${dy.toFixed(1)}px,0) scale(${sc.toFixed(3)})`;
@@ -435,7 +429,7 @@ const HERO_BG = 'neuro';             // фон сайта: 'neuro' (нейрос
       const e = Math.min(1, Math.abs(vel) / 2200);
       energy += (e - energy) * Math.min(1, dt * (e > energy ? 7 : 1.6)); // вспыхивает быстро, успокаивается плавно
       RC = new Map(); [about, hero, $('asm'), bn, sg, stage.firstElementChild].forEach((el) => el && box(el)); // сначала все замеры
-      fdt = dt; aboutFx(); asm(now, dt); marquee(dt); bonus(); steps(); drawStrands(now, dt);
+      aboutFx(); asm(now, dt); marquee(dt); bonus(); steps(); drawStrands(now, dt);
     })(lt);
   }
 })();

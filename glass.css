@@ -90,15 +90,15 @@ html.page-out body{opacity:0;animation:none}
 @media (max-width:400px){.lang button{padding:6px 7px;font-size:12px}.head-right{gap:8px}.header .wrap{gap:8px}.logo span{font-size:15px!important;letter-spacing:.06em}}
 
 /* Слабые устройства и «уменьшить движение» */
-:is(html.lite,html.sf) *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-:is(html.lite,html.sf){--lg-bg:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.04)),rgba(18,20,16,.88)}
+html.lite *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.lite{--lg-bg:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.04)),rgba(18,20,16,.88)}
 @media (prefers-reduced-motion:reduce){
 
   .quiz,.callpop{animation:none}
   :is(.btn,.opt,.cbtn,.card):active{scale:1}
 }
 /* Слабый телефон: без размытия шапка просвечивала, и текст страницы был виден под логотипом — делаем её плотнее */
-:is(html.lite,html.sf) .header{background:#07080A!important}
+html.lite .header{background:#07080A!important}
 /* …и окно квиза: без размытия сквозь него читался текст страницы */
-:is(html.lite,html.sf) .modal{background:rgba(4,5,4,.88)}
-:is(html.lite,html.sf) .quiz{background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.03) 45%),rgba(16,18,14,.98)!important}
+html.lite .modal{background:rgba(4,5,4,.88)}
+html.lite .quiz{background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.03) 45%),rgba(16,18,14,.98)!important}

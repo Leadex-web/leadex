@@ -7,7 +7,7 @@
   const BLUR = 12;    // мутность дымки, пикселей
   const DRIFT = 0.09; // скорость дымки: сколько экранов проплывает за секунду
 
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, lite = document.documentElement.classList.contains('lite'), SF = document.documentElement.classList.contains('sf');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, lite = document.documentElement.classList.contains('lite');
   const $ = (id) => document.getElementById(id);
   const hero = $('top'), about = $('ab'), box = document.createElement('div'), cv = document.createElement('canvas');
   box.className = 'neuro'; box.setAttribute('aria-hidden', 'true'); box.appendChild(cv);
@@ -33,28 +33,16 @@
   const dot = document.createElement('canvas'); dot.width = dot.height = 64;
   { const g = dot.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.18, 'rgba(225,255,130,.85)'); r.addColorStop(0.5, 'rgba(200,242,59,.18)'); r.addColorStop(1, 'rgba(200,242,59,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); }
 
-  let hSet = '', abY = 0, abH = 0, lv = 0, half = false, W, H, D, mob, mx = 0, my = 0, tx = 0, ty = 0, flash = 0, born = 0, t = 0, prev = 0, s = scrollY, foggy = false, fogSet = -1;
+  let half = false, W, H, D, mob, mx = 0, my = 0, tx = 0, ty = 0, flash = 0, born = 0, t = 0, prev = 0, s = scrollY, foggy = false, fogSet = -1;
 
   // ---------- Путь змейки: плавает сама, за край экрана и обратно ----------
   let S1 = 1; // S1 — прокрутка, к которой звезда полностью стала лентой
   const route = () => { S1 = mob ? H * 0.7 : Math.max(H * 0.5, hero ? hero.getBoundingClientRect().height - innerHeight : 0); };
   const pathX = (y) => W * (0.5 + 0.5 * Math.sin(y / H * 1.7 + 2.6) + 0.22 * Math.sin(y / H * 0.73 + t * 0.05));
 
-  // где блок «О нас» на странице: меряем при изменении раскладки, а не в каждом кадре — замер в кадре заставляет браузер пересчитывать всю страницу
-  function measure() { if (about) { const r = about.getBoundingClientRect(); abY = r.top + scrollY; abH = r.height; } }
-  // Safari: размытие дымки делаем сами — уменьшаем картинку в 4–8 раз и растягиваем обратно с сглаживанием.
-  // Это почти бесплатно, в отличие от CSS-размытия перерисовываемого холста, и не даёт «пикселей».
-  const pyr = [0, 1, 2].map(() => document.createElement('canvas')), pc = pyr.map((x) => { const g = x.getContext('2d'); g.imageSmoothingQuality = 'high'; return g; });
-  function soften(n) {
-    let src = cv;
-    for (let i = 0; i < n; i++) { pc[i].clearRect(0, 0, pyr[i].width, pyr[i].height); pc[i].drawImage(src, 0, 0, pyr[i].width, pyr[i].height); src = pyr[i]; }
-    for (let i = n - 2; i >= 0; i--) { pc[i].clearRect(0, 0, pyr[i].width, pyr[i].height); pc[i].drawImage(pyr[i + 1], 0, 0, pyr[i].width, pyr[i].height); }
-    c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); c.imageSmoothingQuality = 'high'; c.drawImage(pyr[0], 0, 0, cv.width, cv.height);
-  }
   function size() {
-    W = innerWidth; H = box.clientHeight || innerHeight; D = lv ? [0, 0.6, 0.4, 0.3][lv] : foggy ? 0.5 : lite || small ? 1.25 : Math.min(devicePixelRatio || 1, SF ? 1 : 1.5); mob = W < 1000;
-    cv.width = W * D; cv.height = H * D; route(); measure();
-    if (lv) for (let i = 0, w = cv.width, h = cv.height; i < 3; i++) { w = Math.ceil(w / 2); h = Math.ceil(h / 2); pyr[i].width = w; pyr[i].height = h; }
+    W = innerWidth; H = box.clientHeight || innerHeight; D = foggy ? 0.5 : lite || small ? 1.25 : Math.min(devicePixelRatio || 1, 1.5); mob = W < 1000;
+    cv.width = W * D; cv.height = H * D; route();
     if (reduce) draw(1);
   }
 
@@ -130,12 +118,8 @@
       c.drawImage(dot, mix(P[j * 2], P[j * 2 + 2], m) - r, mix(P[j * 2 + 1], P[j * 2 + 3], m) - r, r * 2, r * 2);
     }
     c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
-    const hv = (1 - io(clamp((p - 0.5) / 0.7))).toFixed(3); // затемнение под заголовком — только на первом экране
-    if (hv !== hSet) { hSet = hv; box.style.setProperty('--h', hv); } // стиль трогаем, только когда значение изменилось
+    box.style.setProperty('--h', (1 - io(clamp((p - 0.5) / 0.7))).toFixed(3)); // затемнение под заголовком — только на первом экране
   }
-  // Safari: пока идёт заставка, звезда рисуется через кадр, чтобы не отнимать время у частиц; потом решаем по замеру
-  let slow = SF && !!window.lxIntro, probe = SF ? [] : null, pt = 0, sy = scrollY, scrolled = -1e9;
-  addEventListener('lx:intro-end', () => { if (SF) { slow = false; pt = 0; } });
   function frame(ts) {
     requestAnimationFrame(frame);
     const dt = Math.min(0.05, (ts - prev) / 1000 || 0); prev = ts;
@@ -143,25 +127,15 @@
     if (!born) return;
     t += dt; mx += (tx - mx) * 0.04; my += (ty - my) * 0.04; flash *= Math.exp(-dt * 4);
     for (const q of sparks) { q.k += q.v * dt; if (q.k >= 1) { q.k = 0; q.f = runners[Math.random() * runners.length | 0]; flash = Math.min(1, flash + 0.35); } }
-    if (about) { const top = abY - scrollY; if (top + abH > H && -top / (abH - innerHeight) > 0.4) return; } // под лаймовым экраном «О нас» не видно
+    if (about) { const r = about.getBoundingClientRect(); if (r.bottom > H && -r.top / (r.height - innerHeight) > 0.4) return; } // под лаймовым экраном «О нас» не видно
     // дымка: чем дальше от первого экрана, тем мутнее и прозрачнее; в полной дымке рисуем мельче — мягче и легче для телефона
     const fog = io(clamp((s / S1 - 0.35) / 0.75));
-    // Safari: CSS-размытие перерисовываемого холста очень дорогое — рисуем дымку мельче и размываем сами (soften)
-    const nl = SF ? (fog < 0.15 ? 0 : fog < 0.5 ? 1 : fog < 1 ? 2 : 3) : 0;
-    if ((fog >= 1) !== foggy || nl !== lv) { foggy = fog >= 1; lv = nl; size(); }
-    if (fog !== fogSet) { fogSet = fog; cv.style.filter = fog > 0.01 && !SF ? `blur(${(BLUR * fog).toFixed(1)}px)` : ''; cv.style.opacity = (1 - 0.3 * fog).toFixed(3); cv.style.transform = fog > 0.01 ? `scale(${(1 + 0.06 * fog).toFixed(4)})` : ''; }
-    // Safari не успевает рисовать каждый кадр (видно по первым полутора секундам после заставки) — тоже рисуем через кадр:
-    // ровные 30 к/с выглядят плавнее, чем рваные 40
-    if (probe && !slow && pt) { probe.push(ts - pt); if (probe.length === 90) { probe.sort((a, b) => a - b); slow = probe[45] > 20; probe = null; } }
-    pt = ts;
-    if (SF && Math.abs(scrollY - sy) > 0.5) scrolled = ts; sy = scrollY;
-    // Safari: пока листают, фон рисуем через кадр — время нужнее блокам, которые двигаются вместе с прокруткой
-    if ((foggy || slow || (SF && ts - scrolled < 200)) && (half = !half)) return; // в дымке картинка плывёт медленно — рисуем через кадр (30 к/с), вдвое меньше работы
+    if ((fog >= 1) !== foggy) { foggy = fog >= 1; size(); }
+    if (fog !== fogSet) { fogSet = fog; cv.style.filter = fog > 0.01 ? `blur(${(BLUR * fog).toFixed(1)}px)` : ''; cv.style.opacity = (1 - 0.3 * fog).toFixed(3); cv.style.transform = fog > 0.01 ? `scale(${(1 + 0.06 * fog).toFixed(4)})` : ''; }
+    if (foggy && (half = !half)) return; // в дымке картинка плывёт медленно — рисуем через кадр (30 к/с), вдвое меньше работы
     draw(clamp((ts - born) / 2600));
-    if (SF && lv) soften(lv > 1 ? 3 : 2);
   }
   let last = innerWidth; size();
-  if (window.ResizeObserver) new ResizeObserver(measure).observe(document.body); else addEventListener('load', measure);
   addEventListener('resize', () => { if (innerWidth !== last || innerWidth >= 1000) { last = innerWidth; size(); } });
   if (reduce) return;
   addEventListener('pointermove', (e) => { tx = e.clientX / W - 0.5; ty = e.clientY / H - 0.5; }, { passive: true });
