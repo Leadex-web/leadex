@@ -103,11 +103,11 @@
 .ab-lime,.ab-half{position:absolute;inset:0}
 .ab-lime{background:radial-gradient(rgba(10,10,10,.09) 1px,transparent 1px) 0 0/18px 18px,var(--acc);clip-path:polygon(50% 50%,50% 50%,50% 50%)}
 /* треугольник «О нас» — мутное стекло (как Liquid Glass): пока растёт, сквозь него видно размытый фон; к концу заливается лаймом */
-.ab.triangle .ab-lime{--fill:1;background:radial-gradient(rgba(10,10,10,.09) 1px,transparent 1px) 0 0/18px 18px,linear-gradient(160deg,rgba(255,255,255,calc(.3*(1 - var(--fill)))),rgba(255,255,255,calc(.1*(1 - var(--fill)))) 45%,rgba(255,255,255,calc(.06*(1 - var(--fill)))));background-color:rgba(200,242,59,var(--fill))}
-.ab.triangle .ab-lime.frost{-webkit-backdrop-filter:blur(26px) saturate(1.7) brightness(1.45);backdrop-filter:blur(26px) saturate(1.7) brightness(1.45)}
-html.sf .ab.triangle .ab-lime.frost,html.lite .ab.triangle .ab-lime.frost{-webkit-backdrop-filter:blur(14px) saturate(1.6) brightness(1.45);backdrop-filter:blur(14px) saturate(1.6) brightness(1.45)}
+.ab:is(.triangle,.app) .ab-lime{--fill:1;background:radial-gradient(rgba(10,10,10,.09) 1px,transparent 1px) 0 0/18px 18px,linear-gradient(160deg,rgba(255,255,255,calc(.3*(1 - var(--fill)))),rgba(255,255,255,calc(.1*(1 - var(--fill)))) 45%,rgba(255,255,255,calc(.06*(1 - var(--fill)))));background-color:rgba(200,242,59,var(--fill))}
+.ab:is(.triangle,.app) .ab-lime.frost{-webkit-backdrop-filter:blur(26px) saturate(1.7) brightness(1.45);backdrop-filter:blur(26px) saturate(1.7) brightness(1.45)}
+html.sf .ab.triangle .ab-lime.frost,html.lite .ab:is(.triangle,.app) .ab-lime.frost{-webkit-backdrop-filter:blur(14px) saturate(1.6) brightness(1.45);backdrop-filter:blur(14px) saturate(1.6) brightness(1.45)}
 .ab-rim{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none;overflow:visible}
-.ab.triangle .ab-rim{display:block}
+.ab:is(.triangle,.app) .ab-rim{display:block}
 html.still .ab-rim{display:none!important}
 .ab-half{display:none;background:var(--bg);opacity:0;will-change:transform}
 .ab.slash .ab-half{display:block}

@@ -1,6 +1,6 @@
 // ===== ПЕРЕКЛЮЧАТЕЛИ АНИМАЦИЙ — поменяйте слово в кавычках =====
 const BONUS_ANIMATION = 'magnet';    // блок бонусов: 'magnet' (магнит) или 'phone' (смартфон)
-const REVEAL_ANIMATION = 'triangle'; // раскрытие «О нас»: 'triangle' (треугольник) или 'slash' (лезвие)
+const REVEAL_ANIMATION = 'app'; // раскрытие «О нас»: 'app' (иконка раскрывается, как приложение на iPhone), 'triangle' (треугольник) или 'slash' (лезвие)
 const HERO_BG = 'neuro';             // фон сайта: 'neuro' (нейросеть и северное сияние) или 'lines' (прежние световые линии)
 
 // Анимации главной: световые линии, сборка сайта, интеграции, бегущая строка,
@@ -293,6 +293,26 @@ const HERO_BG = 'neuro';             // фон сайта: 'neuro' (нейрос
       aL.style.opacity = aR.style.opacity = clamp(p / 0.06);
       aL.style.transform = `translate3d(${(-far * o).toFixed(1)}px,0,0)`; aR.style.transform = `translate3d(${(far * o).toFixed(1)}px,0,0)`;
       aLogo.style.setProperty('--plate', clamp((o - 0.05) * 5));
+    } else if (REVEAL_ANIMATION === 'app') {
+      // иконка «нажимается» и раскрывается во весь экран стеклянным окном, как приложение на iPhone
+      const tap = Math.sin(Math.PI * clamp(p / 0.05)) * 0.08;
+      if (tap > 0) aLogo.style.transform += ` scale(${(1 - tap).toFixed(3)})`;
+      const k = clamp((p - 0.03) / 0.33), e = io3(k), s0 = aBase * sc / 2, r0 = s0 * 26 / 42;
+      const lx = aX, ly = H / 2 - (aDy - dy), sw = aStick.clientWidth;
+      const L = (lx - s0) * (1 - e), T = (ly - s0) * (1 - e), R = lx + s0 + (sw - lx - s0) * e, B = ly + s0 + (H - ly - s0) * e;
+      const rad = e < 0.8 ? r0 + (44 - r0) * e / 0.8 : 44 * (1 - (e - 0.8) / 0.2);
+      aLime.style.clipPath = k >= 1 ? 'none' : k <= 0 ? 'inset(50%)' : `inset(${T.toFixed(1)}px ${(sw - R).toFixed(1)}px ${(H - B).toFixed(1)}px ${L.toFixed(1)}px round ${rad.toFixed(1)}px)`;
+      const fill = 0.26 + 0.74 * io3(clamp((k - 0.62) / 0.38)), glass = k > 0 && k < 1;
+      aLime.style.setProperty('--fill', fill.toFixed(3));
+      if (glass !== aGlass) { aGlass = glass; aLime.classList.toggle('frost', glass); }
+      const rim = glass ? 1 - clamp((k - 0.7) / 0.3) : 0;
+      aRim.style.opacity = rim.toFixed(3);
+      if (rim > 0) {
+        const q = Math.min(rad, (R - L) / 2, (B - T) / 2), f = (v) => v.toFixed(1);
+        const dd = `M${f(L + q)} ${f(T)}H${f(R - q)}A${f(q)} ${f(q)} 0 0 1 ${f(R)} ${f(T + q)}V${f(B - q)}A${f(q)} ${f(q)} 0 0 1 ${f(R - q)} ${f(B)}H${f(L + q)}A${f(q)} ${f(q)} 0 0 1 ${f(L)} ${f(B - q)}V${f(T + q)}A${f(q)} ${f(q)} 0 0 1 ${f(L + q)} ${f(T)}Z`;
+        aSheen.setAttribute('d', dd); aEdge.setAttribute('d', dd);
+      }
+      aLogo.style.setProperty('--plate', 1);
     } else {
       const k = clamp(p / 0.36), u0 = aBase * 0.62 * sc / 28, uMax = Math.max((1.4 * W + 1.3 * H) / 6, H / 2.6);
       const u = u0 * Math.pow(uMax / u0, io3(k));
@@ -305,7 +325,7 @@ const HERO_BG = 'neuro';             // фон сайта: 'neuro' (нейрос
       if (glass !== aGlass) { aGlass = glass; aLime.classList.toggle('frost', glass); }
       const rim = glass ? 1 - clamp((k - 0.7) / 0.3) : 0;
       aRim.style.opacity = rim.toFixed(3);
-      if (rim > 0) { const pp = pts.join(' '); aSheen.setAttribute('points', pp); aEdge.setAttribute('points', pp); }
+      if (rim > 0) { const pp = pts.join(' '); const dd = 'M' + pp + 'Z'; aSheen.setAttribute('d', dd); aEdge.setAttribute('d', dd); }
       aLogo.style.setProperty('--plate', clamp((k - 0.12) / 0.2));
     }
     const h = out3(clamp((p - 0.38) / 0.1));
