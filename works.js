@@ -1,4 +1,5 @@
 // Портфолио. Чтобы добавить работу — скопируйте один блок { ... } и поменяйте данные.
+// logo — что показывать в карточке на главной (картинка логотипа, подпись, цвет свечения).
 // Картинки положите в папку img/ и впишите путь, например 'img/dental-main.jpg'.
 // Пустая строка '' = на сайте будет серая заглушка.
 // Необязательные поля можно не писать: pack, days, task, before, results, review — тогда этот блок просто не показывается.
@@ -6,6 +7,7 @@
 window.WORKS = [
   {
     id: 'aroma-team', url: 'https://leadex-web.github.io/aroma-team/', langs: 'RU · UZ',
+    logo: { img: 'img/aroma-logo.png', name: 'AROMA-TEAM', sub: 'Lovely fragrance', round: true, glow: '#b03cc8' },
     cover: 'img/aroma-cover.jpg', shot: 'img/aroma-main.jpg', phones: ['img/aroma-phone-1.jpg', 'img/aroma-phone-2.jpg', 'img/aroma-phone-3.jpg'],
     ru: { name: 'Aroma-Team', niche: 'Ароматизация помещений', about: 'Компания из Ташкента: подбирает ароматы и устанавливает аромадиффузоры для магазинов, отелей, ресторанов и офисов в пяти городах Узбекистана.' },
     uz: { name: 'Aroma-Team', niche: 'Xonalarni xushbo‘ylash', about: 'Toshkentdagi kompaniya: O‘zbekistonning beshta shahrida do‘konlar, mehmonxonalar, restoranlar va ofislar uchun xushbo‘y hidlar tanlaydi hamda aromadiffuzorlar o‘rnatadi.' },
@@ -18,6 +20,7 @@ window.WORKS = [
   },
   {
     id: 'lesya-haircolor', url: 'https://lesyacolor.me',
+    logo: { img: 'img/lesya-logo.png', wide: true, glow: '#c9a46a' },
     cover: 'img/lesya-cover.jpg', shot: 'img/lesya-main.jpg', phones: ['img/lesya-phone-1.jpg', 'img/lesya-phone-2.jpg', 'img/lesya-phone-3.jpg'],
     ru: { name: 'Lesya Haircolor', niche: 'Мастер-колорист', about: 'Леся — колорист из Ташкента. Окрашивание, блонд и сложные техники, а перед каждой работой диагностика волос.' },
     uz: { name: 'Lesya Haircolor', niche: 'Kolorist usta', about: 'Lesya — toshkentlik kolorist. Soch bo‘yash, blond va murakkab texnikalar, har bir ishdan oldin esa soch diagnostikasi.' },
@@ -30,6 +33,7 @@ window.WORKS = [
   },
   {
     id: 'psshop', url: 'https://psshop.uz', langs: 'RU · UZ',
+    logo: { img: 'img/psshop-logo.png', name: 'PS SHOP', glow: '#5b3cff' },
     cover: 'img/psshop-cover.jpg', shot: 'img/psshop-main.jpg', phones: ['img/psshop-phone-1.jpg', 'img/psshop-phone-2.jpg', 'img/psshop-phone-3.jpg'],
     ru: { name: 'PS SHOP', niche: 'Магазин игр для PlayStation', about: 'Магазин из Ташкента: 311 цифровых игр для PS4 и PS5, подписки PS Plus и аренда PS5. Подключают удалённо, дают гарантию и на связи 24/7.' },
     uz: { name: 'PS SHOP', niche: 'PlayStation o‘yinlari do‘koni', about: 'Toshkentdagi do‘kon: PS4 va PS5 uchun 311 ta raqamli o‘yin, PS Plus obunalari va PS5 ijarasi. Masofadan ulab beradi, kafolat beradi va 24/7 aloqada.' },

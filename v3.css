@@ -267,3 +267,13 @@ html.still .hero-scroll{height:auto}html.still .hero-scroll .v-hero{position:rel
 .v-hero-copy{container-type:inline-size}
 .v-hero h1{font-weight:800;letter-spacing:-.05em;font-size:clamp(34px,12.4cqi,84px)}
 .v-hero h1 i{font-weight:700;-webkit-text-stroke:.012em currentColor} /* у Instrument Serif нет жирного начертания — утолщаем обводкой */
+/* Карточки работ: логотип вместо скриншота */
+.v2 .shot.logo-shot{background:radial-gradient(60% 70% at 50% 50%,color-mix(in srgb,var(--glow,#6f8) 22%,transparent),transparent 70%),rgba(255,255,255,.02);container-type:inline-size}
+.wlogo{display:flex;align-items:center;gap:clamp(12px,5cqi,22px);padding:0 8%}
+.wlogo img{width:clamp(56px,22cqi,110px);height:auto;object-fit:contain;filter:drop-shadow(0 6px 24px color-mix(in srgb,var(--glow,#6f8) 45%,transparent))}
+.wlogo.round img{border-radius:50%}
+.wlogo.wide img{width:min(78cqi,420px)}
+.wlogo span{display:flex;flex-direction:column;gap:6px;line-height:1}
+.wlogo b{font-weight:800;font-size:clamp(20px,8cqi,38px);letter-spacing:.01em;color:#fff;white-space:nowrap}
+.wlogo small{font-size:clamp(9px,2.6cqi,12px);letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.55);font-weight:600}
+.card:hover .shot.logo-shot .shot-in{scale:1.04}

@@ -12,9 +12,12 @@
     // Работы
     $('works-grid').innerHTML = window.WORKS.map((w) => {
       const x = w[lang];
-      const img = w.cover ? `<img src="${esc(w.cover)}" alt="${esc(x.name)}" loading="lazy">` : esc(d.shot);
+      const L = w.logo;
+      const img = L
+        ? `<div class="wlogo${L.wide ? ' wide' : ''}${L.round ? ' round' : ''}"><img src="${esc(L.img)}" alt="${esc(x.name)}" loading="lazy">${L.name ? `<span><b>${esc(L.name)}</b>${L.sub ? `<small>${esc(L.sub)}</small>` : ''}</span>` : ''}</div>`
+        : w.cover ? `<img src="${esc(w.cover)}" alt="${esc(x.name)}" loading="lazy">` : esc(d.shot);
       return `<a class="card ${rv}" href="case.html?id=${encodeURIComponent(w.id)}">
-        <div class="shot"><div class="shot-in">${img}</div></div>
+        <div class="shot${L ? ' logo-shot' : ''}"${L && L.glow ? ` style="--glow:${esc(L.glow)}"` : ''}><div class="shot-in">${img}</div></div>
         <div class="card-body"><div><b>${esc(x.name)}</b><small>${esc(x.niche)}</small></div>${w.pack ? `<span class="pill">${esc(w.pack)}</span>` : ''}</div>
       </a>`;
     }).join('');
