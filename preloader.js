@@ -1,16 +1,17 @@
 // Заставка «Матрица»: слэш → код с числом 2331 → /LEADEX → «/» становится логотипом →
 // слово осыпается, частицы снова собираются в логотип с буквами и улетают в шапку.
-// Показывается при каждом заходе на сайт: по ссылке, вводом адреса, обновлением, кнопкой «Назад» с другого сайта, из восстановленной вкладки.
-// Не показывается только при возврате со страницы работы (case.html) и если на устройстве отключены анимации.
+// Показывается, когда на сайт заходят снаружи: по ссылке, вводом адреса, из закладки, а также при обновлении страницы.
+// Не показывается: при переходе внутри сайта (логотип и меню на странице работы, «← Назад»), кнопками браузера «Назад/Вперёд»
+// и если на устройстве отключены анимации.
 // Сайт открывается на 3 с, потом частицы ещё 2 с летят поверх него (числа в строке «const T», мс). Сайт грузится под ней.
 (function () {
   const get = (s, k) => { try { return s.getItem(k); } catch (e) { return null; } };
-  const take = (k) => { const v = get(sessionStorage, k); try { sessionStorage.removeItem(k); } catch (e) {} return v; };
-  const back = (performance.getEntriesByType('navigation')[0] || {}).type === 'back_forward';
-  const fromCase = take('lx-from-case'); // ставит case.js, когда уходят со страницы работы
-  if (!(back && fromCase)) run();
-  // страница вернулась из кэша браузера (кнопка «Назад») — скрипт сам не перезапускается
-  addEventListener('pageshow', (e) => { if (e.persisted && !take('lx-from-case')) run(); });
+  const nav = (performance.getEntriesByType('navigation')[0] || {}).type;
+  // пришли с другой страницы этого же сайта (сравниваем по папке: на leadex-web.github.io лежат и сайты клиентов)
+  let inside = false;
+  try { inside = nav === 'navigate' && document.referrer.startsWith(new URL('.', location.href).href); } catch (e) {}
+  if (nav === 'back_forward' || inside) return;
+  run();
 
   function run() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || get(sessionStorage, 'lx-restore')) return;
