@@ -1,9 +1,10 @@
 // Заставка «Матрица»: слэш → код с числом 2331 → /LEADEX → «/» становится логотипом →
 // слово осыпается, частицы снова собираются в логотип с буквами и улетают в шапку.
-// Показывается, когда на сайт заходят снаружи: по ссылке, вводом адреса, из закладки, а также при обновлении страницы.
+// Показывается при первом заходе на сайт снаружи (по ссылке, вводом адреса, из закладки) и потом не чаще раза в 30 дней.
 // Не показывается: при переходе внутри сайта (логотип и меню на странице работы, «← Назад»), кнопками браузера «Назад/Вперёд»
 // и если на устройстве отключены анимации.
-// Сайт открывается на 3 с, потом частицы ещё 2 с летят поверх него (числа в строке «const T», мс). Сайт грузится под ней.
+// Сайт открывается через ~1,9 с, потом частицы ещё ~1,2 с летят поверх него (числа в «const T», мс, делятся на SPEED). Сайт грузится под ней.
+// Показывается один раз в 30 дней (SEEN_DAYS). Пропускается кликом, клавишей, колесом мыши или касанием.
 (function () {
   const get = (s, k) => { try { return s.getItem(k); } catch (e) { return null; } };
   const nav = (performance.getEntriesByType('navigation')[0] || {}).type;
@@ -15,6 +16,11 @@
 
   function run() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || get(sessionStorage, 'lx-restore')) return;
+  // Заставку видят один раз: при повторных визитах в течение SEEN_DAYS дней и при обновлении страницы её нет.
+  // Посмотреть её снова: добавьте к адресу ?intro (например, leadex.uz/?intro).
+  const SEEN_DAYS = 30, seen = +get(localStorage, 'lx-intro') || 0;
+  if (!/[?&]intro\b/.test(location.search) && Date.now() - seen < SEEN_DAYS * 864e5) return;
+  try { localStorage.setItem('lx-intro', String(Date.now())); } catch (e) {}
 
   window.lxIntro = true;
   const cv = document.createElement('canvas');
@@ -26,6 +32,7 @@
   cv.width = W * D; cv.height = H * D; c.scale(D, D);
 
   // время, мс
+  const SPEED = 1.6; // во сколько раз быстрее исходной заставки: сайт открывается через ~1,9 с, частицы долетают к ~3,9 с
   const T = { rain: 300, word: 1300, lock: 2300, logo: 2400, fall: 3000, fly: 5200, end: 6200 }; // fall→fly: падение (~1,2 с) и 1 с лежат внизу
   const clamp = (v) => Math.max(0, Math.min(1, v)), out = (k) => 1 - Math.pow(1 - k, 3);
   const MONO = "'JetBrains Mono',Menlo,Consolas,monospace", AB = '0123456789{}<>/=;:+*$#ABCDEFLX', rnd = (s) => s[Math.random() * s.length | 0];
@@ -103,7 +110,7 @@
   function frame(ts) {
     if (over) return;
     if (!t0) t0 = prev = ts;
-    const now = ts - t0, dt = Math.min(0.05, (ts - prev) / 1000); prev = ts;
+    const now = (ts - t0) * SPEED, dt = Math.min(0.05, (ts - prev) / 1000) * SPEED; prev = ts;
     if (now >= T.end) return finish();
     const f = clamp((now - T.fall) / 700);
     c.clearRect(0, 0, W, H);
@@ -192,6 +199,8 @@
   requestAnimationFrame(frame);
   cv.addEventListener('click', finish);
   addEventListener('keydown', finish, { once: true });
-  setTimeout(finish, T.end + 1200); // страховка
+  addEventListener('wheel', finish, { once: true, passive: true });
+  addEventListener('touchstart', finish, { once: true, passive: true });
+  setTimeout(finish, T.end / SPEED + 1200); // страховка
   }
 })();

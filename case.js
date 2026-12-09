@@ -6,7 +6,13 @@
   const idx = Math.max(0, list.findIndex((w) => w.id === id));
   const w = list[idx];
   const next = list[(idx + 1) % list.length];
-  const img = (src, alt, ph) => (src ? `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy">` : esc(ph));
+  // Для .webp рядом лежит уменьшенная копия «-sm.webp» (делает tools/webp.py) — телефон грузит её. Нет копии — берётся обычная.
+  const img = (src, alt, ph, o = {}) => {
+    if (!src) return esc(ph);
+    const sm = /\.webp$/.test(src) && o.w ? ` srcset="${esc(src.replace(/\.webp$/, '-sm.webp'))} ${o.w / 2}w, ${esc(src)} ${o.w}w" sizes="${o.sizes}" onerror="if(this.srcset)this.removeAttribute('srcset')"` : '';
+    return `<img src="${esc(src)}"${sm} alt="${esc(alt)}"${o.first ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
+  };
+  const SHOT = { w: 2016, sizes: '(max-width: 1240px) 100vw, 1200px', first: true }, PHONE = { w: 780, sizes: '(max-width: 560px) 90vw, 360px' };
 
   function render() {
     const d = t(), lang = LX.lang(), x = w[lang], nx = next[lang];
@@ -34,7 +40,7 @@
     <section class="wrap" style="padding-bottom:80px">
       <div class="shot-frame glass">
         <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>${esc(host)}</span></div>
-        <div class="big-shot">${img(w.shot, x.name, d.c_shot)}</div>
+        <div class="big-shot">${img(w.shot, x.name, d.c_shot, SHOT)}</div>
       </div>
       ${w.url ? `<div style="margin-top:20px;display:flex;justify-content:flex-end"><a class="btn btn-acc" href="${esc(w.url)}" target="_blank" rel="noopener">${esc(d.c_open)}</a></div>` : ''}
     </section>
@@ -51,7 +57,7 @@
 
     <section class="wrap sec" style="border-top:1px solid var(--line)">
       <p class="chip" style="margin-bottom:32px"><i></i><span>${esc(num(d.c_phone))}</span></p>
-      <div class="phones">${w.phones.map((p, i) => `<div class="phone">${img(p, x.name, d.c_screen(i + 1))}</div>`).join('')}</div>
+      <div class="phones">${w.phones.map((p, i) => `<div class="phone">${img(p, x.name, d.c_screen(i + 1), PHONE)}</div>`).join('')}</div>
     </section>
 
     ${x.results || x.review ? `<section class="wrap sec" style="border-top:1px solid var(--line)">
