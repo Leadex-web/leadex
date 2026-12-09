@@ -7,7 +7,7 @@
   const BLUR = 12;    // мутность дымки, пикселей
   const DRIFT = 0.09; // скорость дымки: сколько экранов проплывает за секунду
 
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, lite = document.documentElement.classList.contains('lite');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, lite = document.documentElement.classList.contains('lite'), SF = document.documentElement.classList.contains('sf');
   const $ = (id) => document.getElementById(id);
   const hero = $('top'), about = $('ab'), box = document.createElement('div'), cv = document.createElement('canvas');
   box.className = 'neuro'; box.setAttribute('aria-hidden', 'true'); box.appendChild(cv);
@@ -33,7 +33,7 @@
   const dot = document.createElement('canvas'); dot.width = dot.height = 64;
   { const g = dot.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.18, 'rgba(225,255,130,.85)'); r.addColorStop(0.5, 'rgba(200,242,59,.18)'); r.addColorStop(1, 'rgba(200,242,59,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); }
 
-  let half = false, W, H, D, mob, mx = 0, my = 0, tx = 0, ty = 0, flash = 0, born = 0, t = 0, prev = 0, s = scrollY, foggy = false, fogSet = -1;
+  let lv = 0, half = false, W, H, D, mob, mx = 0, my = 0, tx = 0, ty = 0, flash = 0, born = 0, t = 0, prev = 0, s = scrollY, foggy = false, fogSet = -1;
 
   // ---------- Путь змейки: плавает сама, за край экрана и обратно ----------
   let S1 = 1; // S1 — прокрутка, к которой звезда полностью стала лентой
@@ -41,7 +41,7 @@
   const pathX = (y) => W * (0.5 + 0.5 * Math.sin(y / H * 1.7 + 2.6) + 0.22 * Math.sin(y / H * 0.73 + t * 0.05));
 
   function size() {
-    W = innerWidth; H = box.clientHeight || innerHeight; D = foggy ? 0.5 : lite || small ? 1.25 : Math.min(devicePixelRatio || 1, 1.5); mob = W < 1000;
+    W = innerWidth; H = box.clientHeight || innerHeight; D = lv ? [0, 0.6, 0.35, 0.22][lv] : foggy ? 0.5 : lite || small ? 1.25 : Math.min(devicePixelRatio || 1, SF ? 1 : 1.5); mob = W < 1000;
     cv.width = W * D; cv.height = H * D; route();
     if (reduce) draw(1);
   }
@@ -130,8 +130,10 @@
     if (about) { const r = about.getBoundingClientRect(); if (r.bottom > H && -r.top / (r.height - innerHeight) > 0.4) return; } // под лаймовым экраном «О нас» не видно
     // дымка: чем дальше от первого экрана, тем мутнее и прозрачнее; в полной дымке рисуем мельче — мягче и легче для телефона
     const fog = io(clamp((s / S1 - 0.35) / 0.75));
-    if ((fog >= 1) !== foggy) { foggy = fog >= 1; size(); }
-    if (fog !== fogSet) { fogSet = fog; cv.style.filter = fog > 0.01 ? `blur(${(BLUR * fog).toFixed(1)}px)` : ''; cv.style.opacity = (1 - 0.3 * fog).toFixed(3); cv.style.transform = fog > 0.01 ? `scale(${(1 + 0.06 * fog).toFixed(4)})` : ''; }
+    // Safari: CSS-размытие перерисовываемого холста очень дорогое — вместо него рисуем всё мельче (растянутая картинка сама становится мягкой)
+    const nl = SF ? (fog < 0.15 ? 0 : fog < 0.5 ? 1 : fog < 1 ? 2 : 3) : 0;
+    if ((fog >= 1) !== foggy || nl !== lv) { foggy = fog >= 1; lv = nl; size(); }
+    if (fog !== fogSet) { fogSet = fog; cv.style.filter = fog > 0.01 && !SF ? `blur(${(BLUR * fog).toFixed(1)}px)` : ''; cv.style.opacity = (1 - 0.3 * fog).toFixed(3); cv.style.transform = fog > 0.01 ? `scale(${(1 + 0.06 * fog).toFixed(4)})` : ''; }
     if (foggy && (half = !half)) return; // в дымке картинка плывёт медленно — рисуем через кадр (30 к/с), вдвое меньше работы
     draw(clamp((ts - born) / 2600));
   }

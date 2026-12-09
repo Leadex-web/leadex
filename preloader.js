@@ -26,12 +26,12 @@
   cv.width = W * D; cv.height = H * D; c.scale(D, D);
 
   // время, мс
-  const T = { rain: 300, word: 1300, lock: 2300, logo: 2400, fall: 3000, gather: 3700, fly: 4300, end: 5000 };
+  const T = { rain: 300, word: 1300, lock: 2300, logo: 2400, fall: 3000, fly: 5200, end: 6200 }; // fall→fly: падение (~1,2 с) и 1 с лежат внизу
   const clamp = (v) => Math.max(0, Math.min(1, v)), out = (k) => 1 - Math.pow(1 - k, 3);
   const MONO = "'JetBrains Mono',Menlo,Consolas,monospace", AB = '0123456789{}<>/=;:+*$#ABCDEFLX', rnd = (s) => s[Math.random() * s.length | 0];
   // «Матрица»: катакана вперемешку с кодом, символы мигают и меняются, у столбцов разная глубина
   const KANA = 'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ', GL = AB + KANA + KANA;
-  const LITE = document.documentElement.classList.contains('lite');
+  const LITE = /\b(lite|sf)\b/.test(document.documentElement.className); // в Safari свечение canvas (shadowBlur) очень дорогое
   const FS = W < 600 ? 14 : 16, cols = Array.from({ length: Math.ceil(W / FS / 1.15) }, (_, i) => {
     const n = Math.ceil(H / FS) + 6, a = [], hot = [];
     while (a.length < n) if (Math.random() < 0.16) for (const ch of '2331') { a.push(ch); hot.push(true); } else { a.push(rnd(GL)); hot.push(false); }
@@ -163,32 +163,27 @@
       c.shadowBlur = 0;
     }
     if (f <= 0) word(now);
-    else { // слово осыпается → частицы собираются в логотип → логотип улетает в шапку
+    else { // слово осыпается → частицы лежат внизу → летят прямо в логотип в шапке
       if (!bits) { shatter(); dispatchEvent(new Event('lx:reveal')); }
-      const t = (now - T.fall) / 1000, gt = (now - T.gather) / (T.fly - T.gather - 150), ft = (now - T.fly) / (T.end - T.fly);
-      const cx = W / 2, cy = H * 0.52, Z = 0.8, m = mark();
+      const t = (now - T.fall) / 1000, ft = (now - T.fly) / (T.end - T.fly), m = mark();
       const R = m ? m.querySelector('svg').getBoundingClientRect() : { left: 16, top: 16, width: 28, height: 28 };
       const tx = m && m.querySelector('span'), S = tx ? tx.getBoundingClientRect() : { left: 54, top: 18, width: 76, height: 24 };
       const cs = tx ? getComputedStyle(tx) : {}, fs = parseFloat(cs.fontSize) || 17, SW = S.width - (parseFloat(cs.letterSpacing) || 0);
       const E = R.width / 28, K = E / (SH / 20);
       for (const b of bits) {
-        const u = Math.max(0, t - b.w * 0.5), g = io(clamp((gt - b.d * 0.3) / 0.7));
+        const u = Math.max(0, t - b.w * 0.5);
         let x = b.x + b.vx * Math.min(u, 1.2), y = Math.min(b.floor, b.y + 750 * u * u), z = b.q - 1;
-        const hx = cx + (b.x - cx) * Z, hy = cy + (b.y - H / 2) * Z;
-        if (g > 0) { // по дуге обратно в логотип и буквы
-          const sw = Math.sin(g * Math.PI) * 70;
-          x += (hx - x) * g + Math.cos(b.a + g * 5) * sw; y += (hy - y) * g + Math.sin(b.a + g * 5) * sw; z += (b.q * Z - z) * g;
-        }
         const k = io(clamp((ft - b.d * 0.35) / 0.65));
-        if (k > 0) { // по кривой в шапку: значок к значку, буквы к буквам
+        if (k > 0) { // с пола по дуге в шапку: значок к значку, буквы к буквам
           const ex = b.logo ? R.left + 10 * E + (b.x - SX) * K : S.left + (b.x - L0) / (L1 - L0) * SW;
           const ey = b.logo ? R.top + 14 * E + (b.y - SY) * K : S.top + S.height / 2 + (b.y - H / 2) * fs / FW;
-          const o = Math.sin(k * Math.PI) * 18, n = 1 - k, qx = ex + (hx - ex) * 0.6, qy = ey + (cy - ey) * 0.1;
-          x = n * n * hx + 2 * n * k * qx + k * k * ex + Math.cos(b.a) * o;
-          y = n * n * hy + 2 * n * k * qy + k * k * ey + Math.sin(b.a) * o;
+          const o = Math.sin(k * Math.PI) * 24, n = 1 - k, qx = x + (ex - x) * 0.35, qy = ey + (y - ey) * 0.15;
+          const sx = x, sy = y;
+          x = n * n * sx + 2 * n * k * qx + k * k * ex + Math.cos(b.a) * o;
+          y = n * n * sy + 2 * n * k * qy + k * k * ey + Math.sin(b.a) * o;
           z += (1.3 - z) * k;
         }
-        c.fillStyle = (g > 0.5 ? b.sl : b.sl || (b.lime && u > 0)) ? '#C8F23B' : '#fff';
+        c.fillStyle = (k > 0.3 ? b.sl : b.sl || (b.lime && u > 0)) ? '#C8F23B' : '#fff';
         c.fillRect(x, y, z, z);
       }
     }
