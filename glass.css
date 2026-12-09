@@ -15,7 +15,8 @@
 .chip{border-radius:999px!important;border:0!important;background:var(--lg-bg)!important;box-shadow:var(--lg-edge);padding:7px 14px!important}
 .opt,.field input{border-radius:18px!important}
 /* преломление фона — на некрупном стекле, чтобы не тормозило */
-html.lg-bend :is(.lang,.switch,.btn-glass,.callpop,.back-fix,.cbtn,.ab-c,.v2 .header){backdrop-filter:blur(7px) url(#lg-bend) blur(3px) saturate(1.7)}
+/* шапка — без SVG-искажения: она над всей страницей, и фильтр пересчитывался бы при каждом сдвиге прокрутки */
+html.lg-bend :is(.lang,.switch,.btn-glass,.callpop,.back-fix,.cbtn,.ab-c){backdrop-filter:blur(7px) url(#lg-bend) blur(3px) saturate(1.7)}
 
 /* Грань стекла + лаймовый блик за курсором */
 .glass,.lg,.plan,.card,.extras,.bonus,.table-box,.next,.quote,.done-grid>div,.results>div{position:relative}

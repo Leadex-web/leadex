@@ -20,11 +20,15 @@ const HERO_BG = 'neuro';             // фон сайта: 'neuro' (нейрос
   // ---------- Прокрутка: скорость и «энергия» (0..1) ----------
   let W = innerWidth, H = innerHeight, vel = 0, energy = 0, dir = 1;
   const topOf = (el) => el.getBoundingClientRect().top;
+  // замеры за кадр: всё меряем в начале кадра, до того как анимации меняют стили, — иначе браузер пересчитывает раскладку по нескольку раз
+  let RC = new Map();
+  const box = (el) => { let r = RC.get(el); if (!r) { r = el.getBoundingClientRect(); RC.set(el, r); } return r; };
 
   // ---------- Световые линии ----------
   const cv = $('strands'), ctx = cv.getContext('2d');
   const hero = $('top'), about = $('ab');
-  let heroK = 1, DPR = 1, mx = 0, my = 0, tmx = 0, tmy = 0, dim = 1, st = 0, born = 0;
+  if (HERO_BG === 'neuro') cv.style.display = 'none'; // линии выключены — холст не нужен
+  let stClear = false, heroK = 1, DPR = 1, mx = 0, my = 0, tmx = 0, tmy = 0, dim = 1, st = 0, born = 0;
   const small = innerWidth < 700, N = lite ? 18 : small ? 30 : 54, SEG = small || lite ? 30 : 46;
   const S = Array.from({ length: N }, (_, i) => {
     const r = Math.random();
@@ -52,10 +56,11 @@ const HERO_BG = 'neuro';             // фон сайта: 'neuro' (нейрос
     st += dt * (1 + energy * 7);            // быстрее листаешь — быстрее бегут
     const amp = 1 + energy * 3.2;
     mx += (tmx - mx) * 0.04; my += (tmy - my) * 0.04;
+    const lit = HERO_BG === 'neuro' ? 0 : dim; // вместо линий — нейросеть и северное сияние (neuro.js)
+    if (lit < 0.02) { if (!stClear) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); stClear = true; } return; } // пустой холст не стираем каждый кадр
+    stClear = false;
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     ctx.clearRect(0, 0, W, H);
-    const lit = HERO_BG === 'neuro' ? 0 : dim; // вместо линий — нейросеть и северное сияние (neuro.js)
-    if (lit < 0.02) return;
     ctx.globalCompositeOperation = 'lighter';
     if (!born) born = now;
     const e = out3(clamp((now - born) / 1800));
@@ -104,9 +109,9 @@ const HERO_BG = 'neuro';             // фон сайта: 'neuro' (нейрос
   }
   let asmDrawn = -1;
   function asm(now, dt) {
-    const el = $('asm'), r = el.getBoundingClientRect();
+    const el = $('asm'), r = box(el);
     if (r.bottom < -H * 0.3 || r.top > H * 1.3) return;
-    const hr = hero.getBoundingClientRect();
+    const hr = box(hero);
     const p = W >= 1000 ? clamp(-hr.top / ((hr.height - H) * 0.85)) : clamp(scrollY / (H * 0.5));
     asmP += (p - asmP) * Math.min(1, dt * 9);
     if (Math.abs(p - asmP) < 0.0005) asmP = p;
@@ -166,16 +171,17 @@ const HERO_BG = 'neuro';             // фон сайта: 'neuro' (нейрос
     if (!cards.length) return;
     const mid = (el) => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
     [...cards, ...pushes].forEach((c) => { c.style.transform = 'none'; });
+    cards.forEach((c) => { c._top = c.offsetTop; }); // запоминаем, чтобы не мерить в каждом кадре
     fly = pushes.map((p, i) => { const a = mid(p), b = mid(cards[i]); return [b[0] - a[0], b[1] - a[1]]; });
   }
   function bonus() {
-    const r = bn.getBoundingClientRect();
+    const r = box(bn);
     if (r.bottom < -100 || r.top > H + 100) return;
     const p = pin ? clamp((H * 0.35 - r.top) / (r.height - H + H * 0.25)) : 0;
     if (BONUS_ANIMATION === 'phone') return bonusPhone(p);
-    const gr = pin ? null : stage.firstElementChild.getBoundingClientRect();
+    const gr = pin ? null : box(stage.firstElementChild);
     cards.forEach((c, i) => {
-      const e = out3(pin ? clamp((p - i * 0.085) / 0.3) : clamp((H * 1.02 - (gr.top + c.offsetTop)) / (H * 0.32)));
+      const e = out3(pin ? clamp((p - i * 0.085) / 0.3) : clamp((H * 1.02 - (gr.top + c._top)) / (H * 0.32)));
       const k = 1 - e, f = W < 700 ? 0.3 : W < 1000 ? 0.5 : 1, v = THROW[i];
       c.style.transform = k < 0.002 ? '' : `translate3d(${(v[0] * k * f).toFixed(1)}px,${(v[1] * k * f).toFixed(1)}px,0) rotate(${(v[2] * k).toFixed(2)}deg) scale(${(1 - 0.12 * k).toFixed(3)})`;
       c.style.opacity = (0.2 + 0.8 * e).toFixed(2);
@@ -269,8 +275,8 @@ const HERO_BG = 'neuro';             // фон сайта: 'neuro' (нейрос
     aFrom = aCards.map((c) => { const r = c.getBoundingClientRect(); return [aX - r.left - r.width / 2, lr.top + lr.height / 2 - r.top - r.height / 2]; });
   }
   function aboutFx() {
-    const r = about.getBoundingClientRect();
-    const hb = hero.getBoundingClientRect().bottom;
+    const r = box(about);
+    const hb = box(hero).bottom;
     heroK = clamp(hb / H);
     if (r.bottom < 0 || r.top > H) { dim = Math.max(0.35, Math.min(1, hb / H + 0.2)); return; }
     const p = clamp(-r.top / (r.height - H));
@@ -305,7 +311,7 @@ const HERO_BG = 'neuro';             // фон сайта: 'neuro' (нейрос
   const sg = $('steps-grid');
   let stepP = -1;
   function steps() {
-    const r = sg.getBoundingClientRect();
+    const r = box(sg);
     if (r.bottom < 0 || r.top > H) { if (r.top > H && stepP === 0) return; }
     const p = reduce ? 1 : clamp((H * 0.88 - r.top) / (H * 0.4 + r.height * 0.6));
     if (p === stepP && sg.dataset.k === String(sg.children.length)) return;
@@ -392,6 +398,7 @@ const HERO_BG = 'neuro';             // фон сайта: 'neuro' (нейрос
       if (Math.abs(raw) > 20) dir = raw > 0 ? 1 : -1;
       const e = Math.min(1, Math.abs(vel) / 2200);
       energy += (e - energy) * Math.min(1, dt * (e > energy ? 7 : 1.6)); // вспыхивает быстро, успокаивается плавно
+      RC = new Map(); [about, hero, $('asm'), bn, sg, stage.firstElementChild].forEach((el) => el && box(el)); // сначала все замеры
       aboutFx(); asm(now, dt); marquee(dt); bonus(); steps(); drawStrands(now, dt);
     })(lt);
   }

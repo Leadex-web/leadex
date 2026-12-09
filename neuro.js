@@ -33,7 +33,7 @@
   const dot = document.createElement('canvas'); dot.width = dot.height = 64;
   { const g = dot.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.18, 'rgba(225,255,130,.85)'); r.addColorStop(0.5, 'rgba(200,242,59,.18)'); r.addColorStop(1, 'rgba(200,242,59,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); }
 
-  let W, H, D, mob, mx = 0, my = 0, tx = 0, ty = 0, flash = 0, born = 0, t = 0, prev = 0, s = scrollY, foggy = false, fogSet = -1;
+  let half = false, W, H, D, mob, mx = 0, my = 0, tx = 0, ty = 0, flash = 0, born = 0, t = 0, prev = 0, s = scrollY, foggy = false, fogSet = -1;
 
   // ---------- Путь змейки: плавает сама, за край экрана и обратно ----------
   let S1 = 1; // S1 — прокрутка, к которой звезда полностью стала лентой
@@ -132,6 +132,7 @@
     const fog = io(clamp((s / S1 - 0.35) / 0.75));
     if ((fog >= 1) !== foggy) { foggy = fog >= 1; size(); }
     if (fog !== fogSet) { fogSet = fog; cv.style.filter = fog > 0.01 ? `blur(${(BLUR * fog).toFixed(1)}px)` : ''; cv.style.opacity = (1 - 0.3 * fog).toFixed(3); cv.style.transform = fog > 0.01 ? `scale(${(1 + 0.06 * fog).toFixed(4)})` : ''; }
+    if (foggy && (half = !half)) return; // в дымке картинка плывёт медленно — рисуем через кадр (30 к/с), вдвое меньше работы
     draw(clamp((ts - born) / 2600));
   }
   let last = innerWidth; size();
