@@ -34,7 +34,15 @@
   const TAGS = ['build_id: 2331', 'v.2331', 'port 2331', '<site id="2331">', 'leads += 2331', 'GET /2331 200'].map((t, i) => ({
     t, x: (W < 600 ? 0.06 : 0.08 + (i % 3) * 0.3) * W + (W < 600 ? (i % 2) * W * 0.36 : 0), y: H * [0.14, 0.24, 0.17, 0.8, 0.87, 0.77][i], at: T.rain + 100 + i * 120
   }));
-  const WORD = 'LEADEX', FW = Math.min(W / 6.6, 150), wordFont = `800 ${FW}px 'Manrope','Inter',system-ui,sans-serif`, step = FW * 0.82, x0 = W / 2 - FW * 1.56, SX = W / 2 - FW * 2.62, SH = FW * 0.85; // SX, SH — место и высота слэша перед словом
+  const WORD = 'LEADEX', FW = Math.min(W / 6.6, 150), wordFont = `800 ${FW}px 'Manrope','Inter',system-ui,sans-serif`, step = FW * 0.82, x0 = W / 2 - FW * 1.56, SX = W / 2 - FW * 2.62;
+  // SY, SH — середина и высота слэша: ровно по заглавным буквам слова (меряем по шрифту, пока он грузится — пересчитываем)
+  let SH = FW * 0.72, SY = H / 2 - FW * 0.02;
+  function fit() {
+    c.font = wordFont; c.textBaseline = 'middle';
+    const m = c.measureText('LEADEX'), up = m.actualBoundingBoxAscent, dn = m.actualBoundingBoxDescent;
+    if (up > 0 && dn >= 0) { SH = up + dn; SY = H / 2 + (dn - up) / 2; }
+  }
+  fit();
   let bits = null, L0 = 0, L1 = 1, mixAt = -1, mix = [];
 
   // слэш; при m > 0 превращается в логотип: белеет, из-за него выезжает лаймовый треугольник
@@ -63,7 +71,7 @@
     o.width = bw; o.height = bh;
     const g = o.getContext('2d'); g.font = wordFont; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff';
     for (let i = 0; i < 6; i++) g.fillText(WORD[i], bw / 2 + x0 - W / 2 + i * step, bh / 2);
-    slash(g, bw / 2 + SX - W / 2, bh / 2, SH, 1);
+    slash(g, bw / 2 + SX - W / 2, bh / 2 + SY - H / 2, SH, 1);
     const px = g.getImageData(0, 0, bw, bh).data, q = W < 600 ? 4 : 6; bits = [];
     for (let y = 0; y < bh; y += q) for (let x = 0; x < bw; x += q) {
       const p = (y * bw + x) * 4; if (px[p + 3] < 120) continue;
@@ -140,7 +148,8 @@
     if (f <= 0) { // слэш: влетает в центр, потом встаёт перед словом
       const k = out(clamp(now / 600)), m = clamp((now - T.word + 400) / 400), e = m * m * (3 - 2 * m), big = Math.min(H * 0.34, 260);
       c.shadowColor = '#C8F23B'; c.shadowBlur = 40 * (1 - e);
-      slash(c, W / 2 + (1 - k) * W * 0.6 + (SX - W / 2) * e, H / 2 - (1 - k) * H * 0.9, big + (SH - big) * e, io(clamp((now - T.logo) / 500)));
+      fit();
+      slash(c, W / 2 + (1 - k) * W * 0.6 + (SX - W / 2) * e, H / 2 + (SY - H / 2) * e - (1 - k) * H * 0.9, big + (SH - big) * e, io(clamp((now - T.logo) / 500)));
       c.shadowBlur = 0;
     }
     if (f <= 0) word(now);
@@ -163,7 +172,7 @@
         const k = io(clamp((ft - b.d * 0.35) / 0.65));
         if (k > 0) { // по кривой в шапку: значок к значку, буквы к буквам
           const ex = b.logo ? R.left + 10 * E + (b.x - SX) * K : S.left + (b.x - L0) / (L1 - L0) * SW;
-          const ey = b.logo ? R.top + 14 * E + (b.y - H / 2) * K : S.top + S.height / 2 + (b.y - H / 2) * fs / FW;
+          const ey = b.logo ? R.top + 14 * E + (b.y - SY) * K : S.top + S.height / 2 + (b.y - H / 2) * fs / FW;
           const o = Math.sin(k * Math.PI) * 18, n = 1 - k, qx = ex + (hx - ex) * 0.6, qy = ey + (cy - ey) * 0.1;
           x = n * n * hx + 2 * n * k * qx + k * k * ex + Math.cos(b.a) * o;
           y = n * n * hy + 2 * n * k * qy + k * k * ey + Math.sin(b.a) * o;
