@@ -33,15 +33,23 @@
   const MONO = "'JetBrains Mono',Menlo,Consolas,monospace", AB = '0123456789{}<>/=;:+*$#ABCDEFLX', rnd = (s) => s[Math.random() * s.length | 0];
   // «Матрица»: катакана вперемешку с кодом, символы мигают и меняются, у столбцов разная глубина
   const KANA = 'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ', GL = AB + KANA + KANA;
-  const LITE = /\b(lite|sf)\b/.test(document.documentElement.className); // в Safari свечение canvas (shadowBlur) очень дорогое
+  const LITE = /\b(lite|sf)\b/.test(document.documentElement.className); // в Safari свечение canvas (shadowBlur) и копия холста в самого себя очень дорогие
   const FS = W < 600 ? 14 : 16, cols = Array.from({ length: Math.ceil(W / FS / 1.15) }, (_, i) => {
     const n = Math.ceil(H / FS) + 6, a = [], hot = [];
     while (a.length < n) if (Math.random() < 0.16) for (const ch of '2331') { a.push(ch); hot.push(true); } else { a.push(rnd(GL)); hot.push(false); }
     const z = 0.55 + Math.random() * 0.45;
-    return { x: i * FS * 1.15, y: -Math.random() * H * 0.7, v: (220 + Math.random() * 330) * z, a, hot, z, len: 14 + Math.random() * 14 | 0 };
-  });
-  // сканлайны как на старом мониторе
-  const scan = (() => { const o = document.createElement('canvas'); o.width = 1; o.height = 3; const g = o.getContext('2d'); g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(0, 0, 1, 1); return c.createPattern(o, 'repeat'); })();
+    return { x: i * FS * 1.15, y: -Math.random() * H * 0.7, v: (220 + Math.random() * 330) * z, a, hot, z, len: 14 + Math.random() * 14 | 0, fs: FS * z | 0 };
+  }).sort((p, q) => p.fs - q.fs); // по размеру шрифта: шрифт холста меняем только при смене размера — в Safari это дорого
+  // сканлайны как на старом мониторе и затемнение по краям: рисуем один раз в отдельный холст, потом кладём его целиком каждый кадр
+  const veil = (() => {
+    const o = document.createElement('canvas'); o.width = W * D; o.height = H * D;
+    const g = o.getContext('2d'), s = document.createElement('canvas'); g.scale(D, D);
+    s.width = 1; s.height = 3; const sg = s.getContext('2d'); sg.fillStyle = 'rgba(0,0,0,.35)'; sg.fillRect(0, 0, 1, 1);
+    g.fillStyle = g.createPattern(s, 'repeat'); g.fillRect(0, 0, W, H);
+    const vg = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.3, W / 2, H / 2, Math.max(W, H) * 0.75);
+    vg.addColorStop(0, 'rgba(7,8,10,0)'); vg.addColorStop(1, 'rgba(7,8,10,.75)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
+    return o;
+  })();
   let glitchAt = 0, glitchY = 0, glitchH = 0, glitchDX = 0;
   const TAGS = ['build_id: 2331', 'v.2331', 'port 2331', '<site id="2331">', 'leads += 2331', 'GET /2331 200'].map((t, i) => ({
     t, x: (W < 600 ? 0.06 : 0.08 + (i % 3) * 0.3) * W + (W < 600 ? (i % 2) * W * 0.36 : 0), y: H * [0.14, 0.24, 0.17, 0.8, 0.87, 0.77][i], at: T.rain + 100 + i * 120
@@ -98,7 +106,7 @@
     const xs = bits.filter((b) => !b.logo).map((b) => b.x); L0 = Math.min(...xs); L1 = Math.max(...xs) + q; // края слова
   }
 
-  let t0 = 0, over = false, prev = 0;
+  let t0 = 0, over = false, prev = 0, opened = false, fitted = false, rects = null, rectsAt = -1e9;
   const io = (k) => k * k * (3 - 2 * k), mark = () => document.querySelector('.header .logo');
   // пока частицы не долетели, логотип в шапке скрыт
   const css = document.createElement('style'); css.textContent = '.header .logo>*{opacity:0}'; document.head.appendChild(css);
@@ -106,6 +114,12 @@
     const m = mark();
     if (m && m.animate) m.animate([{ transform: 'scale(1.12)', filter: 'drop-shadow(0 0 14px #C8F23B)' }, { transform: 'scale(.98)', filter: 'drop-shadow(0 0 6px #C8F23B)', offset: 0.5 }, { transform: 'none', filter: 'drop-shadow(0 0 0 rgba(200,242,59,0))' }], { duration: 700, easing: 'ease-out' });
     dispatchEvent(new Event('lx:intro-end')); }
+  function where() {
+    const m = mark(), R = m ? m.querySelector('svg').getBoundingClientRect() : { left: 16, top: 16, width: 28, height: 28 };
+    const tx = m && m.querySelector('span'), S = tx ? tx.getBoundingClientRect() : { left: 54, top: 18, width: 76, height: 24 };
+    const cs = tx ? getComputedStyle(tx) : {};
+    return { R, S, fs: parseFloat(cs.fontSize) || 17, SW: S.width - (parseFloat(cs.letterSpacing) || 0) };
+  }
   function frame(ts) {
     if (over) return;
     if (!t0) t0 = prev = ts;
@@ -113,14 +127,15 @@
     if (now >= T.end) return finish();
     const f = clamp((now - T.fall) / 700);
     c.clearRect(0, 0, W, H);
-    if (f > 0) { cv.style.background = 'none'; cv.style.pointerEvents = 'none'; c.globalAlpha = 1 - out(clamp(f * 1.25)); c.fillStyle = '#07080A'; c.fillRect(0, 0, W, H); c.globalAlpha = 1; }
+    if (f > 0) { if (!opened) { opened = true; cv.style.background = 'none'; cv.style.pointerEvents = 'none'; } c.globalAlpha = 1 - out(clamp(f * 1.25)); c.fillStyle = '#07080A'; c.fillRect(0, 0, W, H); c.globalAlpha = 1; }
 
     if (now > T.rain && f < 1) { // код столбцами
-      c.font = `500 ${FS}px ${MONO}`; c.textAlign = 'left'; c.textBaseline = 'top';
+      c.textAlign = 'left'; c.textBaseline = 'top';
       const a = clamp((now - T.rain) / 200) * (1 - clamp((now - T.lock + 150) / 350));
+      let cf = 0;
       if (a > 0) for (const k of cols) {
-        const fs = FS * k.z | 0, L = k.a.length;
-        c.font = `500 ${fs}px ${MONO}`;
+        const fs = k.fs, L = k.a.length;
+        if (fs !== cf) { cf = fs; c.font = `500 ${fs}px ${MONO}`; }
         k.y += k.v * dt;
         if (Math.floor(k.y / fs) - k.len > H / fs + 1) { k.y = -Math.random() * H * 0.3; k.v = (220 + Math.random() * 330) * k.z; } // столбец ушёл вниз — падает заново
         for (let m = 0; m < 2; m++) { const r = Math.random() * L | 0; if (!k.hot[r]) k.a[r] = rnd(GL); } // символы меняются на лету
@@ -154,28 +169,25 @@
       }
       if (a > 0) {
         if (now - glitchAt > 90 && Math.random() < 0.03) { glitchAt = now; glitchY = Math.random() * H; glitchH = 6 + Math.random() * 40; glitchDX = (Math.random() - 0.5) * 50; }
-        if (now - glitchAt < 90) c.drawImage(cv, 0, glitchY * D, W * D, glitchH * D, glitchDX, glitchY, W, glitchH); // сдвиг полосы экрана
-        c.globalAlpha = a; c.fillStyle = scan; c.fillRect(0, 0, W, H);
-        const vg = c.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.3, W / 2, H / 2, Math.max(W, H) * 0.75);
-        vg.addColorStop(0, 'rgba(7,8,10,0)'); vg.addColorStop(1, 'rgba(7,8,10,.75)'); c.fillStyle = vg; c.fillRect(0, 0, W, H);
-        c.globalAlpha = 1;
+        if (now - glitchAt < 90 && !LITE) c.drawImage(cv, 0, glitchY * D, W * D, glitchH * D, glitchDX, glitchY, W, glitchH); // сдвиг полосы экрана
+        c.globalAlpha = a; c.drawImage(veil, 0, 0, W, H); c.globalAlpha = 1;
       }
     }
     if (f <= 0) { // слэш: влетает в центр, потом встаёт перед словом
       const k = out(clamp(now / 600)), m = clamp((now - T.word + 400) / 400), e = m * m * (3 - 2 * m), big = Math.min(H * 0.34, 260);
-      c.shadowColor = '#C8F23B'; c.shadowBlur = 40 * (1 - e);
-      fit();
+      if (!LITE) { c.shadowColor = '#C8F23B'; c.shadowBlur = 40 * (1 - e); }
+      if (!fitted) { fit(); fitted = !document.fonts || document.fonts.status === 'loaded'; } // шрифт загрузился — мерить больше не нужно
       slash(c, W / 2 + (1 - k) * W * 0.6 + (SX - W / 2) * e, H / 2 + (SY - H / 2) * e - (1 - k) * H * 0.9, big + (SH - big) * e, io(clamp((now - T.logo) / 500)));
       c.shadowBlur = 0;
     }
     if (f <= 0) word(now);
     else { // слово осыпается → частицы лежат внизу → летят прямо в логотип в шапке
       if (!bits) { shatter(); dispatchEvent(new Event('lx:reveal')); }
-      const t = (now - T.fall) / 1000, ft = (now - T.fly) / (T.end - T.fly), m = mark();
-      const R = m ? m.querySelector('svg').getBoundingClientRect() : { left: 16, top: 16, width: 28, height: 28 };
-      const tx = m && m.querySelector('span'), S = tx ? tx.getBoundingClientRect() : { left: 54, top: 18, width: 76, height: 24 };
-      const cs = tx ? getComputedStyle(tx) : {}, fs = parseFloat(cs.fontSize) || 17, SW = S.width - (parseFloat(cs.letterSpacing) || 0);
-      const E = R.width / 28, K = E / (SH / 20);
+      const t = (now - T.fall) / 1000, ft = (now - T.fly) / (T.end - T.fly);
+      // где логотип в шапке: меряем раз в 0,3 с, а не каждый кадр — под заставкой собирается сайт, и каждый замер заставляет браузер пересчитывать страницу
+      if (now - rectsAt > 300) { rectsAt = now; rects = where(); }
+      const { R, S, fs, SW } = rects, E = R.width / 28, K = E / (SH / 20);
+      const pw = new Path2D(), pl = new Path2D(); // белые и лаймовые частицы — двумя вызовами вместо тысяч
       for (const b of bits) {
         const u = Math.max(0, t - b.w * 0.5);
         let x = b.x + b.vx * Math.min(u, b.u), // по полу не скользят: снос вбок только пока падают
@@ -193,9 +205,9 @@
           y = a3 * sy + b3 * p1y + c3 * p2y + d3 * ey + Math.sin(b.a) * o;
           z += (1.3 - z) * k;
         }
-        c.fillStyle = (k > 0.3 ? b.sl : b.sl || (b.lime && u > 0)) ? '#C8F23B' : '#fff';
-        c.fillRect(x, y, z, z);
+        ((k > 0.3 ? b.sl : b.sl || (b.lime && u > 0)) ? pl : pw).rect(x, y, z, z);
       }
+      c.fillStyle = '#fff'; c.fill(pw); c.fillStyle = '#C8F23B'; c.fill(pl);
     }
     requestAnimationFrame(frame);
   }
