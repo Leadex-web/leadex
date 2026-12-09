@@ -115,34 +115,6 @@
     requestAnimationFrame(frame);
   }
 
-  // ---------- Курсор ----------
-  function cursor() {
-    if (!fine) return;
-    html.classList.add('fx-cursor');
-    const dot = document.createElement('div'); dot.className = 'fx-dot';
-    const ring = document.createElement('div'); ring.className = 'fx-ring'; ring.innerHTML = '<b></b><span></span>';
-    document.body.append(dot, ring);
-    const label = ring.querySelector('span');
-    let x = -100, y = -100, rx = -100, ry = -100;
-    addEventListener('pointermove', (e) => {
-      x = e.clientX; y = e.clientY; html.classList.add('fx-cursor-on');
-      const view = e.target.closest('.card, .next');
-      const link = !view && e.target.closest('a, button, input, label');
-      ring.classList.toggle('is-view', !!view); dot.classList.toggle('is-view', !!view);
-      ring.classList.toggle('is-link', !!link);
-      if (view) label.textContent = LX.t().c_open_cursor;
-    }, { passive: true });
-    document.addEventListener('pointerleave', () => html.classList.remove('fx-cursor-on'));
-    addEventListener('pointerdown', () => ring.classList.add('is-down'));
-    addEventListener('pointerup', () => ring.classList.remove('is-down'));
-    (function loop() {
-      rx += (x - rx) * 0.18; ry += (y - ry) * 0.18;
-      dot.style.transform = `translate(${x}px,${y}px)`;
-      ring.style.transform = `translate(${rx}px,${ry}px)`;
-      requestAnimationFrame(loop);
-    })();
-  }
-
   // ---------- Наклон карточек и магнитные кнопки ----------
   function tilt() {
     if (!fine) return;
@@ -201,7 +173,7 @@
   function start() {
     splitAll();
     if (window.LX) LX.onLang(splitAll);
-    field(); cursor(); tilt(); scrollFx();
+    field(); tilt(); scrollFx(); // курсор обычный, системный
     go();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();

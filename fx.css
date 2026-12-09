@@ -19,21 +19,6 @@ html.fx #top{position:relative;z-index:1}
 .fx-wi{display:inline-block;transform:translateY(110%) rotate(8deg);transform-origin:0 100%;transition:transform 1s cubic-bezier(.2,.85,.2,1);transition-delay:calc(var(--i) * 70ms + .1s)}
 html.fx-go .fx-wi{transform:none}
 
-/* Курсор */
-html.fx-cursor,html.fx-cursor *{cursor:none!important}
-html.fx-cursor input{cursor:text!important}
-.fx-dot,.fx-ring{position:fixed;left:0;top:0;z-index:2000;pointer-events:none;border-radius:50%;opacity:0;transition:opacity .3s}
-.fx-dot{width:8px;height:8px;margin:-4px 0 0 -4px;background:#fff;mix-blend-mode:difference}
-.fx-ring{width:44px;height:44px;margin:-22px 0 0 -22px;display:flex;align-items:center;justify-content:center;mix-blend-mode:difference}
-.fx-ring b{position:absolute;inset:0;border:1.5px solid #fff;border-radius:50%;transition:transform .35s cubic-bezier(.2,.8,.2,1),background .3s,border-color .3s}
-.fx-ring span{position:relative;font:700 12px 'Inter',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#0A0A0A;opacity:0;transform:scale(.5);transition:opacity .25s,transform .35s}
-html.fx-cursor-on .fx-dot,html.fx-cursor-on .fx-ring{opacity:1}
-.fx-ring.is-link b{transform:scale(1.6);background:#fff}
-.fx-ring.is-view{mix-blend-mode:normal}
-.fx-ring.is-view b{transform:scale(2.4);background:#C8F23B;border-color:#C8F23B}
-.fx-ring.is-view span{opacity:1;transform:none}
-.fx-ring.is-down b{transform:scale(.7)}
-.fx-dot.is-view{opacity:0!important}
 
 /* Наклон карточек + блик */
 .card,.person,.next{position:relative}
@@ -68,7 +53,7 @@ html.fx .cta::after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-
 @keyframes fx-shine{0%,60%{left:-60%}100%{left:130%}}
 
 @media (prefers-reduced-motion:reduce){
-  .fx-field,.fx-dot,.fx-ring,.fx-progress{display:none!important}
+  .fx-field,.fx-progress{display:none!important}
   html.fx body::before,.plan.hot::before,.plan.hot::after,html.fx .cta::after{animation:none!important}
   .fx-wi{transform:none!important;transition:none!important}
 }
