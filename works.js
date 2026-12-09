@@ -1,14 +1,14 @@
 // Портфолио. Чтобы добавить работу — скопируйте один блок { ... } и поменяйте данные.
 // logo — что показывать в карточке на главной (картинка логотипа, подпись, цвет свечения).
-// Картинки положите в папку img/ и впишите путь, например 'img/dental-main.jpg'.
+// Картинки положите в папку img/, переведите в WebP командой «python3 tools/webp.py» и впишите путь, например 'img/dental-main.webp'.
 // Пустая строка '' = на сайте будет серая заглушка.
 // Необязательные поля можно не писать: pack, days, task, before, results, review — тогда этот блок просто не показывается.
 // langs — на каких языках сайт клиента (по умолчанию RU · UZ · EN).
 window.WORKS = [
   {
     id: 'aroma-team', url: 'https://leadex-web.github.io/aroma-team/', langs: 'RU · UZ',
-    logo: { img: 'img/aroma-logo.png', name: 'AROMA-TEAM', sub: 'Lovely fragrance', round: true, glow: '#b03cc8' },
-    cover: 'img/aroma-cover.jpg', shot: 'img/aroma-main.jpg', phones: ['img/aroma-phone-1.jpg', 'img/aroma-phone-2.jpg', 'img/aroma-phone-3.jpg'],
+    logo: { img: 'img/aroma-logo.webp', name: 'AROMA-TEAM', sub: 'Lovely fragrance', round: true, glow: '#b03cc8' },
+    cover: 'img/aroma-cover.webp', shot: 'img/aroma-main.webp', phones: ['img/aroma-phone-1.webp', 'img/aroma-phone-2.webp', 'img/aroma-phone-3.webp'],
     ru: { name: 'Aroma-Team', niche: 'Ароматизация помещений', about: 'Компания из Ташкента: подбирает ароматы и устанавливает аромадиффузоры для магазинов, отелей, ресторанов и офисов в пяти городах Узбекистана.' },
     uz: { name: 'Aroma-Team', niche: 'Xonalarni xushbo‘ylash', about: 'Toshkentdagi kompaniya: O‘zbekistonning beshta shahrida do‘konlar, mehmonxonalar, restoranlar va ofislar uchun xushbo‘y hidlar tanlaydi hamda aromadiffuzorlar o‘rnatadi.' },
     en: { name: 'Aroma-Team', niche: 'Ambient scenting', about: 'A Tashkent company that selects fragrances and installs scent diffusers for shops, hotels, restaurants and offices in five cities of Uzbekistan.' },
@@ -20,8 +20,8 @@ window.WORKS = [
   },
   {
     id: 'lesya-haircolor', url: 'https://lesyacolor.me',
-    logo: { img: 'img/lesya-logo.png', wide: true, glow: '#c9a46a' },
-    cover: 'img/lesya-cover.jpg', shot: 'img/lesya-main.jpg', phones: ['img/lesya-phone-1.jpg', 'img/lesya-phone-2.jpg', 'img/lesya-phone-3.jpg'],
+    logo: { img: 'img/lesya-logo.webp', wide: true, glow: '#c9a46a' },
+    cover: 'img/lesya-cover.webp', shot: 'img/lesya-main.webp', phones: ['img/lesya-phone-1.webp', 'img/lesya-phone-2.webp', 'img/lesya-phone-3.webp'],
     ru: { name: 'Lesya Haircolor', niche: 'Мастер-колорист', about: 'Леся — колорист из Ташкента. Окрашивание, блонд и сложные техники, а перед каждой работой диагностика волос.' },
     uz: { name: 'Lesya Haircolor', niche: 'Kolorist usta', about: 'Lesya — toshkentlik kolorist. Soch bo‘yash, blond va murakkab texnikalar, har bir ishdan oldin esa soch diagnostikasi.' },
     en: { name: 'Lesya Haircolor', niche: 'Hair colorist', about: 'Lesya is a hair colorist in Tashkent. Coloring, blonde and complex techniques, with a hair diagnosis before every session.' },
@@ -33,8 +33,8 @@ window.WORKS = [
   },
   {
     id: 'psshop', url: 'https://psshop.uz', langs: 'RU · UZ',
-    logo: { img: 'img/psshop-logo.png', name: 'PS SHOP', glow: '#5b3cff' },
-    cover: 'img/psshop-cover.jpg', shot: 'img/psshop-main.jpg', phones: ['img/psshop-phone-1.jpg', 'img/psshop-phone-2.jpg', 'img/psshop-phone-3.jpg'],
+    logo: { img: 'img/psshop-logo.webp', name: 'PS SHOP', glow: '#5b3cff' },
+    cover: 'img/psshop-cover.webp', shot: 'img/psshop-main.webp', phones: ['img/psshop-phone-1.webp', 'img/psshop-phone-2.webp', 'img/psshop-phone-3.webp'],
     ru: { name: 'PS SHOP', niche: 'Магазин игр для PlayStation', about: 'Магазин из Ташкента: 311 цифровых игр для PS4 и PS5, подписки PS Plus и аренда PS5. Подключают удалённо, дают гарантию и на связи 24/7.' },
     uz: { name: 'PS SHOP', niche: 'PlayStation o‘yinlari do‘koni', about: 'Toshkentdagi do‘kon: PS4 va PS5 uchun 311 ta raqamli o‘yin, PS Plus obunalari va PS5 ijarasi. Masofadan ulab beradi, kafolat beradi va 24/7 aloqada.' },
     en: { name: 'PS SHOP', niche: 'PlayStation game store', about: 'A Tashkent store with 311 digital games for PS4 and PS5, PS Plus subscriptions and PS5 rental. Remote setup, warranty and 24/7 support.' },

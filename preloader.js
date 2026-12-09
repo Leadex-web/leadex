@@ -1,10 +1,10 @@
 // Заставка «Матрица»: слэш → код с числом 2331 → /LEADEX → «/» становится логотипом →
 // слово осыпается, частицы падают вниз, лежат там 1 с и летят прямо на место логотипа в шапке.
-// Показывается, когда на сайт заходят снаружи: по ссылке, вводом адреса, из закладки, а также при обновлении страницы.
+// Показывается при первом заходе на сайт снаружи (по ссылке, вводом адреса, из закладки) и потом не чаще раза в 30 дней (SEEN_DAYS).
 // Не показывается: при переходе внутри сайта (логотип и меню на странице работы, «← Назад»), кнопками браузера «Назад/Вперёд»
-// и если на устройстве отключены анимации.
-// Сайт открывается на 3 с, потом частицы падают, лежат 1 с и за 1 с летят в шапку (числа в строке «const T», мс; fly и end
-// уточняются по факту приземления). Сайт грузится под ней.
+// и если на устройстве отключены анимации. Пропускается кликом, клавишей, колесом мыши или касанием.
+// Начало (код, слово, логотип) идёт в SPEED раз быстрее чисел в «const T»: сайт открывается через ~1,9 с.
+// Потом частицы падают, лежат REST и за FLY летят в шапку — это настоящие мс, SPEED на них не влияет. Сайт грузится под заставкой.
 (function () {
   const get = (s, k) => { try { return s.getItem(k); } catch (e) { return null; } };
   const nav = (performance.getEntriesByType('navigation')[0] || {}).type;
@@ -16,6 +16,11 @@
 
   function run() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || get(sessionStorage, 'lx-restore')) return;
+  // Заставку видят один раз: при повторных визитах в течение SEEN_DAYS дней и при обновлении страницы её нет.
+  // Посмотреть её снова: добавьте к адресу ?intro (например, leadex.uz/?intro).
+  const SEEN_DAYS = 30, seen = +get(localStorage, 'lx-intro') || 0;
+  if (!/[?&]intro\b/.test(location.search) && Date.now() - seen < SEEN_DAYS * 864e5) return;
+  try { localStorage.setItem('lx-intro', String(Date.now())); } catch (e) {}
 
   window.lxIntro = true;
   const cv = document.createElement('canvas');
@@ -27,8 +32,9 @@
   cv.width = W * D; cv.height = H * D; c.scale(D, D);
 
   // время, мс
+  const SPEED = 1.6; // во сколько раз быстрее исходной заставки идут код, слово и падение
   const T = { rain: 300, word: 1300, lock: 2300, logo: 2400, fall: 3000, fly: 5200, end: 6200 }; // fly/end пересчитываются в shatter(): последняя частица легла + REST
-  const REST = 1000, FLY = 1000; // сколько частицы лежат внизу и сколько летят в шапку, мс
+  const REST = 1000 * SPEED, FLY = 1000 * SPEED; // частицы лежат внизу 1 с и летят в шапку 1 с (в настоящих мс)
   const clamp = (v) => Math.max(0, Math.min(1, v)), out = (k) => 1 - Math.pow(1 - k, 3);
   const MONO = "'JetBrains Mono',Menlo,Consolas,monospace", AB = '0123456789{}<>/=;:+*$#ABCDEFLX', rnd = (s) => s[Math.random() * s.length | 0];
   // «Матрица»: катакана вперемешку с кодом, символы мигают и меняются, у столбцов разная глубина
@@ -102,7 +108,7 @@
     let land = 0; // когда приземлилась последняя частица (с), от начала падения
     for (const b of bits) { b.u = Math.sqrt(Math.max(0, b.floor - b.y) / 750); land = Math.max(land, b.w * 0.5 + b.u); }
     T.fly = T.fall + land * 1000 + REST; T.end = T.fly + FLY;
-    clearTimeout(guard); guard = setTimeout(finish, T.end - (performance.now() - t0) + 1200);
+    clearTimeout(guard); guard = setTimeout(finish, T.end / SPEED - (performance.now() - t0) + 1200);
     const xs = bits.filter((b) => !b.logo).map((b) => b.x); L0 = Math.min(...xs); L1 = Math.max(...xs) + q; // края слова
   }
 
@@ -123,7 +129,7 @@
   function frame(ts) {
     if (over) return;
     if (!t0) t0 = prev = ts;
-    const now = ts - t0, dt = Math.min(0.05, (ts - prev) / 1000); prev = ts;
+    const now = (ts - t0) * SPEED, dt = Math.min(0.05, (ts - prev) / 1000) * SPEED; prev = ts;
     if (now >= T.end) return finish();
     const f = clamp((now - T.fall) / 700);
     c.clearRect(0, 0, W, H);
@@ -214,6 +220,8 @@
   requestAnimationFrame(frame);
   cv.addEventListener('click', finish);
   addEventListener('keydown', finish, { once: true });
-  let guard = setTimeout(finish, T.end + 1200); // страховка, переставляется в shatter()
+  addEventListener('wheel', finish, { once: true, passive: true });
+  addEventListener('touchstart', finish, { once: true, passive: true });
+  let guard = setTimeout(finish, T.end / SPEED + 1200); // страховка, переставляется в shatter()
   }
 })();
