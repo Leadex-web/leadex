@@ -160,10 +160,14 @@
   let modal, lastFocus;
   function renderQuiz(focusFirst) {
     if (!modal || modal.hidden) return;
+    const a = document.activeElement, had = modal.contains(a), field = had && a.name; // где был фокус до перерисовки
     modal.innerHTML = quizHTML();
     if (focusFirst) {
       const f = modal.querySelector('.opt, input[name="name"], .done h2, .quiz-close');
       if (f) { if (f.tagName === 'H2') f.tabIndex = -1; f.focus(); }
+    } else if (had) { // перерисовали окно (отправка, ошибка) — фокус остаётся внутри, иначе Esc и Tab перестают работать
+      const f = (Q.error && modal.querySelector('.quiz .btn-line')) || (field && modal.querySelector(`[name="${field}"]`)) || modal.querySelector('input[name="name"], .quiz-close');
+      if (f) f.focus();
     }
   }
   function openQuiz() {
@@ -221,8 +225,8 @@
     });
     modal.addEventListener('submit', (e) => { e.preventDefault(); submit(e.target); });
     modal.addEventListener('input', (e) => { if (e.target.name === 'name') Q.name = e.target.value; if (e.target.name === 'contact') Q.contact = e.target.value; });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) closeQuiz(); }); // Esc закрывает окно, где бы ни был фокус
     modal.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeQuiz();
       if (e.key === 'Tab') { // держим фокус внутри окна
         const f = [...modal.querySelectorAll('button:not([disabled]), input:not([tabindex="-1"]), a[href]')];
         if (!f.length) return;

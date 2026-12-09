@@ -190,21 +190,23 @@
 .btn-acc,.head-cta,.cta-form .btn{transition:transform .25s cubic-bezier(.2,.7,.2,1),opacity .2s}
 /* Блик на лаймовых кнопках */
 .v2 .btn-acc{position:relative;overflow:hidden}
-.v2 .btn-acc::after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 4.5s ease-in-out infinite}
-@keyframes shine{0%,70%{left:-60%}100%{left:130%}}
+.v2 .btn-acc::after{content:'';position:absolute;top:0;bottom:0;width:40%;left:0;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-150%) skewX(-20deg);animation:shine 4.5s ease-in-out infinite}
+/* блик двигаем через transform, а не left: так браузер не пересчитывает вёрстку каждый кадр */
+@keyframes shine{0%,70%{transform:translateX(-150%) skewX(-20deg)}100%{transform:translateX(325%) skewX(-20deg)}}
 
 /* Сетка с бегущими лучами */
 .beams-host{position:relative}
 .beams{position:absolute;inset:0 -6vw;z-index:-1;pointer-events:none;overflow:hidden;
   background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:64px 64px;
-  -webkit-mask:radial-gradient(ellipse 70% 60% at 50% 35%,#000 30%,transparent 75%);mask:radial-gradient(ellipse 70% 60% at 50% 35%,#000 30%,transparent 75%)}
-.beams i{position:absolute;height:1px;width:220px;background:linear-gradient(90deg,transparent,#C8F23B,transparent);box-shadow:0 0 12px #C8F23B;opacity:.8;animation:beamX 7s linear infinite}
+  -webkit-mask:radial-gradient(ellipse 70% 60% at 50% 35%,#000 30%,transparent 75%);mask:radial-gradient(ellipse 70% 60% at 50% 35%,#000 30%,transparent 75%);container-type:size}
+.beams i{position:absolute;height:1px;width:220px;background:linear-gradient(90deg,transparent,#C8F23B,transparent);box-shadow:0 0 12px #C8F23B;opacity:.8;left:0;transform:translateX(-240px);will-change:transform;animation:beamX 7s linear infinite}
 .beams i:nth-child(1){top:128px;animation-delay:0s}
 .beams i:nth-child(2){top:320px;animation-delay:2.3s;animation-duration:9s}
 .beams i:nth-child(3){top:512px;animation-delay:4.1s}
-.beams i:nth-child(4){top:0;left:384px;width:1px;height:220px;background:linear-gradient(180deg,transparent,#C8F23B,transparent);animation:beamY 8s linear infinite 1s}
-@keyframes beamX{from{left:-240px}to{left:110%}}
-@keyframes beamY{from{top:-240px}to{top:110%}}
+.beams i:nth-child(4){top:0;left:384px;transform:translateY(-240px);width:1px;height:220px;background:linear-gradient(180deg,transparent,#C8F23B,transparent);animation:beamY 8s linear infinite 1s}
+/* лучи едут через transform (cqw/cqh — ширина и высота сетки), а не left/top: без пересчёта вёрстки */
+@keyframes beamX{from{transform:translateX(-240px)}to{transform:translateX(110cqw)}}
+@keyframes beamY{from{transform:translateY(-240px)}to{transform:translateY(110cqh)}}
 .v-cta{position:relative}
 .beams-cta{inset:-60px -40px;border-radius:30px}
 

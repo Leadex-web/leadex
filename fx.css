@@ -48,9 +48,9 @@ html.fx :is(h2,h3).reveal.seen{clip-path:inset(-10% -5% -20% -5%)}
 
 /* Призыв: блик пробегает по салатовому блоку */
 html.fx .cta{position:relative;overflow:hidden}
-html.fx .cta::after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-60%;pointer-events:none;
-  background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:fx-shine 4.5s 1s ease-in-out infinite}
-@keyframes fx-shine{0%,60%{left:-60%}100%{left:130%}}
+html.fx .cta::after{content:'';position:absolute;top:0;bottom:0;width:40%;left:0;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:translateX(-150%) skewX(-20deg);animation:fx-shine 4.5s 1s ease-in-out infinite}
+@keyframes fx-shine{0%,60%{transform:translateX(-150%) skewX(-20deg)}100%{transform:translateX(325%) skewX(-20deg)}}
 
 @media (prefers-reduced-motion:reduce){
   .fx-field,.fx-progress{display:none!important}

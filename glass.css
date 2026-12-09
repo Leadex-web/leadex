@@ -96,3 +96,8 @@ html.lite{--lg-bg:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.
   .quiz,.callpop{animation:none}
   :is(.btn,.opt,.cbtn,.card):active{scale:1}
 }
+/* Слабый телефон: без размытия шапка просвечивала, и текст страницы был виден под логотипом — делаем её плотнее */
+html.lite .header{background:#07080A!important}
+/* …и окно квиза: без размытия сквозь него читался текст страницы */
+html.lite .modal{background:rgba(4,5,4,.88)}
+html.lite .quiz{background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.03) 45%),rgba(16,18,14,.98)!important}
