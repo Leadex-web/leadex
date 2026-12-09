@@ -184,10 +184,13 @@
         if (k > 0) { // с пола по дуге в шапку: значок к значку, буквы к буквам
           const ex = b.logo ? R.left + 10 * E + (b.x - SX) * K : S.left + (b.x - L0) / (L1 - L0) * SW;
           const ey = b.logo ? R.top + 14 * E + (b.y - SY) * K : S.top + S.height / 2 + (b.y - H / 2) * fs / FW;
-          const o = Math.sin(k * Math.PI) * 24, n = 1 - k, qx = x + (ex - x) * 0.35, qy = ey + (y - ey) * 0.15;
-          const sx = x, sy = y;
-          x = n * n * sx + 2 * n * k * qx + k * k * ex + Math.cos(b.a) * o;
-          y = n * n * sy + 2 * n * k * qy + k * k * ey + Math.sin(b.a) * o;
+          // дуга «налево и наверх»: сначала уходят влево вдоль низа, у левого края загибаются вверх к логотипу
+          const o = Math.sin(k * Math.PI) * 18, n = 1 - k, sx = x, sy = y;
+          const p1x = sx + (ex - sx) * 0.75, p1y = sy - (sy - ey) * 0.05; // почти горизонтально влево
+          const p2x = ex - W * 0.04, p2y = ey + (sy - ey) * 0.45;          // у левого края вверх
+          const a3 = n * n * n, b3 = 3 * n * n * k, c3 = 3 * n * k * k, d3 = k * k * k;
+          x = a3 * sx + b3 * p1x + c3 * p2x + d3 * ex + Math.cos(b.a) * o;
+          y = a3 * sy + b3 * p1y + c3 * p2y + d3 * ey + Math.sin(b.a) * o;
           z += (1.3 - z) * k;
         }
         c.fillStyle = (k > 0.3 ? b.sl : b.sl || (b.lime && u > 0)) ? '#C8F23B' : '#fff';
