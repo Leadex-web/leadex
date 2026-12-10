@@ -145,7 +145,7 @@
           <label class="field"><span>${esc(d.q_contact)}</span><input name="contact" autocomplete="tel" placeholder="${esc(d.q_contact_ph)}" value="${esc(Q.contact)}" required></label>
           <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
           ${Q.error ? `<p class="err" role="alert">${esc(Q.error)}</p>` : ''}
-          ${Q.error === d.q_fail ? `<a class="btn btn-line" style="width:100%;margin-bottom:12px" href="${window.LEADEX.telegram === '#' ? TEL : esc(window.LEADEX.telegram)}" ${window.LEADEX.telegram === '#' ? '' : 'target="_blank" rel="noopener"'}>${esc(window.LEADEX.telegram === '#' ? window.LEADEX.phone : d.q_tg)}</a>` : ''}
+          ${Q.error === d.q_fail ? `<a class="btn btn-line" style="width:100%;margin-bottom:12px" href="${TEL}">${esc(window.LEADEX.phone)}</a>` : ''}
           <button type="submit" class="btn btn-acc" style="width:100%" ${busy ? 'disabled' : ''}>${esc(busy ? d.q_sending : d.q_send)}</button>
         </form>`;
     }

@@ -1,6 +1,6 @@
 // ===== ССЫЛКИ И ТЕЛЕФОН СТУДИИ — впишите свои вместо '#' =====
-const TELEGRAM_URL = '#';   // например 'https://t.me/leadex'
-const INSTAGRAM_URL = '#';  // например 'https://instagram.com/leadex'
+const TELEGRAM_URL = 'https://t.me/leadex_uz';   // канал студии
+const INSTAGRAM_URL = 'https://www.instagram.com/leadex_uz/';
 const WHATSAPP_URL = '#';   // например 'https://wa.me/998950672331'
 const PHONE = '+998 95 067 23 31';
 window.LEADEX = { telegram: TELEGRAM_URL, instagram: INSTAGRAM_URL, whatsapp: WHATSAPP_URL, phone: PHONE };
@@ -141,8 +141,7 @@ window.I18N = {
     q_back: '← Назад', q_close: 'Закрыть',
     q_need: 'Напишите имя и телефон или Telegram',
     q_wait: 'Заявка уже отправлена. Подождите минуту и попробуйте снова.',
-    q_fail: 'Не получилось отправить заявку. Напишите нам в Telegram — ответим сразу.',
-    q_tg: 'Написать в Telegram',
+    q_fail: 'Не получилось отправить заявку. Позвоните нам — поможем сразу.',
     q_thanks: 'Спасибо!', q_thanks_sub: 'Напишем вам в Telegram в течение дня.',
     // Страница работы
     c_back: '← Назад', c_all: '← Все проекты', c_niche: 'Ниша', c_pack: 'Пакет', c_term: 'Срок', c_langs: 'Языки',
@@ -288,8 +287,7 @@ window.I18N = {
     q_back: '← Orqaga', q_close: 'Yopish',
     q_need: 'Ism va telefon yoki Telegramni yozing',
     q_wait: 'Ariza allaqachon yuborildi. Bir daqiqa kutib, qayta urinib ko‘ring.',
-    q_fail: 'Arizani yuborib bo‘lmadi. Bizga Telegramda yozing — darhol javob beramiz.',
-    q_tg: 'Telegramda yozish',
+    q_fail: 'Arizani yuborib bo‘lmadi. Bizga qo‘ng‘iroq qiling — darhol yordam beramiz.',
     q_thanks: 'Rahmat!', q_thanks_sub: 'Bir kun ichida sizga Telegramda yozamiz.',
     c_back: '← Orqaga', c_all: '← Barcha loyihalar', c_niche: 'Soha', c_pack: 'Paket', c_term: 'Muddat', c_langs: 'Tillar',
     c_open: 'Saytni ochish ↗',
@@ -425,8 +423,7 @@ window.I18N = {
     q_back: '← Back', q_close: 'Close',
     q_need: 'Enter your name and a phone number or Telegram',
     q_wait: 'Your request has already been sent. Wait a minute and try again.',
-    q_fail: 'We couldn’t send your request. Message us in Telegram — we’ll reply right away.',
-    q_tg: 'Message in Telegram',
+    q_fail: 'We couldn’t send your request. Call us and we’ll help right away.',
     q_thanks: 'Thank you!', q_thanks_sub: 'We’ll message you in Telegram within a day.',
     c_back: '← Back', c_all: '← All projects', c_niche: 'Industry', c_pack: 'Plan', c_term: 'Timeline', c_langs: 'Languages',
     c_open: 'Open the site ↗',
