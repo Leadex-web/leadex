@@ -284,3 +284,7 @@ html.still .hero-scroll{height:auto}html.still .hero-scroll .v-hero{position:rel
 .wlogo b{font-weight:800;font-size:clamp(20px,8cqi,38px);letter-spacing:.01em;color:#fff;white-space:nowrap}
 .wlogo small{font-size:clamp(9px,2.6cqi,12px);letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.55);font-weight:600}
 .card:hover .shot.logo-shot .shot-in{scale:1.04}
+
+/* Телефон в режиме энергосбережения (30 обновлений в секунду): движение между обновлениями дорисовывает система */
+html.eco :is(.pc,.ab-logo,.ab-h,.ab-c){transition:transform .05s linear,opacity .05s linear}
+.asm-win::before{will-change:transform,opacity}

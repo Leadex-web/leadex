@@ -289,11 +289,13 @@ const HERO_BG = 'neuro';             // фон сайта: 'neuro' (нейрос
   function measureAbout() {
     if (reduce || !aCards.length) return;
     abDrawn = -1;
-    [aLogo, aH, ...aCards].forEach((e) => { e.style.transform = 'none'; });
+    const els = [aLogo, aH, ...aCards];
+    els.forEach((e) => { e.style.transition = 'none'; e.style.transform = 'none'; }); // без перехода, иначе замер будет неверным
     const sr = aStick.getBoundingClientRect(), lr = aLogo.getBoundingClientRect();
     aBase = lr.width; aX = lr.left + lr.width / 2; const ly = lr.top - sr.top + lr.height / 2;
     aDy = sr.height / 2 - ly;
     aFrom = aCards.map((c) => { const r = c.getBoundingClientRect(); return [aX - r.left - r.width / 2, lr.top + lr.height / 2 - r.top - r.height / 2]; });
+    els.forEach((e) => { e.style.transition = ''; });
   }
   function aboutFx(dt) {
     const r = box(about);
@@ -304,7 +306,7 @@ const HERO_BG = 'neuro';             // фон сайта: 'neuro' (нейрос
     dim = Math.max(0.35, Math.min(1, hb / H + 0.2)) * (p > 0.36 && r.bottom > H * 0.98 ? 0 : 1);
     if (p === abDrawn) return; // ничего не сдвинулось
     abDrawn = p;
-    const up = io3(clamp((p - 0.3) / 0.14)), big = 2.4, sc = big + (1 - big) * up, dy = aDy * (1 - up);
+    const up = ease(clamp((p - 0.3) / 0.16)), big = 2.4, sc = big + (1 - big) * up, dy = aDy * (1 - up);
     aLogo.style.transform = `translate3d(0,${dy.toFixed(1)}px,0) scale(${sc.toFixed(3)})`;
     if (REVEAL_ANIMATION === 'slash') {
       const b = out3(clamp(p / 0.12)), o = io3(clamp((p - 0.12) / 0.26)), far = W * 0.5 + H * 0.45;
@@ -349,7 +351,7 @@ const HERO_BG = 'neuro';             // фон сайта: 'neuro' (нейрос
       if (rim > 0) { const pp = pts.join(' '); const dd = 'M' + pp + 'Z'; aSheen.setAttribute('d', dd); aEdge.setAttribute('d', dd); }
       aLogo.style.setProperty('--plate', clamp((k - 0.12) / 0.2));
     }
-    const h = ease(clamp((p - 0.37) / 0.12));
+    const h = ease(clamp((p - 0.4) / 0.1));
     aH.style.opacity = h; aH.style.transform = `translate3d(0,${((1 - h) * 40).toFixed(1)}px,0)`;
     aCards.forEach((c, i) => {
       const e = ease(clamp((p - 0.45 - i * 0.06) / 0.2)), q = 1 - e, f = aFrom[i] || [0, 0];
@@ -441,10 +443,14 @@ const HERO_BG = 'neuro';             // фон сайта: 'neuro' (нейрос
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { buildMarquee(); resize(); });
 
   if (!reduce) {
-    let ly = scrollY, lt = performance.now();
+    let ly = scrollY, lt = performance.now(), avg = 16, eco = false;
+    const sf = document.documentElement.classList.contains('sf');
     (function frame(now) {
       requestAnimationFrame(frame);
-      const dt = Math.min(0.05, Math.max(0.001, (now - lt) / 1000)); lt = now;
+      const dt = Math.min(0.05, Math.max(0.001, (now - lt) / 1000));
+      // энергосбережение на iPhone: сайт обновляется 30 раз в секунду — промежуточные положения блоков дорисовывает сам телефон (v3.css: html.eco)
+      avg += (Math.min(60, now - lt) - avg) * 0.05; lt = now;
+      if (sf && (eco ? avg < 21 : avg > 28)) document.documentElement.classList.toggle('eco', eco = !eco);
       const y = scrollY, raw = (y - ly) / dt; ly = y;
       vel += (raw - vel) * Math.min(1, dt * 8);
       if (Math.abs(raw) > 20) dir = raw > 0 ? 1 : -1;
