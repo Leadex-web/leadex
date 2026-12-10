@@ -173,6 +173,7 @@
   function openQuiz() {
     lastFocus = document.activeElement;
     if (Q.state === 'done') { Q.step = 0; Q.answers = []; Q.state = 'ask'; }
+    if (!Q.contact) { try { Q.contact = sessionStorage.getItem('lx-contact') || ''; } catch (e) {} } // контакт из формы внизу страницы
     modal.hidden = false;
     document.body.style.overflow = 'hidden';
     dispatchEvent(new Event('lx:quiz-open'));
