@@ -203,7 +203,7 @@
     };
     Q.state = 'sending'; Q.error = ''; renderQuiz();
     try {
-      const r = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      const r = await fetch('https://157-90-237-64.sslip.io/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
       if (!r.ok) throw new Error('HTTP ' + r.status);
       try { localStorage.setItem('lx-sent', String(Date.now())); } catch (e) {}
       Q.state = 'done'; Q.name = ''; Q.contact = '';
