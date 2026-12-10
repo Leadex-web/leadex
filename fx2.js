@@ -47,11 +47,13 @@
   litWords(); LX.onLang(() => setTimeout(litWords, 0));
   function onScroll() {
     const vh = innerHeight;
-    document.querySelectorAll('.v-p.lit').forEach((p) => {
-      const r = p.getBoundingClientRect();
-      const k = Math.max(0, Math.min(1, (vh * 0.85 - r.top) / (vh * 0.45)));
-      const ws = p.querySelectorAll('.lw'), on = Math.round(ws.length * k);
-      ws.forEach((w, i) => w.classList.toggle('on', i < on));
+    const ps = [...document.querySelectorAll('.v-p.lit')], tops = ps.map((p) => p.getBoundingClientRect().top); // сначала все замеры, потом правки
+    ps.forEach((p, n) => {
+      const k = Math.max(0, Math.min(1, (vh * 0.85 - tops[n]) / (vh * 0.45)));
+      const ws = p.getElementsByClassName('lw'), on = Math.round(ws.length * k);
+      if (p._on === on && p._w === ws[0]) return; // этот текст не изменился
+      p._on = on; p._w = ws[0];
+      for (let i = 0; i < ws.length; i++) ws[i].classList.toggle('on', i < on);
     });
   }
   addEventListener('scroll', onScroll, { passive: true }); onScroll();

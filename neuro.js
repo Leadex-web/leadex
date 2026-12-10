@@ -33,7 +33,7 @@
   const dot = document.createElement('canvas'); dot.width = dot.height = 64;
   { const g = dot.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.18, 'rgba(225,255,130,.85)'); r.addColorStop(0.5, 'rgba(200,242,59,.18)'); r.addColorStop(1, 'rgba(200,242,59,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); }
 
-  let half = false, W, H, D, mob, mx = 0, my = 0, tx = 0, ty = 0, flash = 0, born = 0, t = 0, prev = 0, s = scrollY, foggy = false, fogSet = -1;
+  let half = false, W, H, D, mob, mx = 0, my = 0, tx = 0, ty = 0, flash = 0, born = 0, t = 0, prev = 0, s = scrollY, foggy = false, fogSet = -1, hSet = '';
 
   // ---------- Путь змейки: плавает сама, за край экрана и обратно ----------
   let S1 = 1; // S1 — прокрутка, к которой звезда полностью стала лентой
@@ -118,7 +118,7 @@
       c.drawImage(dot, mix(P[j * 2], P[j * 2 + 2], m) - r, mix(P[j * 2 + 1], P[j * 2 + 3], m) - r, r * 2, r * 2);
     }
     c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
-    box.style.setProperty('--h', (1 - io(clamp((p - 0.5) / 0.7))).toFixed(3)); // затемнение под заголовком — только на первом экране
+    const hv = (1 - io(clamp((p - 0.5) / 0.7))).toFixed(3); if (hv !== hSet) box.style.setProperty('--h', hSet = hv); // затемнение под заголовком — только на первом экране
   }
   function frame(ts) {
     requestAnimationFrame(frame);
@@ -127,7 +127,7 @@
     if (!born) return;
     t += dt; mx += (tx - mx) * 0.04; my += (ty - my) * 0.04; flash *= Math.exp(-dt * 4);
     for (const q of sparks) { q.k += q.v * dt; if (q.k >= 1) { q.k = 0; q.f = runners[Math.random() * runners.length | 0]; flash = Math.min(1, flash + 0.35); } }
-    if (about) { const r = about.getBoundingClientRect(); if (r.bottom > H && -r.top / (r.height - innerHeight) > 0.4) return; } // под лаймовым экраном «О нас» не видно
+    if (about) { const r = (window.LX && LX.abBox) || about.getBoundingClientRect(); if (r.bottom > H && -r.top / (r.height - innerHeight) > 0.4) return; } // под лаймовым экраном «О нас» не видно
     // дымка: чем дальше от первого экрана, тем мутнее и прозрачнее; в полной дымке рисуем мельче — мягче и легче для телефона
     const fog = io(clamp((s / S1 - 0.35) / 0.75));
     if ((fog >= 1) !== foggy) { foggy = fog >= 1; size(); }
