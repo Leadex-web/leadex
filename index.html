@@ -26,7 +26,7 @@
 <link rel="preload" href="fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css?v=2029a">
-<link rel="stylesheet" href="site.css?v=3005a">
+<link rel="stylesheet" href="site.css?v=3006a">
 </head>
 <body class="home">
 <script src="preloader.js?v=3001a"></script>
@@ -197,11 +197,17 @@
     </div>
   </section>
 
-  <!-- Как работаем -->
+  <!-- Этапы разработки -->
   <section id="steps" class="wrap v-sec">
-    <p class="chip"><i></i><span data-i18n="nav_steps">Как работаем</span></p>
-    <h2 class="v-h reveal" style="margin-bottom:40px" data-i18n="steps_title">Как мы работаем</h2>
-    <div class="steps" id="steps-grid"></div>
+    <div class="stg reveal">
+      <div class="stg-head">
+        <p class="chip"><i></i><span data-i18n="nav_steps">Как работаем</span></p>
+        <h2 class="v-h" data-i18n-html="steps_title">Этапы <i>разработки.</i></h2>
+        <p class="v-p" data-i18n="steps_p">Шесть шагов от заявки до запуска. На каждом понятно, что мы делаем и что вы получаете.</p>
+        <div class="stg-cta"><button type="button" class="btn btn-acc" data-quiz><span data-i18n="steps_btn">Обсудить проект</span> <span aria-hidden="true">→</span></button><small data-i18n="steps_cta">Первый шаг бесплатный: подберём тариф и посчитаем ваш сайт.</small></div>
+      </div>
+      <ol class="stg-list" id="steps-grid"></ol>
+    </div>
   </section>
 
   <!-- Призыв -->
@@ -223,11 +229,11 @@
   </section>
 </main>
 
-<script src="i18n.js?v=3005a"></script>
+<script src="i18n.js?v=3006a"></script>
 <script src="works.js?v=2029a"></script>
 <script src="common.js?v=3004a"></script>
-<script src="home.js?v=3005a"></script>
-<script src="site.js?v=3005a"></script>
+<script src="home.js?v=3006a"></script>
+<script src="site.js?v=3006a"></script>
 <i id="page-end" hidden></i>
 </body>
 </html>

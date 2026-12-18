@@ -639,3 +639,44 @@ Object.assign(window.I18N.en, {
   ab_h: 'Why Leadex.',
   ab: [['The price won’t grow.', 'We fix the cost in the contract before work starts.'], ['Launch from 7 days.', 'The timeline is set in your plan, every stage is clear upfront.'], ['Leads straight to Telegram.', 'Plus a copy of every lead in Google Sheets.'], ['Three languages, no extra fee.', 'Russian, Uzbek and English on every site.'], ['The domain is yours.', 'You buy it and stay its owner; we set everything up.'], ['Guarantee and support.', '30-day guarantee, then support if you want it.']]
 });
+
+// Этапы разработки (2026-12): номер, этап, что делаем, что вы получаете
+Object.assign(window.I18N.ru, {
+  steps_title: 'Этапы <i>разработки.</i>',
+  steps_p: 'Шесть шагов от заявки до запуска. На каждом понятно, что мы делаем и что вы получаете.',
+  steps_get: 'Вы получаете', steps_cta: 'Первый шаг бесплатный: подберём тариф и посчитаем ваш сайт.', steps_btn: 'Обсудить проект',
+  steps: [
+    ['Заявка и знакомство', 'Рассказываете о бизнесе в Telegram или по телефону. Разбираемся, что нужно, и подбираем тариф.', 'Цену и срок до начала работы'],
+    ['Бриф', 'Вместе заполняем анкету: какие блоки, тексты, фото и языки нужны на сайте.', 'План сайта и список материалов'],
+    ['Договор и оплата', '100% сразу со скидкой 5% или 50 / 50. Срок считаем с дня оплаты и получения материалов.', 'Договор с фиксированной ценой и сроком'],
+    ['Дизайн и разработка', 'Делаем сайт в срок тарифа — 7, 14 или 30 дней. Три языка и удобство на телефоне с первого дня.', 'Готовый сайт на показ'],
+    ['Правки', 'Дорабатываем по вашим замечаниям: от 5 правок в Silver до правок без ограничений в Platinum и VIP.', 'Сайт, который вас устраивает'],
+    ['Запуск', 'Подключаем домен, заявки в Telegram и Google Таблицу, присылаем видео-инструкцию по управлению сайтом.', 'Работающий сайт и 30 дней гарантии']
+  ]
+});
+Object.assign(window.I18N.uz, {
+  steps_title: 'Ishlab chiqish <i>bosqichlari.</i>',
+  steps_p: 'Arizadan ishga tushirishgacha olti qadam. Har birida nima qilishimiz va nima olishingiz aniq.',
+  steps_get: 'Siz olasiz', steps_cta: 'Birinchi qadam bepul: tarifni tanlab, saytingizni hisoblab beramiz.', steps_btn: 'Loyihani muhokama qilish',
+  steps: [
+    ['Ariza va tanishuv', 'Biznesingiz haqida Telegramda yoki telefonda aytib berasiz. Nima kerakligini aniqlab, tarif tanlaymiz.', 'Ish boshlanishidan oldin narx va muddat'],
+    ['Brif', 'Birgalikda anketa to‘ldiramiz: saytga qanday bloklar, matnlar, rasmlar va tillar kerak.', 'Sayt rejasi va materiallar ro‘yxati'],
+    ['Shartnoma va to‘lov', 'Birdaniga 100% 5% chegirma bilan yoki 50 / 50. Muddat to‘lov va materiallar olingan kundan hisoblanadi.', 'Qat’iy narx va muddatli shartnoma'],
+    ['Dizayn va ishlab chiqish', 'Saytni tarif muddatida qilamiz — 7, 14 yoki 30 kun. Birinchi kundan uchta til va telefonda qulaylik.', 'Ko‘rsatishga tayyor sayt'],
+    ['Tuzatishlar', 'Izohlaringiz bo‘yicha qayta ishlaymiz: Silverda 5 ta tuzatishdan Platinum va VIPda cheksiz tuzatishgacha.', 'Sizga ma’qul bo‘lgan sayt'],
+    ['Ishga tushirish', 'Domenni ulaymiz, arizalarni Telegram va Google Jadvalga yo‘naltiramiz, saytni boshqarish bo‘yicha video-qo‘llanma yuboramiz.', 'Ishlayotgan sayt va 30 kun kafolat']
+  ]
+});
+Object.assign(window.I18N.en, {
+  steps_title: 'Development <i>stages.</i>',
+  steps_p: 'Six steps from request to launch. At each one it’s clear what we do and what you get.',
+  steps_get: 'You get', steps_cta: 'The first step is free: we’ll pick a plan and price your site.', steps_btn: 'Discuss a project',
+  steps: [
+    ['Request and intro', 'You tell us about your business in Telegram or by phone. We work out what you need and pick a plan.', 'A price and timeline before work starts'],
+    ['Brief', 'We fill in a questionnaire together: which sections, texts, photos and languages the site needs.', 'A site plan and a list of materials'],
+    ['Contract and payment', '100% upfront with 5% off, or 50 / 50. The timeline starts once we have payment and materials.', 'A contract with a fixed price and timeline'],
+    ['Design and development', 'We build the site within your plan’s timeline — 7, 14 or 30 days. Three languages and mobile-friendly from day one.', 'A finished site to review'],
+    ['Revisions', 'We refine it based on your feedback: from 5 revisions in Silver to unlimited in Platinum and VIP.', 'A site you’re happy with'],
+    ['Launch', 'We connect the domain, leads to Telegram and Google Sheets, and send a video guide to managing the site.', 'A live site and a 30-day guarantee']
+  ]
+});

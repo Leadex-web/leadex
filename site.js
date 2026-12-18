@@ -187,7 +187,6 @@
     grow('#stats .line i');
     document.querySelectorAll('#stats [data-n]').forEach((s) => count(s, s.dataset.n, 1400));
   });
-  onView($('steps-grid'), () => $('steps-grid').classList.add('go'));
   if (!reduce) {
     let tick = 0;
     setInterval(() => { tick++; $('langdemo').dataset.i = tick % 3; $('dev').dataset.i = tick % 3; }, 2200);

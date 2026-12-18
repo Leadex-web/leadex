@@ -346,14 +346,23 @@ section{scroll-margin-top:84px}
 .faq-item p{margin:0 0 22px;max-width:720px;color:var(--soft);font-size:16px;line-height:1.65}
 
 /* ===== Этапы ===== */
-.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
-.step{padding:22px;border-radius:var(--r);background:var(--bg2)}
-.sbar{height:4px;margin-bottom:20px;border-radius:4px;background:#fff;overflow:hidden}
-.sbar i{display:block;height:100%;border-radius:4px;background:var(--acc);transform:scaleX(0);transform-origin:0 50%;transition:transform .7s var(--ease)}
-.steps.go .sbar i{transform:none}
-.step b{font:600 13px var(--mono);color:var(--acc)}
-.step h4{margin:10px 0 6px;font:700 18px var(--head)}
-.step p{margin:0;font-size:14px;line-height:1.5;color:var(--soft)}
+.stg{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.6fr);gap:48px;padding:clamp(32px,5vw,64px);border-radius:32px;background:var(--ink);color:#fff}
+.stg .chip{color:rgba(255,255,255,.6)}
+.stg .chip i{box-shadow:0 0 0 5px rgba(224,22,40,.25)}
+.stg .v-h{color:#fff}
+.stg .v-p{color:rgba(255,255,255,.7)}
+.stg-head{align-self:start;position:sticky;top:110px}
+.stg-cta{margin-top:32px;display:grid;gap:12px;justify-items:start}
+.stg-cta small{font-size:14px;line-height:1.5;color:rgba(255,255,255,.55);max-width:300px}
+.stg-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stg-c{display:flex;flex-direction:column;padding:26px;border-radius:20px;background:#1A1A1D;border:1px solid rgba(255,255,255,.07);transition:border-color .25s}
+.stg-c:hover{border-color:rgba(224,22,40,.6)}
+.stg-c>b{font:800 44px/1 var(--head);letter-spacing:-.03em;color:var(--acc)}
+.stg-c h3{margin:16px 0 10px;font:700 21px/1.2 var(--head);letter-spacing:-.01em}
+.stg-c p{margin:0;font-size:15px;line-height:1.55;color:rgba(255,255,255,.68)}
+.stg-get{margin-top:auto;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.06);font-weight:600;font-size:15px;line-height:1.4}
+.stg-c p+.stg-get{margin-top:22px}
+.stg-get small{display:block;margin-bottom:4px;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.45)}
 
 /* ===== Призыв ===== */
 .v-cta{display:grid;grid-template-columns:.8fr 1.2fr;gap:14px}
@@ -420,7 +429,6 @@ html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){
   .in,.track,.lf-card.pop,.lf-row.new,.quiz,.dm *,.ty-tabs i{animation:none!important}
   .reveal{opacity:1;transform:none;transition:none}
-  .sbar i{transition:none}
 }
 
 /* ===== Витрина проектов (Наши последние проекты) ===== */
@@ -582,7 +590,6 @@ a.it:hover{border-color:var(--acc);transform:translateY(-3px);color:var(--ink)}
   .works,.works[data-n="4"]{grid-template-columns:repeat(3,minmax(0,1fr))}
   .gains,.bn-grid{grid-template-columns:1fr 1fr}
   .plans{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .steps{grid-template-columns:repeat(3,1fr)}
   .stats{grid-template-columns:repeat(3,1fr)}
   .conn-row{grid-template-columns:repeat(6,1fr)}
   .ind{grid-template-columns:repeat(4,1fr)}
@@ -606,6 +613,8 @@ a.it:hover{border-color:var(--acc);transform:translateY(-3px);color:var(--ink)}
   .v-cta{grid-template-columns:1fr}
   .v-cta-side{order:2}
   .sc,.ty{grid-template-columns:minmax(0,1fr)}
+  .stg{grid-template-columns:minmax(0,1fr);gap:32px}
+  .stg-head{position:static}
   .sc-dev{max-width:620px;width:100%;margin:0 auto}
   .ty .bw{order:-1}
   .ty-side{display:contents}
@@ -656,7 +665,10 @@ a.it:hover{border-color:var(--acc);transform:translateY(-3px);color:var(--ink)}
   .table-box[data-sel="0"] :is(thead th,tr:not(.grp) td):nth-child(2),.table-box[data-sel="1"] :is(thead th,tr:not(.grp) td):nth-child(3),.table-box[data-sel="2"] :is(thead th,tr:not(.grp) td):nth-child(4),.table-box[data-sel="3"] :is(thead th,tr:not(.grp) td):nth-child(5){display:table-cell}
   .table-box td.g{background:none}
   .table-box table{table-layout:auto}.table-box :is(thead th,td):not(:first-child){white-space:nowrap;width:36%}
-  .steps{grid-template-columns:1fr 1fr;gap:10px}
+  .stg-list{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0 -22px;padding:0 22px 4px;scrollbar-width:none}
+  .stg-list::-webkit-scrollbar{display:none}
+  .stg-c{flex:0 0 84%;scroll-snap-align:center;padding:22px}
+  .stg{border-radius:24px;padding:28px 22px}
   .v-cta-main{padding:28px}
   .cta-form{flex-direction:column;border-radius:20px}.cta-form input{padding:14px}
   .contacts{grid-template-columns:1fr}

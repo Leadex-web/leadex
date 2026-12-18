@@ -50,8 +50,8 @@
     updatePay(false);
 
     // Шаги
-    $('steps-grid').innerHTML = d.steps.map(([h, p], i) =>
-      `<div class="step"><div class="sbar"><i></i></div><b>0${i + 1}</b><h4>${esc(h)}</h4><p>${esc(p)}</p></div>`).join('');
+    $('steps-grid').innerHTML = d.steps.map(([h, p, get], i) =>
+      `<li class="stg-c ${rv}"><b aria-label="${i + 1}/${d.steps.length}">0${i + 1}</b><h3>${esc(h)}</h3><p>${esc(p)}</p>${get ? `<div class="stg-get"><small>${esc(d.steps_get)}</small>${esc(get)}</div>` : ''}</li>`).join('');
 
     // Контакты в финальном блоке
     const L = window.LEADEX, ic = (n) => `<img src="logos/${n}.svg" alt="" width="20" height="20">`;
