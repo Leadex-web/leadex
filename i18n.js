@@ -712,3 +712,8 @@ Object.assign(window.I18N.en, {
   fm_need_in: 'Enter your name and phone', fm_need_ok: 'Tick the consent to data processing',
   fm_done: 'Request sent!', fm_done_p: 'We’ll get in touch within a day.', fm_again: 'Send another one'
 });
+
+/* Блок контактов рядом с формой */
+Object.assign(window.I18N.ru, { cs_h: 'Удобнее написать самим?', cs_p: 'Напишите в мессенджер или позвоните — ответим в течение дня и сразу подскажем по срокам и цене.' });
+Object.assign(window.I18N.uz, { cs_h: 'O‘zingiz yozishni xohlaysizmi?', cs_p: 'Messenjerga yozing yoki qo‘ng‘iroq qiling — bir kun ichida javob beramiz va muddat hamda narx bo‘yicha maslahat beramiz.' });
+Object.assign(window.I18N.en, { cs_h: 'Prefer to message us directly?', cs_p: 'Write in a messenger or call — we reply within a day and tell you the timeline and price right away.' });
