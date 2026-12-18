@@ -557,3 +557,38 @@ Object.assign(window.I18N.en, {
   v_cta_p: 'Answer 4 questions and we’ll send a price in Telegram within a day.',
   v_cta_ph: 'Your Telegram or phone', v_cta_btn: 'Get a price'
 });
+
+// Тексты светлой главной (2026-12): первый экран, «Наши последние проекты», «Что получит бизнес», подвал
+Object.assign(window.I18N.ru, {
+  hero_chip: 'Студия сайтов · Ташкент',
+  v_btn2: 'Наши последние проекты',
+  trust: [['7', '', 'дней — самый быстрый запуск'], ['3', '', 'языка в каждом сайте'], ['24', '/7', 'заявки в Telegram']],
+  works_chip: 'Портфолио', works_title: 'Наши последние проекты', works_hint: 'Нажмите на проект — откроется его история',
+  gains_chip: 'Зачем бизнесу сайт',
+  gains_h: 'Что получит ваш <i>бизнес.</i>',
+  gains_p: 'Сайт — это не визитка в интернете, а сотрудник, который каждый день приводит клиентов.',
+  gains: [['Больше заявок', 'Клиент находит вас в поиске и пишет сразу, без звонков и ожидания.'], ['Работает 24/7', 'Сайт принимает заявки ночью и в выходные, пока вы отдыхаете.'], ['Доверие', 'Цены, работы и отзывы на одной странице. Клиенту проще решиться.'], ['Рост продаж', 'Каталог, корзина и оплата: сайт продаёт вместо менеджера.']],
+  foot_h: 'Обсудим ваш сайт?', foot_p: 'Напишите в Telegram — ответим в течение дня.'
+});
+Object.assign(window.I18N.uz, {
+  hero_chip: 'Saytlar studiyasi · Toshkent',
+  v_btn2: 'So‘nggi loyihalarimiz',
+  trust: [['7', '', 'kun — eng tez ishga tushirish'], ['3', '', 'til har bir saytda'], ['24', '/7', 'arizalar Telegramda']],
+  works_chip: 'Portfolio', works_title: 'So‘nggi loyihalarimiz', works_hint: 'Loyihani bosing — uning tarixi ochiladi',
+  gains_chip: 'Biznesga sayt nima uchun kerak',
+  gains_h: 'Biznesingiz nimaga <i>ega bo‘ladi.</i>',
+  gains_p: 'Sayt — internetdagi vizitka emas, balki har kuni mijoz olib keladigan xodim.',
+  gains: [['Ko‘proq arizalar', 'Mijoz sizni qidiruvda topadi va qo‘ng‘iroqsiz, kutmasdan darhol yozadi.'], ['24/7 ishlaydi', 'Siz dam olayotganingizda sayt kechasi va dam olish kunlari ham ariza qabul qiladi.'], ['Ishonch', 'Narxlar, ishlar va sharhlar bitta sahifada. Mijozga qaror qilish osonroq.'], ['Savdo o‘sishi', 'Katalog, savat va to‘lov: sayt menejer o‘rniga sotadi.']],
+  foot_h: 'Saytingizni muhokama qilamizmi?', foot_p: 'Telegramga yozing — bir kun ichida javob beramiz.'
+});
+Object.assign(window.I18N.en, {
+  hero_chip: 'Web studio · Tashkent',
+  v_btn2: 'Our latest projects',
+  trust: [['7', '', 'days — our fastest launch'], ['3', '', 'languages in every site'], ['24', '/7', 'leads in Telegram']],
+  works_chip: 'Portfolio', works_title: 'Our latest projects', works_hint: 'Tap a project to see its story',
+  gains_chip: 'Why a business needs a website',
+  gains_h: 'What your <i>business</i> gets.',
+  gains_p: 'A website is not a business card online — it is an employee that brings in clients every day.',
+  gains: [['More leads', 'Clients find you in search and message you right away, no calls or waiting.'], ['Works 24/7', 'Your site takes requests at night and on weekends while you rest.'], ['Trust', 'Prices, work and reviews on one page make it easier to decide.'], ['More sales', 'Catalog, cart and payment: the site sells instead of a manager.']],
+  foot_h: 'Let’s talk about your website?', foot_p: 'Message us on Telegram — we reply within a day.'
+});

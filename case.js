@@ -25,7 +25,7 @@
 
     document.getElementById('case').innerHTML = `
     <section class="wrap case-top">
-      <a class="back-fix lg" href="index.html#works" data-home>${esc(d.c_back)}</a>
+      <a class="back-fix" href="index.html#works" data-home>${esc(d.c_back)}</a>
       <div class="tags"><p class="chip"><i></i><span>${esc(d.works_title)}</span></p>${w.pack ? `<span class="pill" style="font-size:14px;padding:6px 14px">${esc(w.pack)}</span>` : ''}</div>
       <h1 class="in">${esc(x.name)}<span class="sub"><i>${esc(x.niche)}.</i></span></h1>
       <p class="v-lead in" style="animation-delay:.15s">${esc(x.about)}</p>
@@ -38,7 +38,7 @@
     </section>
 
     <section class="wrap" style="padding-bottom:80px">
-      <div class="shot-frame glass">
+      <div class="shot-frame">
         <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>${esc(host)}</span></div>
         <div class="big-shot">${img(w.shot, x.name, d.c_shot, SHOT)}</div>
       </div>
@@ -52,7 +52,7 @@
 
     <section class="wrap sec row">
       <div>${lab(d.c_did)}</div>
-      <div class="done-grid">${w.done[lang].map(([a, b]) => `<div>${CHECK.replace('<svg', '<svg stroke="#C8F23B" style="flex-shrink:0;margin-top:2px"')}<div><b>${esc(a)}</b><small>${esc(b)}</small></div></div>`).join('')}</div>
+      <div class="done-grid">${w.done[lang].map(([a, b]) => `<div>${CHECK.replace('<svg', '<svg style="flex-shrink:0;margin-top:2px"')}<div><b>${esc(a)}</b><small>${esc(b)}</small></div></div>`).join('')}</div>
     </section>
 
     <section class="wrap sec" style="border-top:1px solid var(--line)">
@@ -80,10 +80,10 @@
     </section>
 
     <section class="wrap" style="padding-bottom:80px">
-      <div style="margin-bottom:32px"><a class="btn btn-glass" href="index.html#works" data-home>${esc(d.c_all)}</a></div>
+      <div style="margin-bottom:32px"><a class="btn btn-line" href="index.html#works" data-home>${esc(d.c_all)}</a></div>
       <div class="cta">
         <div><h2>${accent(d.c_cta)}</h2><p>${esc(d.c_cta_sub)}</p></div>
-        <button type="button" class="btn btn-dark" data-quiz style="font-size:17px;padding:18px 32px"><span>${esc(d.cta_btn)}</span> <span class="arrow" aria-hidden="true">→</span></button>
+        <button type="button" class="btn" data-quiz><span>${esc(d.cta_btn)}</span> <span class="arrow" aria-hidden="true">→</span></button>
       </div>
     </section>`;
   }

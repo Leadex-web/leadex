@@ -7,7 +7,7 @@ import vm from 'node:vm';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const SITE_URL = 'https://leadex-web.github.io/leadex/'; // адрес сайта; если появится свой домен — поменяйте здесь и запустите снова
+const SITE_URL = 'https://leadex.uz/'; // адрес сайта; если появится свой домен — поменяйте здесь и запустите снова
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ctx = { window: {} };

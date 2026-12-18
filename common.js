@@ -2,8 +2,9 @@
 (function () {
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const CHECK = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>';
-  const LOGO = '<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 24 L12 4 L16 4 L8 24 Z" fill="#FFFFFF"/><path d="M15 24 L22 24 L18.5 15 Z" fill="#C8F23B"/></svg>';
-  const TRI = '<svg width="14" height="14" viewBox="0 0 28 28" aria-hidden="true"><path d="M7 24 L21 24 L14 6 Z" fill="#C8F23B"/></svg>';
+  // Логотип: тёмная плашка, белый слэш, красный треугольник
+  const LOGO = '<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#0E0E0E"/><path d="M4 24 L12 4 L16 4 L8 24 Z" fill="#FFFFFF"/><path d="M15 24 L22 24 L18.5 15 Z" fill="#E01628"/></svg>';
+  const TRI = '<svg width="14" height="14" viewBox="0 0 28 28" aria-hidden="true"><path d="M7 24 L21 24 L14 6 Z" fill="#E01628"/></svg>';
 
   const TEL = 'tel:' + window.LEADEX.phone.replace(/\s/g, '');
 
@@ -31,7 +32,7 @@
     document.querySelectorAll('[data-i18n-html]').forEach((el) => {
       const v = d[el.dataset.i18nHtml]; if (typeof v === 'string') el.innerHTML = v;
     });
-    if (document.body.classList.contains('v2')) { // заголовок вкладки и описание — только на главной
+    if (document.body.classList.contains('home')) { // заголовок вкладки и описание — только на главной
       document.title = d.title;
       const m = document.querySelector('meta[name="description"]'); if (m) m.content = d.descr;
     }
@@ -93,10 +94,12 @@
   function footer() {
     const L = window.LEADEX;
     return `
-    <footer class="wrap footer">
-      <span class="brand">LEADEX</span>
-      <div>${link(L.telegram, 'Telegram')}${link(L.instagram, 'Instagram')}<a href="${TEL}">${esc(L.phone)}</a></div>
-      <span data-i18n="copy"></span>
+    <footer class="footer">
+      <div class="wrap f-row">
+        <div><b data-i18n="foot_h"></b><span data-i18n="foot_p"></span></div>
+        <div><div class="f-links">${link(L.telegram, 'Telegram')}${link(L.instagram, 'Instagram')}<a href="${TEL}">${esc(L.phone)}</a></div><p class="f-copy" data-i18n="copy"></p></div>
+      </div>
+      <span class="giant" aria-hidden="true">LEADE<span>X</span></span>
     </footer>`;
   }
 
@@ -129,7 +132,7 @@
     const label = Q.state === 'done' ? d.q_done_label : d.q_step(Q.step + 1);
     let body = '';
     if (Q.state === 'done') {
-      body = `<div class="done"><div class="ok">${CHECK.replace('stroke-width="2.6"', 'stroke="#0A0A0A" stroke-width="3"').replace('width="20" height="20"', 'width="28" height="28"')}</div>
+      body = `<div class="done"><div class="ok">${CHECK.replace('stroke-width="2.6"', 'stroke="#FFFFFF" stroke-width="3"').replace('width="20" height="20"', 'width="28" height="28"')}</div>
         <h2 id="quiz-title">${esc(d.q_thanks)}</h2><p class="soft" style="margin:0">${esc(d.q_thanks_sub)}</p></div>`;
     } else if (Q.step < 3) {
       const cur = d.quiz[Q.step];
@@ -239,7 +242,19 @@
     if (location.hash === '#quiz') setTimeout(openQuiz, 300);
   }
 
+  // Плавная прокрутка (Lenis, файл vendor/lenis.min.js). Нет библиотеки или анимации выключены — обычная прокрутка.
+  let lenis = null;
+  function smooth() {
+    if (!window.Lenis || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    lenis = new window.Lenis({ lerp: 0.1, smoothWheel: true, anchors: { offset: -76 } });
+    (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
+    addEventListener('lx:quiz-open', () => lenis.stop());
+    addEventListener('lx:quiz-close', () => lenis.start());
+  }
+  const scrollToY = (y) => (lenis ? lenis.scrollTo(y, { immediate: true, force: true }) : scrollTo({ top: y, behavior: 'instant' }));
+
   function init(home) {
+    smooth();
     document.body.insertAdjacentHTML('afterbegin', header(home));
     document.body.insertAdjacentHTML('beforeend', footer());
     document.addEventListener('click', (e) => {
@@ -259,5 +274,5 @@
     document.documentElement.lang = lang;
   }
 
-  window.LX = { openQuiz, link, TEL, esc, CHECK, TRI, t, lang: () => lang, onLang: (fn) => listeners.push(fn), applyStatic, reveal, init };
+  window.LX = { openQuiz, link, TEL, esc, CHECK, TRI, LOGO, t, lang: () => lang, onLang: (fn) => listeners.push(fn), applyStatic, reveal, init, scrollTo: scrollToY };
 })();
