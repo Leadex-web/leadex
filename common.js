@@ -245,7 +245,8 @@
   // Плавная прокрутка (Lenis, файл vendor/lenis.min.js). Нет библиотеки или анимации выключены — обычная прокрутка.
   let lenis = null;
   function smooth() {
-    if (!window.Lenis || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // По умолчанию обычная прокрутка браузера (без задержки). Сглаживание колёсика — только с ?smooth в адресе.
+    if (!/[?&]smooth\b/.test(location.search) || !window.Lenis || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     lenis = new window.Lenis({ lerp: 0.15, smoothWheel: true, anchors: { offset: -76 } });
     (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
     addEventListener('lx:quiz-open', () => lenis.stop());
