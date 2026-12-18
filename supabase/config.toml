@@ -1,0 +1,6 @@
+# Настройки для Supabase CLI (если будете выкладывать функцию командой supabase functions deploy admin)
+project_id = "leadex"
+
+[functions.admin]
+# вход по коду идёт до авторизации, поэтому ключ проверяет сама функция
+verify_jwt = false

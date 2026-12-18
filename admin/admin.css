@@ -57,7 +57,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .ad-nav button.on{background:var(--ink);color:#fff}
 .ad-badge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin-left:6px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;font-style:normal}
 .ad-user{display:flex;align-items:center;gap:10px;font-size:14px;white-space:nowrap}
-.ad-user img{border-radius:50%}
+.ad-ava{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font:700 13px var(--head);font-style:normal}
 .ad-main{max-width:1240px;margin:0 auto;padding:32px 28px 140px}
 .ad-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:24px;flex-wrap:wrap}
 .ad-head>div:first-child{max-width:720px}

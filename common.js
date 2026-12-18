@@ -208,9 +208,27 @@
   // Отправка заявки в Telegram (общая для квиза и формы внизу главной). Не чаще раза в минуту.
   const LEAD_URL = 'https://157-90-237-64.sslip.io/lead';
   const sentRecently = () => { let last = 0; try { last = +localStorage.getItem('lx-sent') || 0; } catch (e) {} return Date.now() - last < 60000; };
-  async function sendLead(payload) {
+  // Заявка уходит в Telegram и (если настроен Supabase, файл supabase.js) в базу — её видно в админке.
+  // Считаем отправленной, если дошла хотя бы куда-то одна.
+  const toTelegram = async (payload) => {
     const r = await fetch(LEAD_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
     if (!r.ok) throw new Error('HTTP ' + r.status);
+  };
+  const toBase = async (p) => {
+    const S = window.LX_SUPA || {};
+    if (!S.url || !S.anon) throw new Error('no base');
+    if (p.website) return; // бот-ловушка
+    const cut = (v, n = 100) => String(v || '').trim().slice(0, n);
+    const r = await fetch(S.url + '/rest/v1/leads', {
+      method: 'POST',
+      headers: { apikey: S.anon, Authorization: 'Bearer ' + S.anon, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      body: JSON.stringify({ name: cut(p.name), contact: cut(p.contact), business: cut(p.business), need: cut(p.need), when: cut(p.when), pack: cut(p.pack, 20), lang: cut(p.lang, 5), page: cut(p.page, 300) })
+    });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+  };
+  async function sendLead(payload) {
+    const res = await Promise.allSettled([toTelegram(payload), toBase(payload)]);
+    if (!res.some((x) => x.status === 'fulfilled')) throw res[0].reason;
     try { localStorage.setItem('lx-sent', String(Date.now())); } catch (e) {}
   }
 

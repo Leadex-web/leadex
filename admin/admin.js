@@ -1,19 +1,21 @@
 // Админ-панель Leadex (leadex.uz/admin/).
-// Как работает: по личному ключу GitHub читает из репозитория сайта i18n.js, content.js и works.js,
-// показывает их в виде форм, а по кнопке «Сохранить на сайт» записывает изменения одним коммитом.
+// Вход — по коду на почту (Supabase Auth). Пускает только адреса из таблицы admins в Supabase.
+// Файлы сайта (i18n.js, content.js, works.js) админка читает и сохраняет через функцию Supabase «admin»,
+// у которой есть ключ GitHub, — сам ключ в браузер не попадает. «Сохранить на сайт» = один коммит.
 // После коммита GitHub Pages обновляет сайт за 1–2 минуты, а действие «Пересборка страниц»
 // (.github/workflows/prerender.yml) пересобирает uz/, en/ и карту сайта.
 //   Тексты, контакты и цены → content.js (правки поверх i18n.js; сам i18n.js админка не трогает).
 //   Проекты → works.js, картинки → img/ (переводятся в WebP прямо в браузере, рядом кладётся копия -sm).
-//   Заявки → отдельный ПРИВАТНЫЙ репозиторий (по умолчанию leadex-web/leadex-leads), файлы leads/ГГГГ-ММ/*.json.
+//   Заявки → таблица leads в Supabase (сайт только добавляет, читать и менять могут админы).
+// Адрес и публичный ключ Supabase — в ../supabase.js, код функции и базы — в папке supabase/.
 (() => {
   'use strict';
 
   // ---------- настройки ----------
-  const DEF = { repo: 'leadex-web/leadex', branch: 'main', leads: 'leadex-web/leadex-leads', site: 'https://leadex.uz/' };
-  const CFG_KEY = 'lx-admin-cfg', TOKEN_KEY = 'lx-admin-token';
-  let cfg = { ...DEF, ...readJson(localStorage.getItem(CFG_KEY)) };
-  let token = localStorage.getItem(TOKEN_KEY) || '';
+  const SUPA = window.LX_SUPA || {};
+  const cfg = { repo: 'leadex-web/leadex', branch: 'main', site: 'https://leadex.uz/' }; // repo и branch уточняются у функции после входа
+  const SESSION_KEY = 'lx-admin-session';
+  let session = readJson(localStorage.getItem(SESSION_KEY)); // { access_token, refresh_token, expires_at, email }
   const LANGS = ['ru', 'uz', 'en'], LNAME = { ru: 'Русский', uz: 'Узбекский', en: 'Английский' };
   const PACKS = ['', 'Silver', 'Gold', 'Platinum', 'VIP'];
   const XIDS = [['pay1', 'payN', 'cart', 'crm', 'onec', 'cabinet', 'calc'], ['bot', 'ai', 'sms', 'maps', 'gmaps', 'insta']];
@@ -48,7 +50,7 @@
     user: null, view: 'works', busy: false,
     files: {}, base: null, edits: null, editsJson: '', works: null, worksJson: '',
     uploads: new Map(), sel: -1, wlang: 'ru', tsec: 'menu', tq: '',
-    leads: null, leadsErr: '', lfilter: 'new', lq: '', lmore: 60
+    leads: null, leadsErr: '', lfilter: 'new', lq: '', lmore: 100, newCount: 0
   };
 
   // ---------- мелочи ----------
@@ -81,17 +83,35 @@
     clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), kind === 'err' ? 9000 : 5000);
   }
 
-  // ---------- GitHub ----------
-  async function gh(path, opt = {}) {
-    const r = await fetch('https://api.github.com/' + path, {
+  // ---------- вход и запросы к Supabase ----------
+  async function supa(path, opt = {}) {
+    const r = await fetch(SUPA.url + path, {
       method: opt.method || 'GET', cache: 'no-store',
-      headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', ...(opt.body ? { 'Content-Type': 'application/json' } : {}) },
+      headers: { apikey: SUPA.anon, 'Content-Type': 'application/json', ...(opt.auth ? { Authorization: 'Bearer ' + opt.auth } : { Authorization: 'Bearer ' + SUPA.anon }), ...(opt.headers || {}) },
       body: opt.body ? JSON.stringify(opt.body) : undefined
     });
-    if (r.status === 204) return null;
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok) { const e = new Error(j.message || 'HTTP ' + r.status); e.status = r.status; throw e; }
+    const txt = await r.text(); const j = txt ? readJson(txt) : {};
+    if (!r.ok) { const e = new Error(j.message || j.msg || j.error_description || 'HTTP ' + r.status); e.status = r.status; throw e; }
     return j;
+  }
+  function keepSession(j, email) {
+    session = { access_token: j.access_token, refresh_token: j.refresh_token, expires_at: Date.now() + (j.expires_in || 3600) * 1000, email: (j.user && j.user.email) || email || session.email };
+    localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+  }
+  // Действующий ключ сессии; за минуту до конца — обновляем (вход держится, пока не нажмёте «Выйти»)
+  async function accessToken() {
+    if (!session.refresh_token) { const e = new Error('Нужно войти'); e.status = 401; throw e; }
+    if (Date.now() > (session.expires_at || 0) - 60000) {
+      try { keepSession(await supa('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: { refresh_token: session.refresh_token } })); }
+      catch (e) { if (e.status === 400 || e.status === 401) { e.status = 401; } throw e; }
+    }
+    return session.access_token;
+  }
+  const fn = async (body) => supa('/functions/v1/admin', { method: 'POST', body, auth: await accessToken() });
+
+  // ---------- GitHub (через функцию admin) ----------
+  async function gh(path, opt = {}) {
+    return fn({ action: 'gh', path, method: opt.method || 'GET', body: opt.body });
   }
   async function getFile(repo, path, ref) {
     const j = await gh(`repos/${repo}/contents/${encPath(path)}?ref=${encodeURIComponent(ref)}`);
@@ -193,7 +213,7 @@
     }
     ST.busy = true; renderBar();
     try {
-      const c = await commitFiles(files, 'Админка: ' + parts.join(', ') + (ST.user ? ` (${ST.user.login})` : ''));
+      const c = await commitFiles(files, 'Админка: ' + parts.join(', '));
       await loadSite();
       render();
       toast(`Сохранено. Сайт обновится через 1–2 минуты. <a href="${esc(c.html_url || '')}" target="_blank" rel="noopener">Что изменилось</a>`, 'ok');
@@ -210,60 +230,61 @@
   }
 
   // ---------- вход ----------
-  function viewLogin(err = '') {
+  // Шаг 1: почта → функция admin присылает код (только адресам из таблицы admins). Шаг 2: код → сессия.
+  function viewLogin(err = '', step = 'email', email = '') {
+    const notReady = !SUPA.url || !SUPA.anon;
     $('#app').innerHTML = `<div class="ad-login">
-      <form class="ad-card ad-login-card" id="login">
+      <form class="ad-card ad-login-card" id="login" data-step="${step}">
         <div class="ad-brand">${LOGO}<b>LEADEX</b><span>админ-панель</span></div>
         <h1>Вход</h1>
-        <p class="ad-mute">Вставьте свой ключ доступа GitHub. Он хранится только в этом браузере.</p>
-        <label class="ad-f"><span>Ключ GitHub</span><input type="password" name="token" autocomplete="off" placeholder="github_pat_…" required></label>
+        ${notReady ? '<p class="ad-err">Админка ещё не подключена: в файле supabase.js не указан адрес Supabase.</p>' : step === 'email'
+          ? `<p class="ad-mute">Введите рабочую почту — пришлём код для входа.</p>
+             <label class="ad-f"><span>Почта</span><input type="email" name="email" autocomplete="email" inputmode="email" value="${esc(email)}" placeholder="you@example.com" required></label>`
+          : `<p class="ad-mute">Код отправили на <b>${esc(email)}</b>. Письмо может идти пару минут и попасть в «Спам».</p>
+             <label class="ad-f"><span>Код из письма</span><input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456" required></label>`}
         ${err ? `<p class="ad-err">${esc(err)}</p>` : ''}
-        <button class="ad-btn ad-acc" type="submit">Войти</button>
-        <details class="ad-help"><summary>Как получить ключ</summary>
-          <ol>
-            <li>Зайдите на GitHub под своим аккаунтом (он должен быть участником организации <b>${esc(cfg.repo.split('/')[0])}</b>).</li>
-            <li>Откройте <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Settings → Developer settings → Fine-grained tokens → Generate new token</a>.</li>
-            <li>Resource owner — <b>${esc(cfg.repo.split('/')[0])}</b>. Expiration — 1 год.</li>
-            <li>Repository access → Only select repositories → <b>${esc(cfg.repo.split('/')[1])}</b> и <b>${esc(cfg.leads.split('/')[1])}</b>.</li>
-            <li>Permissions → Repository permissions → <b>Contents: Read and write</b>.</li>
-            <li>Generate token, скопируйте ключ и вставьте сюда.</li>
-          </ol>
-          <p class="ad-mute">Ключ никому не пересылайте. Потеряли телефон или ноутбук — удалите ключ на той же странице GitHub.</p>
-        </details>
-        <details class="ad-help"><summary>Настройки</summary>
-          <label class="ad-f"><span>Репозиторий сайта</span><input name="repo" value="${esc(cfg.repo)}"></label>
-          <label class="ad-f"><span>Ветка</span><input name="branch" value="${esc(cfg.branch)}"></label>
-          <label class="ad-f"><span>Репозиторий заявок (приватный)</span><input name="leads" value="${esc(cfg.leads)}"></label>
-        </details>
+        ${notReady ? '' : `<button class="ad-btn ad-acc" type="submit">${step === 'email' ? 'Получить код' : 'Войти'}</button>`}
+        ${step === 'code' ? '<button class="ad-link" type="button" data-act="login-back">Другая почта или новый код</button>' : ''}
       </form></div>`;
-    $('#login').addEventListener('submit', async (ev) => {
+    const f = $('#login'); if (!f) return;
+    const first = f.querySelector('input'); if (first) first.focus();
+    f.addEventListener('submit', async (ev) => {
       ev.preventDefault();
-      const f = ev.target, btn = f.querySelector('button');
-      cfg = { ...cfg, repo: f.repo.value.trim() || DEF.repo, branch: f.branch.value.trim() || DEF.branch, leads: f.leads.value.trim() || DEF.leads };
-      localStorage.setItem(CFG_KEY, JSON.stringify({ repo: cfg.repo, branch: cfg.branch, leads: cfg.leads }));
-      token = f.token.value.trim();
-      btn.disabled = true; btn.textContent = 'Проверяю…';
-      const err = await signIn();
-      if (err) { token = ''; viewLogin(err); } else localStorage.setItem(TOKEN_KEY, token);
+      const btn = f.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Секунду…';
+      if (step === 'email') {
+        const em = f.email.value.trim().toLowerCase();
+        try { await supa('/functions/v1/admin', { method: 'POST', body: { action: 'login', email: em } }); viewLogin('', 'code', em); }
+        catch (e) { viewLogin(e.message || 'Не получилось отправить код', 'email', em); }
+        return;
+      }
+      try {
+        keepSession(await supa('/auth/v1/verify', { method: 'POST', body: { type: 'email', email, token: f.code.value.replace(/\s/g, '') } }), email);
+        const err2 = await signIn();
+        if (err2) viewLogin(err2, 'email', email); else loadLeads();
+      } catch (e) {
+        viewLogin(e.status === 403 || e.status === 400 ? 'Код не подошёл или устарел. Запросите новый.' : 'Не получилось войти: ' + e.message, 'code', email);
+      }
     });
   }
   async function signIn() {
     try {
-      ST.user = await gh('user');
-      const repo = await gh(`repos/${cfg.repo}`);
-      if (!(repo.permissions && repo.permissions.push)) return 'У этого ключа нет права записи в репозиторий сайта. Проверьте пункт Contents: Read and write.';
+      const me = await fn({ action: 'me' });
+      ST.user = { email: me.email };
+      cfg.repo = me.repo || cfg.repo; cfg.branch = me.branch || cfg.branch;
+      if (!me.github) return 'Вход работает, но в Supabase не задан секрет GITHUB_TOKEN — без него админка не может сохранять сайт.';
       await loadSite();
       render();
       return '';
     } catch (e) {
-      if (e.status === 401) return 'Ключ не подошёл: возможно, он истёк или скопирован не полностью.';
-      if (e.status === 404) return `Нет доступа к ${cfg.repo}. Проверьте, что ключ выдан на этот репозиторий.`;
-      return 'Не получилось войти: ' + e.message;
+      if (e.status === 401) { localStorage.removeItem(SESSION_KEY); session = {}; return 'Этой почты нет в списке админов или вход устарел. Войдите заново.'; }
+      return 'Не получилось загрузить сайт: ' + e.message;
     }
   }
   function logout() {
     if ((editsDirty() || worksDirty()) && !confirm('Есть несохранённые изменения. Всё равно выйти?')) return;
-    localStorage.removeItem(TOKEN_KEY); token = ''; ST.user = null; ST.edits = null; ST.works = null; ST.leads = null;
+    const t = session.access_token;
+    if (t) fetch(SUPA.url + '/auth/v1/logout', { method: 'POST', headers: { apikey: SUPA.anon, Authorization: 'Bearer ' + t } }).catch(() => {});
+    localStorage.removeItem(SESSION_KEY); session = {}; ST.user = null; ST.edits = null; ST.works = null; ST.leads = null;
     viewLogin();
   }
 
@@ -275,18 +296,22 @@
         <header class="ad-top">
           <a class="ad-brand" href="${esc(cfg.site)}" target="_blank" rel="noopener" title="Открыть сайт">${LOGO}<b>LEADEX</b><span>админ</span></a>
           <nav class="ad-nav" id="nav"></nav>
-          <div class="ad-user"><img alt="" src="${esc(ST.user.avatar_url)}&s=64" width="28" height="28"><span>${esc(ST.user.name || ST.user.login)}</span><button class="ad-link" data-act="logout">Выйти</button></div>
+          <div class="ad-user"><i class="ad-ava">${esc(ST.user.email.slice(0, 1).toUpperCase())}</i><span>${esc(ST.user.email)}</span><button class="ad-link" data-act="logout">Выйти</button></div>
         </header>
         <main class="ad-main" id="main"></main>
         <div class="ad-bar" id="bar"></div>
       </div>`;
     }
-    $('#nav').innerHTML = NAV.map(([k, n]) => `<button class="${ST.view === k ? 'on' : ''}" data-nav="${k}">${n}${k === 'leads' && ST.leads ? countNew() : ''}</button>`).join('');
+    renderNav();
     const v = { works: viewWorks, prices: viewPrices, texts: viewTexts, contacts: viewContacts, leads: viewLeads }[ST.view];
     $('#main').innerHTML = v();
     autoGrow($('#main'));
     renderBar();
-    if (ST.view === 'leads' && !ST.leads && !ST.leadsErr) loadLeads();
+    if (ST.view === 'leads' && !ST.leads && !ST.leadsErr && !ST.leadsLoading) loadLeads();
+  }
+  function renderNav() {
+    const nav = $('#nav'); if (!nav) return;
+    nav.innerHTML = NAV.map(([k, n]) => `<button class="${ST.view === k ? 'on' : ''}" data-nav="${k}">${n}${k === 'leads' ? countNew() : ''}</button>`).join('');
   }
   function renderBar() {
     const bar = $('#bar'); if (!bar) return;
@@ -548,28 +573,21 @@
         <input data-c="${k}" value="${esc(contactNow(k) ?? '')}" placeholder="${esc(ph)}">${hint ? `<small>${hint}</small>` : ''}</label>`).join('')}</div></section>`;
   }
 
-  // ---------- заявки ----------
-  const countNew = () => { const n = ST.leads.filter((x) => x.status === 'new').length; return n ? `<i class="ad-badge">${n}</i>` : ''; };
+  // ---------- заявки (таблица leads в Supabase) ----------
+  const countNew = () => (ST.newCount ? `<i class="ad-badge">${ST.newCount}</i>` : '');
+  const rest = async (path, opt = {}) => supa('/rest/v1/' + path, { ...opt, auth: await accessToken() });
   async function loadLeads() {
-    ST.leadsErr = ''; ST.leads = null;
+    if (ST.leadsLoading) return;
+    ST.leadsLoading = true; ST.leadsErr = ''; ST.leads = null;
     try {
-      let tree;
-      try { tree = await gh(`repos/${cfg.leads}/git/trees/HEAD?recursive=1`); }
-      catch (e) { if (e.status === 409) tree = { tree: [] }; else throw e; } // пустой репозиторий
-      const paths = tree.tree.filter((x) => x.type === 'blob' && /^leads\/.+\.json$/.test(x.path)).map((x) => x.path).sort().reverse();
-      ST.leadPaths = paths;
-      const take = paths.slice(0, ST.lmore), out = [];
-      for (let i = 0; i < take.length; i += 8) {
-        const part = await Promise.all(take.slice(i, i + 8).map(async (p) => {
-          try { const f = await getFile(cfg.leads, p, 'HEAD'); return { ...readJson(f.text), _path: p, _sha: f.sha }; } catch (e) { return null; }
-        }));
-        out.push(...part.filter(Boolean));
-      }
-      ST.leads = out;
+      ST.leads = await rest(`leads?select=*&order=created_at.desc&limit=${ST.lmore}`);
+      ST.leadsAll = ST.leads.length >= ST.lmore ? null : ST.leads.length; // null — есть ещё
+      ST.newCount = (await rest('leads?select=id&status=eq.new&limit=1000')).length;
     } catch (e) {
-      ST.leadsErr = e.status === 404 ? 'nofound' : e.message;
+      ST.leadsErr = e.status === 404 || /relation|does not exist/i.test(e.message) ? 'nobase' : e.message;
     }
-    if (ST.view === 'leads' || ST.leads) render();
+    ST.leadsLoading = false;
+    if (ST.view === 'leads') render(); else renderNav();
   }
   function contactLinks(c) {
     const s = String(c || '').trim(), digits = s.replace(/[^\d+]/g, '');
@@ -582,47 +600,38 @@
     return out.join('');
   }
   function viewLeads() {
-    if (ST.leadsErr === 'nofound') return `<div class="ad-head"><div><h1>Заявки</h1></div></div>
-      <section class="ad-card ad-sec ad-warn"><h2>Заявки ещё не подключены</h2>
-      <p>Чтобы заявки с сайта собирались здесь, нужно один раз:</p>
-      <ol>
-        <li>Создать на GitHub <b>приватный</b> репозиторий <b>${esc(cfg.leads)}</b> (заявки — личные данные клиентов, в открытый репозиторий сайта их класть нельзя).</li>
-        <li>Выдать ключ с доступом <b>Contents: Read and write</b> только к этому репозиторию и вписать его на сервер, который принимает заявки: переменные <code>LEADS_GITHUB_TOKEN</code> и <code>LEADS_REPO=${esc(cfg.leads)}</code>. Код сохранения — функция <code>saveLeadToGitHub</code> в <code>netlify/functions/lead.mjs</code>.</li>
-        <li>Добавить этот репозиторий в свой ключ для админки (Repository access).</li>
-      </ol>
-      <p class="ad-mute">Пока это не сделано, заявки как и раньше приходят в Telegram.</p>
+    if (ST.leadsErr === 'nobase') return `<div class="ad-head"><div><h1>Заявки</h1></div></div>
+      <section class="ad-card ad-sec ad-warn"><h2>В базе ещё нет таблицы заявок</h2>
+      <p>Запустите в Supabase → SQL Editor файл <code>supabase/migrations/20261218000000_admin.sql</code> из репозитория сайта. Пока этого нет, заявки как и раньше приходят в Telegram.</p>
       <button class="ad-btn" data-act="l-reload">Проверить ещё раз</button></section>`;
     if (ST.leadsErr) return `<div class="ad-head"><h1>Заявки</h1></div><p class="ad-err">Не получилось загрузить заявки: ${esc(ST.leadsErr)}</p><button class="ad-btn" data-act="l-reload">Ещё раз</button>`;
     if (!ST.leads) return `<div class="ad-head"><h1>Заявки</h1></div><p class="ad-mute">Загружаю заявки…</p>`;
     const q = ST.lq.trim().toLowerCase();
-    const list = ST.leads.filter((x) => (ST.lfilter === 'all' || (x.status || 'new') === ST.lfilter) &&
+    const list = ST.leads.filter((x) => (ST.lfilter === 'all' || x.status === ST.lfilter) &&
       (!q || ['name', 'contact', 'business', 'need', 'note'].some((k) => String(x[k] || '').toLowerCase().includes(q))));
-    const cnt = (s) => ST.leads.filter((x) => (x.status || 'new') === s).length;
+    const cnt = (s) => ST.leads.filter((x) => x.status === s).length;
     return `<div class="ad-head"><div><h1>Заявки</h1><p class="ad-mute">С формы, квиза и конструктора. Статус и заметка сохраняются сразу.</p></div>
       <div class="ad-row"><input class="ad-search" type="search" id="lq" placeholder="Имя, телефон, бизнес…" value="${esc(ST.lq)}"><button class="ad-btn" data-act="l-reload">Обновить</button></div></div>
       <div class="ad-tabs ad-tabs-l">${[['all', 'Все', ST.leads.length], ...STATUSES.map(([k, n]) => [k, n, cnt(k)])].map(([k, n, c]) => `<button class="${ST.lfilter === k ? 'on' : ''}" data-act="l-filter" data-f="${k}">${n} <i>${c}</i></button>`).join('')}</div>
-      <div class="ad-leads">${list.map((x) => `<article class="ad-card ad-lead st-${esc(x.status || 'new')}">
-        <div class="ad-lead-h"><b>${esc(x.name || 'Без имени')}</b><span class="ad-mute">${esc(fmtDate(x.at))}</span>
-          <select data-ls="${esc(x._path)}">${STATUSES.map(([k, n]) => `<option value="${k}"${(x.status || 'new') === k ? ' selected' : ''}>${n}</option>`).join('')}</select></div>
+      <div class="ad-leads">${list.map((x) => `<article class="ad-card ad-lead st-${esc(x.status)}">
+        <div class="ad-lead-h"><b>${esc(x.name || 'Без имени')}</b><span class="ad-mute">${esc(fmtDate(x.created_at))}</span>
+          <select data-ls="${x.id}">${STATUSES.map(([k, n]) => `<option value="${k}"${x.status === k ? ' selected' : ''}>${n}</option>`).join('')}</select></div>
         <p class="ad-lead-c"><span>${esc(x.contact)}</span>${contactLinks(x.contact)}</p>
         <dl>${[['Что нужно', x.need], ['Бизнес', x.business], ['Детали', x.when], ['Тариф', x.pack], ['Язык', String(x.lang || '').toUpperCase()]].filter((r) => r[1]).map((r) => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}
           ${x.page ? `<dt>Страница</dt><dd>${/builder\.html\?/.test(x.page) ? `<a href="${esc(String(x.page).replace(/^https?:\/\/[^/]+\//, cfg.site))}" target="_blank" rel="noopener">Открыть сборку в конструкторе ↗</a>` : esc(x.page)}</dd>` : ''}</dl>
-        <textarea data-ln="${esc(x._path)}" rows="1" placeholder="Заметка: созвонились, отправили КП…">${esc(x.note || '')}</textarea>
+        <textarea data-ln="${x.id}" rows="1" placeholder="Заметка: созвонились, отправили КП…">${esc(x.note || '')}</textarea>
       </article>`).join('') || '<p class="ad-mute">Здесь пусто.</p>'}</div>
-      ${ST.leadPaths && ST.leadPaths.length > ST.leads.length ? `<button class="ad-btn" data-act="l-more">Показать более ранние</button>` : ''}`;
+      ${ST.leadsAll === null ? `<button class="ad-btn" data-act="l-more">Показать более ранние</button>` : ''}`;
   }
-  async function saveLead(path, patch) {
-    const x = ST.leads.find((l) => l._path === path); if (!x) return;
-    const next = { ...x, ...patch }; delete next._path; delete next._sha;
+  async function saveLead(id, patch) {
+    const x = ST.leads.find((l) => String(l.id) === String(id)); if (!x) return;
     try {
-      const r = await gh(`repos/${cfg.leads}/contents/${encPath(path)}`, { method: 'PUT', body: {
-        message: `Заявка ${x.name || ''}: ${Object.keys(patch).join(', ')} (${ST.user.login})`,
-        content: textToB64(JSON.stringify(next, null, 2)), sha: x._sha } });
-      Object.assign(x, patch, { _sha: r.content.sha });
+      await rest(`leads?id=eq.${encodeURIComponent(id)}`, { method: 'PATCH', body: patch, headers: { Prefer: 'return=minimal' } });
+      Object.assign(x, patch);
+      ST.newCount = ST.leads.filter((l) => l.status === 'new').length;
+      renderNav();
       toast('Сохранено');
-    } catch (e) {
-      toast(e.status === 409 ? 'Заявку только что изменил кто-то другой — нажмите «Обновить».' : 'Не сохранилось: ' + esc(e.message), 'err');
-    }
+    } catch (e) { toast('Не сохранилось: ' + esc(e.message), 'err'); }
   }
 
   // ---------- события ----------
@@ -658,8 +667,9 @@
       }
       case 't-sec': ST.tsec = b.dataset.s; ST.tq = ''; break;
       case 't-reset': LANGS.forEach((l) => delete ST.edits.texts[l][b.dataset.p]); break;
-      case 'l-reload': ST.lmore = 60; loadLeads(); break;
-      case 'l-more': ST.lmore += 60; loadLeads(); return;
+      case 'l-reload': ST.lmore = 100; loadLeads(); break;
+      case 'l-more': ST.lmore += 100; loadLeads(); return;
+      case 'login-back': return viewLogin();
       case 'l-filter': ST.lfilter = b.dataset.f; break;
       default: return;
     }
@@ -695,16 +705,17 @@
     const t = ev.target;
     if (t.dataset.img) return upload(t);
     if (t.dataset.w === 'pack') render();
-    if (t.dataset.ls) { saveLead(t.dataset.ls, { status: t.value }); t.closest('.ad-lead').className = 'ad-card ad-lead st-' + t.value; $('#nav').innerHTML = NAV.map(([k, n]) => `<button class="${ST.view === k ? 'on' : ''}" data-nav="${k}">${n}${k === 'leads' ? countNew() : ''}</button>`).join(''); }
-    if (t.dataset.ln) { const x = ST.leads.find((l) => l._path === t.dataset.ln); if (x && (x.note || '') !== t.value) saveLead(t.dataset.ln, { note: t.value }); }
+    if (t.dataset.ls) { saveLead(t.dataset.ls, { status: t.value }); t.closest('.ad-lead').className = 'ad-card ad-lead st-' + t.value; }
+    if (t.dataset.ln) { const x = ST.leads.find((l) => String(l.id) === t.dataset.ln); if (x && (x.note || '') !== t.value) saveLead(t.dataset.ln, { note: t.value.slice(0, 2000) }); }
   });
   window.addEventListener('beforeunload', (ev) => { if (editsDirty() || worksDirty()) { ev.preventDefault(); ev.returnValue = ''; } });
 
   // ---------- старт ----------
   (async () => {
-    if (!token) return viewLogin();
+    if (!session.refresh_token) return viewLogin();
     const err = await signIn();
-    if (err) { if (/Ключ не подошёл/.test(err)) localStorage.removeItem(TOKEN_KEY); token = ''; viewLogin(err); }
+    if (err) viewLogin(err);
+    else loadLeads(); // чтобы на вкладке «Заявки» сразу было видно число новых
   })();
 
   // для проверки в тестах
