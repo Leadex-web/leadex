@@ -361,6 +361,8 @@ section{scroll-margin-top:84px}
 /* лента уходит до правого края экрана */
 .stg-list{--bleed:calc(max(0px,(100vw - 1280px) / 2) + 32px);list-style:none;margin:0 calc(-1 * var(--bleed)) 0 -32px;padding:0 var(--bleed) 4px 32px;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:32px;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-mask:linear-gradient(90deg,transparent,#000 32px);mask:linear-gradient(90deg,transparent,#000 32px)}
 .stg-list::-webkit-scrollbar{display:none}
+.stg-list{overflow-y:hidden;overscroll-behavior-y:auto}
+.stg-list>.reveal{transform:none}
 .stg-list>li{flex:0 0 min(25rem,84%);scroll-snap-align:start}
 .stg-c{display:flex;flex-direction:column;padding:26px;border-radius:20px;background:#1A1A1D;border:1px solid rgba(255,255,255,.07);transition:border-color .25s}
 .stg-c:hover{border-color:rgba(224,22,40,.6)}
