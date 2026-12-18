@@ -1,6 +1,6 @@
 // Конструктор сайта (builder.html): клиент выбирает тип, блоки, стиль и функции,
 // справа видит живое превью и примерную цену, в конце оставляет заявку.
-// Цены — те же, что в тарифах и в блоке «Интеграции и доп. услуги» (i18n.js). Поменяли цену там — поменяйте и здесь.
+// Цены берутся из тарифов и блока «Интеграции и доп. услуги» (i18n.js + правки админки в content.js → window.LX_PRICE).
 // Вся сборка хранится в адресе страницы (?t=…&b=…), поэтому в заявке менеджеру приходит ссылка,
 // по которой открывается ровно то, что собрал клиент.
 (() => {
@@ -9,16 +9,22 @@
   const d = () => window.I18N[LX.lang()];
 
   // Тип сайта = база тарифа. inc — что уже входит в тариф (отдельно не платится), pay — сколько систем оплаты входит
+  const PR = window.LX_PRICE || { plan: {}, x: {} };
+  const pr = (k, def) => (PR.x[k] != null ? PR.x[k] : def);
   const TYPES = [
     { id: 'landing', plan: 'Silver', price: 399, days: 7, pay: 0, inc: ['maps', 'gmaps', 'insta'], blocks: ['hero', 'about', 'services', 'reviews', 'contacts'] },
     { id: 'company', plan: 'Gold', price: 749, days: 14, pay: 1, inc: ['crm', 'sms', 'calc', 'maps', 'gmaps', 'insta'], blocks: ['hero', 'about', 'services', 'catalog', 'gallery', 'team', 'faq', 'contacts'] },
     { id: 'shop', plan: 'Platinum', price: 1299, days: 30, pay: 3, inc: ['cart', 'cabinet', 'bot', 'crm', 'sms', 'calc', 'maps', 'gmaps', 'insta'], blocks: ['hero', 'promo', 'catalog', 'reviews', 'faq', 'contacts'] }
   ];
-  const VIP = 3199;
+  TYPES.forEach((t) => { if (PR.plan[t.plan] != null) t.price = PR.plan[t.plan]; });
+  const VIP = PR.plan.VIP != null ? PR.plan.VIP : 3199;
   const BLOCKS = ['hero', 'about', 'services', 'catalog', 'gallery', 'reviews', 'team', 'promo', 'faq', 'contacts'];
   const LAND_MAX = 7;
   const PAYS = ['click', 'payme', 'uzum'], PAY_NAMES = { click: 'Click', payme: 'Payme', uzum: 'Uzum' };
   const X = { cart: 29, cabinet: 139, calc: 49, gmaps: 29, maps: 49, insta: 6, bot: 299, ai: 399, crm: 89, sms: 39, onec: 199 };
+  Object.keys(X).forEach((k) => { X[k] = pr(k, X[k]); });
+  const PAY1 = pr('pay1', 79), PAYN = pr('payN', 19);
+  const payText = (s) => { let i = 0; return String(s).replace(/\d+/g, (m) => (i++ ? PAYN : PAY1)); };
   const FROM = ['calc', 'onec']; // цена «от»
   const GROUPS = [['pay', 'cart', 'cabinet', 'calc'], ['gmaps', 'maps', 'insta', 'bot', 'ai'], ['crm', 'sms', 'onec']];
   const BACKGROUND = ['crm', 'sms', 'onec']; // не видно на сайте — показываем подписью под превью
@@ -56,7 +62,7 @@
   const included = (k, t = S.t) => (PAYS.includes(k) ? false : TYPES[t].inc.includes(k));
   const payCost = (t = S.t) => {
     const n = PAYS.filter((p) => S.x.has(p)).length, extra = Math.max(0, n - TYPES[t].pay);
-    return extra ? (TYPES[t].pay ? 19 * extra : 79 + 19 * (extra - 1)) : 0;
+    return extra ? (TYPES[t].pay ? PAYN * extra : PAY1 + PAYN * (extra - 1)) : 0;
   };
   function price(t = S.t) {
     let sum = TYPES[t].price + payCost(t), from = false;
@@ -97,7 +103,7 @@
     const row = (k) => {
       if (k === 'pay') {
         const c = payCost(), inc = TYPES[S.t].pay;
-        return `<div class="bd-pay"><div class="bd-pay-h"><span><b>${esc(t.bd_pay)}</b><small>${esc(t.bd_pay_sub)}</small></span><em>${c ? '+' + esc(money(c)) : inc ? esc(t.bd_inc) : ''}</em></div>
+        return `<div class="bd-pay"><div class="bd-pay-h"><span><b>${esc(t.bd_pay)}</b><small>${esc(payText(t.bd_pay_sub))}</small></span><em>${c ? '+' + esc(money(c)) : inc ? esc(t.bd_inc) : ''}</em></div>
           <div class="bd-pay-o">${PAYS.map((p) => `<label><input type="checkbox" data-x="${p}"${on(p) ? ' checked' : ''}${S.t === 2 ? ' disabled' : ''}><span>${PAY_NAMES[p]}</span></label>`).join('')}</div></div>`;
       }
       const inc = included(k), [n, sub] = t.bd_x[k];

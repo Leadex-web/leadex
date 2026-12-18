@@ -16,6 +16,7 @@ const LANGS = { ru: { dir: '', locale: 'ru_RU' }, uz: { dir: 'uz/', locale: 'uz_
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ctx = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(root, 'i18n.js'), 'utf8'), ctx);
+vm.runInNewContext(fs.readFileSync(path.join(root, 'content.js'), 'utf8'), ctx); // правки из админ-панели
 const I18N = ctx.window.I18N, L = ctx.window.LEADEX;
 const w = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(root, 'works.js'), 'utf8'), w);
