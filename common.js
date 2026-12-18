@@ -246,7 +246,7 @@
   let lenis = null;
   function smooth() {
     if (!window.Lenis || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    lenis = new window.Lenis({ lerp: 0.1, smoothWheel: true, anchors: { offset: -76 } });
+    lenis = new window.Lenis({ lerp: 0.15, smoothWheel: true, anchors: { offset: -76 } });
     (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
     addEventListener('lx:quiz-open', () => lenis.stop());
     addEventListener('lx:quiz-close', () => lenis.start());

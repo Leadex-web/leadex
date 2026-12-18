@@ -55,7 +55,7 @@ section{scroll-margin-top:84px}
 .btn[disabled]{opacity:.6;cursor:default;transform:none}
 
 /* Шапка */
-.header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.86);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid var(--line)}
+.header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
 .header .wrap{display:flex;align-items:center;gap:36px;height:72px}
 .logo{display:flex;align-items:center;gap:10px;color:var(--ink)}
 .logo:hover{color:var(--ink)}
