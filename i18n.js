@@ -732,3 +732,8 @@ Object.assign(window.I18N.en, {
   cs_write: 'Message us', cs_phone: 'Phone', fm_need: 'What do you need',
   fm_opts: ['Landing / business card', 'Company website', 'Online store', 'Telegram bot', 'Improve my website', 'Something else']
 });
+
+/* Последние проекты */
+Object.assign(window.I18N.ru, { works_hint: 'Сайты, которые мы запустили недавно. Откройте кейс — расскажем, что сделали и что это дало.' });
+Object.assign(window.I18N.uz, { works_hint: 'Yaqinda ishga tushirgan saytlarimiz. Keysni oching — nima qilganimiz va qanday natija berganini aytib beramiz.' });
+Object.assign(window.I18N.en, { works_hint: 'Websites we launched recently. Open a case to see what we did and what it changed.' });

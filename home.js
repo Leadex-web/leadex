@@ -67,26 +67,22 @@
   function renderShowcase(rv) {
     const d = t(), lang = LX.lang(), list = window.WORKS.slice(0, 5);
     if (!list.length) { $('sc').hidden = true; return; }
-    S.work = Math.min(S.work || 0, list.length - 1);
-    const sm = (src) => String(src || '').replace(/\.webp$/, '-sm.webp');
-    $('sc').className = 'sc ' + rv;
-    $('sc').innerHTML = `<div class="sc-dev" aria-hidden="true">
-        <div class="mac"><div class="scr">${list.map((w, i) => `<img src="${esc(w.shot || w.cover || '')}" alt="" ${i ? 'loading="lazy"' : ''} data-w="${i}">`).join('')}</div><div class="base"></div></div>
-        <div class="iph">${list.map((w, i) => `<img src="${esc(sm((w.phones || [])[0] || ''))}" alt="" ${i ? 'loading="lazy"' : ''} data-w="${i}">`).join('')}</div>
-      </div>
-      <div class="sc-side">
-        <div class="sc-list" role="tablist" aria-label="${esc(d.works_title)}">${list.map((w, i) => `<button type="button" role="tab" data-work="${i}" aria-selected="false"><i>0${i + 1}</i><span><b>${esc(w[lang].name)}</b><small>${esc(w[lang].niche)}</small></span></button>`).join('')}</div>
-        <div class="sc-info" role="tabpanel" aria-live="polite"></div>
-      </div>`;
-    pickWork(S.work);
-  }
-  function pickWork(i) {
-    const d = t(), w = window.WORKS[i], x = w[LX.lang()];
-    S.work = i;
-    document.querySelectorAll('#sc [data-work]').forEach((b) => b.setAttribute('aria-selected', String(+b.dataset.work === i)));
-    document.querySelectorAll('#sc img[data-w]').forEach((im) => im.classList.toggle('on', +im.dataset.w === i));
-    $('sc').querySelector('.sc-info').innerHTML = `<p>${esc(x.about || '')}</p>
-      <div class="sc-btns"><a class="btn btn-acc" href="case.html?id=${encodeURIComponent(w.id)}">${esc(d.sc_case)} <span aria-hidden="true">→</span></a>${w.url ? LX.link(w.url, esc(d.c_open), 'btn btn-line') : ''}</div>`;
+    const host = (u) => String(u || '').replace(/^https?:\/\//, '').replace(/\/$/, '');
+    $('sc').innerHTML = list.map((w, i) => {
+      const x = w[lang], href = `case.html?id=${encodeURIComponent(w.id)}`;
+      return `<li class="pj-i ${rv}">
+        <a class="pj-shot" href="${href}" aria-label="${esc(d.sc_case)}: ${esc(x.name)}" tabindex="-1">
+          <span class="pj-bar" aria-hidden="true"><i></i><i></i><i></i><em>${esc(host(w.url) || x.name)}</em></span>
+          <img src="${esc(w.shot || w.cover || '')}" alt="" loading="lazy" width="2016" height="1134">
+        </a>
+        <div class="pj-info">
+          <p class="pj-meta"><b>0${i + 1}</b><span aria-hidden="true"></span>${esc(x.niche)}</p>
+          <h3>${esc(x.name)}</h3>
+          <p class="pj-about">${esc(x.about || '')}</p>
+          <div class="pj-btns"><a class="btn btn-acc" href="${href}">${esc(d.sc_case)} <span aria-hidden="true">→</span></a>${w.url ? LX.link(w.url, `${esc(host(w.url))} <span aria-hidden="true">↗</span>`, 'pj-url') : ''}</div>
+        </div>
+      </li>`;
+    }).join('');
   }
 
   // Цены: «Сразу 100%» — со скидкой 5%, «Частями» — полная
@@ -136,8 +132,6 @@
   }
 
   document.addEventListener('click', (e) => {
-    const wk = e.target.closest('#sc [data-work]');
-    if (wk) { pickWork(+wk.dataset.work); return; }
     const card = e.target.closest('#sc a[href^="case.html"]');
     if (card) { // запомнить место, чтобы кнопка «Назад» вернула сюда же
       try { sessionStorage.setItem('lx-home-y', String(Math.round(scrollY - $('works').offsetTop))); } catch (_) {}
