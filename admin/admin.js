@@ -1,5 +1,5 @@
 // Админ-панель Leadex (leadex.uz/admin/).
-// Вход — по коду на почту (Supabase Auth). Пускает только адреса из таблицы admins в Supabase.
+// Вход — по ссылке из письма (Supabase Auth). Пускает только адреса из таблицы admins в Supabase.
 // Файлы сайта (i18n.js, content.js, works.js) админка читает и сохраняет через функцию Supabase «admin»,
 // у которой есть ключ GitHub, — сам ключ в браузер не попадает. «Сохранить на сайт» = один коммит.
 // После коммита GitHub Pages обновляет сайт за 1–2 минуты, а действие «Пересборка страниц»
@@ -230,7 +230,9 @@
   }
 
   // ---------- вход ----------
-  // Шаг 1: почта → функция admin присылает код (только адресам из таблицы admins). Шаг 2: код → сессия.
+  // Шаг 1: почта → функция admin присылает письмо со ссылкой (только адресам из таблицы admins).
+  // Шаг 2: ссылка из письма возвращает сюда с ключами сессии в адресе (#access_token=…) — их подхватывает fromLink().
+  // Если в письме есть код (когда в Supabase настроен свой шаблон письма), его можно ввести вручную.
   function viewLogin(err = '', step = 'email', email = '') {
     const notReady = !SUPA.url || !SUPA.anon;
     $('#app').innerHTML = `<div class="ad-login">
@@ -238,23 +240,26 @@
         <div class="ad-brand">${LOGO}<b>LEADEX</b><span>админ-панель</span></div>
         <h1>Вход</h1>
         ${notReady ? '<p class="ad-err">Админка ещё не подключена: в файле supabase.js не указан адрес Supabase.</p>' : step === 'email'
-          ? `<p class="ad-mute">Введите рабочую почту — пришлём код для входа.</p>
+          ? `<p class="ad-mute">Введите рабочую почту — пришлём ссылку для входа.</p>
              <label class="ad-f"><span>Почта</span><input type="email" name="email" autocomplete="email" inputmode="email" value="${esc(email)}" placeholder="you@example.com" required></label>`
-          : `<p class="ad-mute">Код отправили на <b>${esc(email)}</b>. Письмо может идти пару минут и попасть в «Спам».</p>
-             <label class="ad-f"><span>Код из письма</span><input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456" required></label>`}
+          : `<p>Письмо отправили на <b>${esc(email)}</b>.</p>
+             <p class="ad-mute">Откройте его <b>на этом устройстве</b> и нажмите ссылку для входа — админка откроется сама. Письмо может идти пару минут и попасть в «Спам».</p>
+             <details class="ad-help"><summary>В письме есть код?</summary>
+             <label class="ad-f"><span>Код из письма</span><input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456"></label>
+             <button class="ad-btn ad-acc" type="submit">Войти по коду</button></details>`}
         ${err ? `<p class="ad-err">${esc(err)}</p>` : ''}
-        ${notReady ? '' : `<button class="ad-btn ad-acc" type="submit">${step === 'email' ? 'Получить код' : 'Войти'}</button>`}
-        ${step === 'code' ? '<button class="ad-link" type="button" data-act="login-back">Другая почта или новый код</button>' : ''}
+        ${notReady || step !== 'email' ? '' : '<button class="ad-btn ad-acc" type="submit">Получить ссылку</button>'}
+        ${step === 'code' ? '<button class="ad-link" type="button" data-act="login-back">Другая почта или новое письмо</button>' : ''}
       </form></div>`;
     const f = $('#login'); if (!f) return;
-    const first = f.querySelector('input'); if (first) first.focus();
+    const first = step === 'email' && f.querySelector('input'); if (first) first.focus();
     f.addEventListener('submit', async (ev) => {
       ev.preventDefault();
       const btn = f.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Секунду…';
       if (step === 'email') {
         const em = f.email.value.trim().toLowerCase();
         try { await supa('/functions/v1/admin', { method: 'POST', body: { action: 'login', email: em } }); viewLogin('', 'code', em); }
-        catch (e) { viewLogin(e.message || 'Не получилось отправить код', 'email', em); }
+        catch (e) { viewLogin(e.message || 'Не получилось отправить письмо', 'email', em); }
         return;
       }
       try {
@@ -711,7 +716,26 @@
   window.addEventListener('beforeunload', (ev) => { if (editsDirty() || worksDirty()) { ev.preventDefault(); ev.returnValue = ''; } });
 
   // ---------- старт ----------
+  // Вернулись по ссылке из письма: #access_token=…&refresh_token=…&expires_in=… или #error_description=…
+  function fromLink() {
+    const h = new URLSearchParams(location.hash.slice(1));
+    if (!h.has('access_token') && !h.has('error_description')) return '';
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    if (h.has('access_token')) {
+      let email = '';
+      try { email = JSON.parse(atob(h.get('access_token').split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).email || ''; } catch (e) {}
+      keepSession({ access_token: h.get('access_token'), refresh_token: h.get('refresh_token'), expires_in: +h.get('expires_in') || 3600 }, email);
+      return '';
+    }
+    return /expired|invalid/i.test(h.get('error_description')) ? 'Ссылка устарела или уже использована. Запросите новое письмо.' : h.get('error_description');
+  }
+
+  // ссылку открыли во вкладке, где админка уже была открыта — перечитать страницу
+  addEventListener('hashchange', () => { if (/access_token|error_description/.test(location.hash)) location.reload(); });
+
   (async () => {
+    const linkErr = fromLink();
+    if (linkErr) return viewLogin(linkErr);
     if (!session.refresh_token) return viewLogin();
     const err = await signIn();
     if (err) viewLogin(err);

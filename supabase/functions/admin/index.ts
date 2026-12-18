@@ -1,5 +1,5 @@
 // Функция «admin» для админ-панели Leadex (leadex.uz/admin/). Запускается в Supabase Edge Functions.
-//   login — присылает код входа на почту, если она есть в таблице admins (без этого — молча ничего не делает);
+//   login — присылает письмо со ссылкой для входа, если почта есть в таблице admins (иначе молча ничего не делает);
 //   me    — кто вошёл;
 //   gh    — чтение и запись файлов сайта в GitHub от имени студии (ключ GITHUB_TOKEN знает только эта функция).
 // Секреты функции (Supabase → Edge Functions → Secrets):
@@ -15,6 +15,7 @@ const SERVICE = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 const GH_TOKEN = Deno.env.get('GITHUB_TOKEN') || '';
 const REPO = Deno.env.get('GITHUB_REPO') || 'leadex-web/leadex';
 const BRANCH = Deno.env.get('GITHUB_BRANCH') || 'main';
+const ADMIN_URL = Deno.env.get('ADMIN_URL') || 'https://leadex.uz/admin/'; // куда ведёт ссылка из письма (должен быть в Auth → URL Configuration)
 
 const db = createClient(URL, SERVICE, { auth: { persistSession: false, autoRefreshToken: false } });
 const cors = {
@@ -51,14 +52,14 @@ Deno.serve(async (req) => {
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ message: 'Проверьте адрес почты' }, 400);
     if (await isAdmin(email)) {
       await db.auth.admin.createUser({ email, email_confirm: true }); // уже есть — Supabase просто вернёт ошибку, это нормально
-      const r = await fetch(`${URL}/auth/v1/otp`, {
+      const r = await fetch(`${URL}/auth/v1/otp?redirect_to=${encodeURIComponent(ADMIN_URL)}`, {
         method: 'POST',
         headers: { apikey: ANON, 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, create_user: false })
       });
       if (!r.ok) {
         const e = await r.json().catch(() => ({}));
-        return json({ message: r.status === 429 ? 'Слишком часто. Подождите минуту и попробуйте снова.' : (e.msg || e.error_description || 'Не удалось отправить код') }, r.status === 429 ? 429 : 502);
+        return json({ message: r.status === 429 ? 'Слишком часто. Подождите минуту и попробуйте снова.' : (e.msg || e.error_description || 'Не удалось отправить письмо') }, r.status === 429 ? 429 : 502);
       }
     }
     return json({ ok: true }); // одинаковый ответ для всех адресов — посторонний не узнает, кто админ
