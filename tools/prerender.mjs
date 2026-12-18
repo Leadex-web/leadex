@@ -114,10 +114,11 @@ const today = new Date().toISOString().slice(0, 10);
 const alts = Object.keys(LANGS).map((k) => `    <xhtml:link rel="alternate" hreflang="${k}" href="${pageUrl(k)}"/>`).join('\n') +
   `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}"/>`;
 const homes = Object.keys(LANGS).map((l) => `  <url>\n    <loc>${pageUrl(l)}</loc>\n    <lastmod>${today}</lastmod>\n${alts}\n  </url>`);
+const extra = [`  <url>\n    <loc>${SITE_URL}builder.html</loc>\n    <lastmod>${today}</lastmod>\n  </url>`];
 const cases = WORKS.map((x) => `  <url>\n    <loc>${SITE_URL}case.html?id=${encodeURIComponent(x.id)}</loc>\n    <lastmod>${today}</lastmod>\n  </url>`);
 fs.writeFileSync(path.join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${[...homes, ...cases].join('\n')}
+${[...homes, ...extra, ...cases].join('\n')}
 </urlset>
 `);
-console.log(`Готово: вписано текстов — ${n} (RU), собраны uz/ и en/, в карте сайта страниц — ${homes.length + cases.length}.` + (miss.size ? ` Нет в i18n.js: ${[...miss].join(', ')}` : ''));
+console.log(`Готово: вписано текстов — ${n} (RU), собраны uz/ и en/, в карте сайта страниц — ${homes.length + extra.length + cases.length}.` + (miss.size ? ` Нет в i18n.js: ${[...miss].join(', ')}` : ''));

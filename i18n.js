@@ -751,3 +751,107 @@ Object.assign(window.I18N.en, {
   title: 'Website development in Tashkent from $399 — Leadex studio',
   descr: 'Turnkey websites for businesses in Tashkent: a landing page from $399 in 7 days, company sites, online stores with Click and Payme, Telegram bots. RU, UZ, EN, leads in Telegram.'
 });
+
+/* Конструктор сайта (builder.html) */
+Object.assign(window.I18N.ru, {
+  bd_title: 'Конструктор сайта — соберите сайт и узнайте цену | Leadex',
+  bd_descr: 'Выберите тип сайта, блоки, стиль и интеграции — сразу увидите, как будет выглядеть сайт и сколько он стоит. Студия Leadex, Ташкент.',
+  bd_chip: 'Конструктор сайта', bd_h: 'Соберите свой <i>сайт.</i>',
+  bd_p: 'Выберите тип, блоки, стиль и нужные функции — в превью сразу видно, как будет выглядеть сайт и сколько он стоит.',
+  bd_cta: 'Собрать свой сайт', bd_parts_link: 'Собрать в конструкторе →',
+  bd_steps: ['Тип сайта', 'Блоки', 'Стиль', 'Функции', 'Заявка'],
+  bd_types: [
+    ['Лендинг / визитка', 'Одна страница: кто вы, что предлагаете, кнопка заявки.', '7 дней'],
+    ['Сайт компании', 'Несколько страниц: услуги, каталог с фильтрами, команда, вопросы.', '14 дней'],
+    ['Интернет-магазин', 'Каталог, корзина, оплата картой и личный кабинет.', '30 дней']
+  ],
+  bd_blocks: { hero: 'Первый экран', about: 'О компании', services: 'Услуги и цены', catalog: 'Каталог товаров', gallery: 'Галерея работ', reviews: 'Отзывы', team: 'Команда', promo: 'Акции', faq: 'Вопросы и ответы', contacts: 'Контакты и карта' },
+  bd_always: 'всегда', bd_land_max: 'В лендинге до 7 блоков. Нужно больше — выберите «Сайт компании».', bd_cat_need: 'в сайте компании и магазине',
+  bd_color: 'Фирменный цвет', bd_colors: ['Красный', 'Синий', 'Зелёный', 'Фиолетовый', 'Оранжевый', 'Чёрный'],
+  bd_theme: 'Фон', bd_themes: ['Светлый', 'Тёмный'], bd_font: 'Шрифт', bd_fonts: ['Строгий', 'Мягкий', 'Элегантный'],
+  bd_groups: ['Продажи и оплата', 'Клиенты и доверие', 'Автоматизация'],
+  bd_pay: 'Онлайн-оплата', bd_pay_sub: 'Первая система — 79 $, каждая следующая — 19 $',
+  bd_x: {
+    cart: ['Корзина', 'Покупатель собирает заказ из нескольких товаров'], cabinet: ['Личный кабинет покупателя', 'История заказов и повтор в один клик'],
+    calc: ['Калькулятор стоимости', 'Клиент сам считает цену — до 5 параметров'], gmaps: ['Отзывы с Google и Яндекс', 'Подтягиваются на сайт автоматически'],
+    maps: ['Карточка на картах', 'Google, Яндекс и 2GIS — все три'], insta: ['Лента Instagram', 'Свежие посты прямо на сайте'],
+    bot: ['Telegram-бот (мини-приложение)', 'Заявки 24/7, каталог, рассылки'], ai: ['ИИ-консультант', 'Отвечает клиентам как менеджер; оплата ИИ — отдельно'],
+    crm: ['CRM: amoCRM или Bitrix24', 'Заявки с сайта сразу в CRM'], sms: ['SMS-уведомления', 'Клиенту приходит SMS о заказе'], onec: ['1С / МойСклад', 'Товары, цены и остатки обновляются сами']
+  },
+  bd_inc: 'входит', bd_from: 'от ',
+  bd_total: 'Примерная стоимость', bd_days: (n) => `Срок — ${n} дней`, bd_disc: (x) => `Сразу 100% — скидка 5%: ${x} $`,
+  bd_better: (plan, price, save) => `В тарифе ${plan} всё это выйдет ${price} $ — дешевле на ${save} $`, bd_switch: (plan) => `Перейти на ${plan}`,
+  bd_vip: 'В тарифе VIP за 3199 $ всё это уже есть — плюс гарантия заявок и 3 месяца правок.',
+  bd_note: 'Цена ориентировочная: точную назовём после короткого брифа. Бесплатно в любом варианте — онлайн-чат, заявки в Google Таблицу, третий язык и помощь с доменом.',
+  bd_under: 'Работает в фоне:', bd_prev: '← Назад', bd_next: 'Далее →', bd_desk: 'Компьютер', bd_phone: 'Телефон',
+  bd_send_h: 'Почти готово', bd_send_p: 'Оставьте контакты — пришлём точный расчёт и похожие работы в течение дня.',
+  bd_mk: { brand: 'Ваш бренд', hero: 'Ваш бизнес — онлайн', sub: 'Коротко о том, чем вы помогаете клиентам', btn: 'Оставить заявку', more: 'Подробнее', order: 'Заказать', cart: 'В корзину', send: 'Отправить', promo: '−20% на первый заказ', site: 'vashsayt.uz', calc: 'Рассчитать', insta: 'Мы в Instagram' }
+});
+Object.assign(window.I18N.uz, {
+  bd_title: 'Sayt konstruktori — saytni yig‘ing va narxini biling | Leadex',
+  bd_descr: 'Sayt turi, bloklar, uslub va integratsiyalarni tanlang — sayt qanday ko‘rinishi va qancha turishini darhol ko‘rasiz. Leadex studiyasi, Toshkent.',
+  bd_chip: 'Sayt konstruktori', bd_h: 'O‘z <i>saytingizni yig‘ing.</i>',
+  bd_p: 'Tur, bloklar, uslub va kerakli funksiyalarni tanlang — prevyuda sayt qanday ko‘rinishi va qancha turishi darhol ko‘rinadi.',
+  bd_cta: 'O‘z saytingizni yig‘ing', bd_parts_link: 'Konstruktorda yig‘ish →',
+  bd_steps: ['Sayt turi', 'Bloklar', 'Uslub', 'Funksiyalar', 'Ariza'],
+  bd_types: [
+    ['Landing / vizitka', 'Bitta sahifa: kimsiz, nima taklif qilasiz, ariza tugmasi.', '7 kun'],
+    ['Kompaniya sayti', 'Bir nechta sahifa: xizmatlar, filtrli katalog, jamoa, savollar.', '14 kun'],
+    ['Internet-do‘kon', 'Katalog, savat, karta orqali to‘lov va shaxsiy kabinet.', '30 kun']
+  ],
+  bd_blocks: { hero: 'Birinchi ekran', about: 'Kompaniya haqida', services: 'Xizmatlar va narxlar', catalog: 'Mahsulotlar katalogi', gallery: 'Ishlar galereyasi', reviews: 'Sharhlar', team: 'Jamoa', promo: 'Aksiyalar', faq: 'Savol-javoblar', contacts: 'Kontaktlar va xarita' },
+  bd_always: 'doim', bd_land_max: 'Landingda 7 tagacha blok. Ko‘proq kerak bo‘lsa — «Kompaniya sayti»ni tanlang.', bd_cat_need: 'kompaniya sayti va do‘konda',
+  bd_color: 'Brend rangi', bd_colors: ['Qizil', 'Ko‘k', 'Yashil', 'Binafsha', 'To‘q sariq', 'Qora'],
+  bd_theme: 'Fon', bd_themes: ['Yorug‘', 'To‘q'], bd_font: 'Shrift', bd_fonts: ['Qat’iy', 'Yumshoq', 'Nafis'],
+  bd_groups: ['Savdo va to‘lov', 'Mijozlar va ishonch', 'Avtomatlashtirish'],
+  bd_pay: 'Onlayn to‘lov', bd_pay_sub: 'Birinchi tizim — 79 $, har bir keyingisi — 19 $',
+  bd_x: {
+    cart: ['Savat', 'Xaridor bir nechta mahsulotdan buyurtma yig‘adi'], cabinet: ['Xaridor shaxsiy kabineti', 'Buyurtmalar tarixi va bir bosishda takrorlash'],
+    calc: ['Narx kalkulyatori', 'Mijoz narxni o‘zi hisoblaydi — 5 tagacha parametr'], gmaps: ['Google va Yandex sharhlari', 'Saytga avtomatik chiqadi'],
+    maps: ['Xaritalarda kartochka', 'Google, Yandex va 2GIS — uchalasi'], insta: ['Instagram lentasi', 'Yangi postlar to‘g‘ridan-to‘g‘ri saytda'],
+    bot: ['Telegram-bot (mini-ilova)', 'Arizalar 24/7, katalog, xabarnomalar'], ai: ['SI-maslahatchi', 'Mijozlarga menejer kabi javob beradi; SI to‘lovi alohida'],
+    crm: ['CRM: amoCRM yoki Bitrix24', 'Saytdan arizalar darhol CRMga'], sms: ['SMS-xabarnomalar', 'Mijozga buyurtma haqida SMS keladi'], onec: ['1C / MoySklad', 'Mahsulotlar, narxlar va qoldiqlar o‘zi yangilanadi']
+  },
+  bd_inc: 'kiradi', bd_from: '',
+  bd_total: 'Taxminiy narx', bd_days: (n) => `Muddat — ${n} kun`, bd_disc: (x) => `Darhol 100% — 5% chegirma: ${x} $`,
+  bd_better: (plan, price, save) => `${plan} tarifida bularning hammasi ${price} $ — ${save} $ arzonroq`, bd_switch: (plan) => `${plan}ga o‘tish`,
+  bd_vip: '3199 $ lik VIP tarifida bularning hammasi bor — ustiga arizalar kafolati va 3 oy tuzatishlar.',
+  bd_note: 'Narx taxminiy: aniq narxni qisqa brifdan keyin aytamiz. Har qanday variantda bepul — onlayn-chat, arizalar Google Jadvalga, uchinchi til va domen bo‘yicha yordam.',
+  bd_under: 'Fonda ishlaydi:', bd_prev: '← Orqaga', bd_next: 'Keyingi →', bd_desk: 'Kompyuter', bd_phone: 'Telefon',
+  bd_send_h: 'Deyarli tayyor', bd_send_p: 'Kontaktlaringizni qoldiring — bir kun ichida aniq hisob-kitob va o‘xshash ishlarni yuboramiz.',
+  bd_mk: { brand: 'Sizning brend', hero: 'Biznesingiz — onlayn', sub: 'Mijozlarga qanday yordam berishingiz haqida qisqacha', btn: 'Ariza qoldirish', more: 'Batafsil', order: 'Buyurtma', cart: 'Savatga', send: 'Yuborish', promo: 'Birinchi buyurtmaga −20%', site: 'saytingiz.uz', calc: 'Hisoblash', insta: 'Biz Instagramda' }
+});
+Object.assign(window.I18N.en, {
+  bd_title: 'Website builder — put your site together and see the price | Leadex',
+  bd_descr: 'Pick a site type, sections, style and integrations — see right away what your website will look like and what it costs. Leadex studio, Tashkent.',
+  bd_chip: 'Website builder', bd_h: 'Build your <i>website.</i>',
+  bd_p: 'Pick the type, sections, style and features you need — the preview shows right away what your site will look like and what it costs.',
+  bd_cta: 'Build your website', bd_parts_link: 'Put it together in the builder →',
+  bd_steps: ['Site type', 'Sections', 'Style', 'Features', 'Request'],
+  bd_types: [
+    ['Landing / business card', 'One page: who you are, what you offer, a request button.', '7 days'],
+    ['Company website', 'Several pages: services, a catalog with filters, team, FAQ.', '14 days'],
+    ['Online store', 'Catalog, cart, card payments and a customer account.', '30 days']
+  ],
+  bd_blocks: { hero: 'Hero screen', about: 'About us', services: 'Services and prices', catalog: 'Product catalog', gallery: 'Work gallery', reviews: 'Reviews', team: 'Team', promo: 'Offers', faq: 'FAQ', contacts: 'Contacts and map' },
+  bd_always: 'always', bd_land_max: 'A landing page has up to 7 sections. Need more? Choose “Company website”.', bd_cat_need: 'in company sites and stores',
+  bd_color: 'Brand color', bd_colors: ['Red', 'Blue', 'Green', 'Violet', 'Orange', 'Black'],
+  bd_theme: 'Background', bd_themes: ['Light', 'Dark'], bd_font: 'Font', bd_fonts: ['Strict', 'Soft', 'Elegant'],
+  bd_groups: ['Sales and payments', 'Clients and trust', 'Automation'],
+  bd_pay: 'Online payments', bd_pay_sub: 'First system — $79, each next one — $19',
+  bd_x: {
+    cart: ['Cart', 'Customers order several products at once'], cabinet: ['Customer account', 'Order history and one-click reorder'],
+    calc: ['Price calculator', 'Clients work out the price themselves — up to 5 options'], gmaps: ['Google and Yandex reviews', 'Pulled onto the site automatically'],
+    maps: ['Map listings', 'Google, Yandex and 2GIS — all three'], insta: ['Instagram feed', 'Fresh posts right on the site'],
+    bot: ['Telegram bot (mini app)', 'Requests 24/7, catalog, broadcasts'], ai: ['AI consultant', 'Answers clients like a manager; AI usage billed separately'],
+    crm: ['CRM: amoCRM or Bitrix24', 'Website requests go straight to the CRM'], sms: ['SMS notifications', 'Customers get an SMS about their order'], onec: ['1C / MoySklad', 'Products, prices and stock update by themselves']
+  },
+  bd_inc: 'included', bd_from: 'from ',
+  bd_total: 'Estimated price', bd_days: (n) => `Timeline — ${n} days`, bd_disc: (x) => `Pay 100% upfront — 5% off: $${x}`,
+  bd_better: (plan, price, save) => `With the ${plan} plan all of this costs $${price} — $${save} less`, bd_switch: (plan) => `Switch to ${plan}`,
+  bd_vip: 'The VIP plan for $3199 already includes all of this — plus a leads guarantee and 3 months of revisions.',
+  bd_note: 'This is an estimate: we’ll give the exact price after a short brief. Free with any option — online chat, requests to Google Sheets, a third language and help with the domain.',
+  bd_under: 'Works in the background:', bd_prev: '← Back', bd_next: 'Next →', bd_desk: 'Desktop', bd_phone: 'Phone',
+  bd_send_h: 'Almost done', bd_send_p: 'Leave your contacts and we’ll send an exact quote and similar projects within a day.',
+  bd_mk: { brand: 'Your brand', hero: 'Your business, online', sub: 'A short line on how you help your clients', btn: 'Leave a request', more: 'Learn more', order: 'Order', cart: 'Add to cart', send: 'Send', promo: '−20% on your first order', site: 'yoursite.uz', calc: 'Calculate', insta: 'Follow us on Instagram' }
+});
