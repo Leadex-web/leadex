@@ -238,13 +238,12 @@
       return;
     }
     const busy = FM.state === 'sending';
-    fm.innerHTML = `<h2 class="fm-h">${esc(t.fm_h)}</h2>
-      <label class="fm-f"><span>${esc(t.fm_need)}</span><span class="fm-sel"><select name="need">${t.fm_opts.map((o, i) => `<option value="${i}"${i === FM.need ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select></span></label>
-      <label class="fm-f"><span>${esc(t.fm_biz)}</span><input name="biz" type="text" maxlength="150" placeholder="${esc(t.fm_biz_ph)}" value="${esc(FM.biz)}"></label>
-      <div class="fm-two">
+    fm.innerHTML = `<div class="fm-two">
         <label class="fm-f"><span>${esc(t.fm_name)}<i>*</i></span><input name="name" type="text" maxlength="60" autocomplete="name" placeholder="${esc(t.fm_name_ph)}" value="${esc(FM.name)}" required></label>
-        <label class="fm-f"><span>${esc(t.fm_phone)}<i>*</i></span><input name="phone" type="tel" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="${esc(t.fm_phone_ph)}" value="${esc(FM.phone)}" required></label>
+        <label class="fm-f"><span>${esc(t.fm_phone)}<i>*</i></span><input name="phone" type="tel" maxlength="24" autocomplete="tel" inputmode="tel" placeholder="${esc(t.fm_phone_ph)}" value="${esc(FM.phone)}" required></label>
       </div>
+      <fieldset class="fm-f fm-chips"><legend>${esc(t.fm_need)}</legend><div>${t.fm_opts.map((o, i) => `<label><input type="radio" name="need" value="${i}"${i === FM.need ? ' checked' : ''}><span>${esc(o)}</span></label>`).join('')}</div></fieldset>
+      <label class="fm-f"><span>${esc(t.fm_biz)}</span><input name="biz" type="text" maxlength="150" placeholder="${esc(t.fm_biz_ph)}" value="${esc(FM.biz)}"></label>
       <input name="website" type="text" tabindex="-1" autocomplete="off" class="fm-trap" aria-hidden="true">
       <label class="fm-ok"><input name="ok" type="checkbox"${FM.ok ? ' checked' : ''}><span>${esc(t.fm_ok)}</span></label>
       ${FM.err ? `<p class="fm-err" role="alert">${esc(FM.err)}</p>` : ''}
@@ -253,6 +252,10 @@
   }
   fm.addEventListener('input', (e) => {
     const n = e.target.name;
+    if (n === 'phone') { // вставили номер целиком поверх подставленного +998 — убираем повтор
+      const v = e.target.value.replace(/^\+998\s*\+?\s*998/, '+998');
+      if (v !== e.target.value) e.target.value = v;
+    }
     if (n === 'need') FM.need = +e.target.value; else if (n === 'ok') FM.ok = e.target.checked; else if (n in FM) FM[n] = e.target.value;
   });
   fm.addEventListener('change', (e) => { if (e.target.name === 'need') FM.need = +e.target.value; if (e.target.name === 'ok') FM.ok = e.target.checked; });

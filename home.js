@@ -54,9 +54,10 @@
       `<li class="stg-c ${rv}"><b aria-label="${i + 1}/${d.steps.length}">0${i + 1}</b><h3>${esc(h)}</h3><p>${esc(p)}</p>${get ? `<div class="stg-get"><small>${esc(d.steps_get)}</small>${esc(get)}</div>` : ''}</li>`).join('');
 
     // Контакты в финальном блоке
-    const L = window.LEADEX, ic = (n) => `<img src="logos/${n}.svg" alt="" width="20" height="20">`;
-    $('contacts').innerHTML = LX.link(L.telegram, ic('telegram') + 'Telegram', 'cbtn lg') + LX.link(L.instagram, ic('instagram') + 'Instagram', 'cbtn lg') + LX.link(L.whatsapp, ic('whatsapp') + 'WhatsApp', 'cbtn lg') +
-      `<a class="cbtn lg" href="${LX.TEL}">${ic('phone')}${esc(L.phone)}</a>`;
+    const L = window.LEADEX, handle = (u) => '@' + u.replace(/\/+$/, '').split('/').pop();
+    const tile = (n, label, value) => `<i aria-hidden="true"><img src="logos/${n}.svg" alt="" width="20" height="20"></i><span><small>${esc(label)}</small>${esc(value)}</span>`;
+    $('contacts').innerHTML = LX.link(L.telegram, tile('telegram', 'Telegram', handle(L.telegram)), 'cbtn') + LX.link(L.instagram, tile('instagram', 'Instagram', handle(L.instagram)), 'cbtn') +
+      LX.link(L.whatsapp, tile('whatsapp', 'WhatsApp', d.cs_write), 'cbtn') + `<a class="cbtn" href="${LX.TEL}">${tile('phone', d.cs_phone, L.phone)}</a>`;
 
     LX.reveal();
     first = false;

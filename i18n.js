@@ -713,7 +713,22 @@ Object.assign(window.I18N.en, {
   fm_done: 'Request sent!', fm_done_p: 'We’ll get in touch within a day.', fm_again: 'Send another one'
 });
 
-/* Блок контактов рядом с формой */
-Object.assign(window.I18N.ru, { cs_h: 'Удобнее написать самим?', cs_p: 'Напишите в мессенджер или позвоните — ответим в течение дня и сразу подскажем по срокам и цене.' });
-Object.assign(window.I18N.uz, { cs_h: 'O‘zingiz yozishni xohlaysizmi?', cs_p: 'Messenjerga yozing yoki qo‘ng‘iroq qiling — bir kun ichida javob beramiz va muddat hamda narx bo‘yicha maslahat beramiz.' });
-Object.assign(window.I18N.en, { cs_h: 'Prefer to message us directly?', cs_p: 'Write in a messenger or call — we reply within a day and tell you the timeline and price right away.' });
+/* Блок заявки: заголовок, контакты, варианты услуги */
+Object.assign(window.I18N.ru, {
+  cs_h: 'Нужен сайт, который <i>приводит клиентов?</i>',
+  cs_p: 'Оставьте заявку — пришлём расчёт и примеры работ в течение дня. Или напишите нам напрямую, как вам удобнее.',
+  cs_write: 'Написать', cs_phone: 'Телефон', fm_need: 'Что нужно сделать',
+  fm_opts: ['Лендинг / визитка', 'Сайт компании', 'Интернет-магазин', 'Telegram-бот', 'Доработать сайт', 'Другое']
+});
+Object.assign(window.I18N.uz, {
+  cs_h: 'Mijoz olib keladigan <i>sayt kerakmi?</i>',
+  cs_p: 'Ariza qoldiring — bir kun ichida hisob-kitob va ish namunalarini yuboramiz. Yoki o‘zingizga qulay usulda to‘g‘ridan-to‘g‘ri yozing.',
+  cs_write: 'Yozish', cs_phone: 'Telefon', fm_need: 'Nima qilish kerak',
+  fm_opts: ['Landing / vizitka', 'Kompaniya sayti', 'Internet-do‘kon', 'Telegram-bot', 'Saytni yaxshilash', 'Boshqa']
+});
+Object.assign(window.I18N.en, {
+  cs_h: 'Need a website that <i>brings clients?</i>',
+  cs_p: 'Leave a request and we’ll send a quote and examples of our work within a day. Or message us directly, whichever suits you.',
+  cs_write: 'Message us', cs_phone: 'Phone', fm_need: 'What do you need',
+  fm_opts: ['Landing / business card', 'Company website', 'Online store', 'Telegram bot', 'Improve my website', 'Something else']
+});
