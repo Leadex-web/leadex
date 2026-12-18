@@ -8,7 +8,13 @@
 
   const TEL = 'tel:' + window.LEADEX.phone.replace(/\s/g, '');
 
+  // У главной свой адрес на каждый язык: / (RU), /uz/, /en/ — язык страницы задан в <html data-page-lang>.
+  // Страница кейса одна на все языки — там язык переключается на месте и запоминается.
+  const PAGE_LANG = document.documentElement.dataset.pageLang || '';
+  const homeUrl = (l) => (l === 'ru' ? 'index.html' : l + '/'); // относительно корня сайта
+  const here = PAGE_LANG && PAGE_LANG !== 'ru' ? PAGE_LANG + '/' : ''; // ссылки на разделы своей главной
   function getLang() {
+    if (PAGE_LANG) { try { localStorage.setItem('lx-lang', PAGE_LANG); } catch (e) {} return PAGE_LANG; }
     try { const l = localStorage.getItem('lx-lang'); if (window.I18N[l]) return l; } catch (e) {}
     return 'ru';
   }
@@ -17,6 +23,13 @@
   const t = () => window.I18N[lang];
 
   function setLang(l) {
+    if (PAGE_LANG) { // на главной — переходим на страницу нужного языка, к тому же разделу
+      if (l === lang) return;
+      try { localStorage.setItem('lx-lang', l); } catch (e) {}
+      const sec = [...document.querySelectorAll('main section[id]')].filter((s) => s.getBoundingClientRect().top < innerHeight / 2).pop();
+      location.href = new URL(homeUrl(l), document.baseURI).href.replace(/index\.html$/, '') + (sec && scrollY > 200 ? '#' + sec.id : '');
+      return;
+    }
     lang = l;
     try { localStorage.setItem('lx-lang', l); } catch (e) {}
     document.documentElement.lang = l;
@@ -38,18 +51,19 @@
     }
     document.querySelectorAll('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
     const burger = document.querySelector('.burger'); if (burger) burger.setAttribute('aria-label', d.menu);
+    if (!PAGE_LANG) document.querySelectorAll('a[data-sec]').forEach((a) => { a.href = homeUrl(lang) + '#' + a.dataset.sec; }); // со страницы кейса — на главную своего языка
   }
 
   function header(home) {
-    const p = home ? '' : 'index.html';
+    const p = home ? here : homeUrl(lang), sec = (id) => `href="${p}#${id}" data-sec="${id}"`;
     return `
     <header class="header"><div class="wrap">
-      <a class="logo" href="${p}#top">${LOGO}<span>LEADEX</span></a>
+      <a class="logo" ${sec('top')}>${LOGO}<span>LEADEX</span></a>
       <nav class="nav" id="nav">
-        <a href="${p}#about" data-i18n="nav_about"></a>
-        <a href="${p}#works" data-i18n="nav_works"></a>
-        <a href="${p}#prices" data-i18n="nav_prices"></a>
-        <a href="${p}#steps" data-i18n="nav_steps"></a>
+        <a ${sec('about')} data-i18n="nav_about"></a>
+        <a ${sec('works')} data-i18n="nav_works"></a>
+        <a ${sec('prices')} data-i18n="nav_prices"></a>
+        <a ${sec('steps')} data-i18n="nav_steps"></a>
         <a class="btn btn-acc nav-call" href="${TEL}" data-call data-i18n="discuss"></a>
       </nav>
       <div class="head-right">
@@ -263,7 +277,7 @@
       if (!el) return;
       e.preventDefault();
       lenis.scrollTo(el);
-      history.pushState(null, '', a.hash);
+      history.pushState(null, '', location.pathname + location.search + a.hash);
     });
   }
   const scrollToY = (y) => (lenis ? lenis.scrollTo(y, { immediate: true, force: true }) : scrollTo({ top: y, behavior: 'instant' }));
@@ -289,5 +303,5 @@
     document.documentElement.lang = lang;
   }
 
-  window.LX = { openQuiz, sendLead, sentRecently, link, TEL, esc, CHECK, TRI, LOGO, t, lang: () => lang, onLang: (fn) => listeners.push(fn), applyStatic, reveal, init, scrollTo: scrollToY };
+  window.LX = { home: () => homeUrl(lang), openQuiz, sendLead, sentRecently, link, TEL, esc, CHECK, TRI, LOGO, t, lang: () => lang, onLang: (fn) => listeners.push(fn), applyStatic, reveal, init, scrollTo: scrollToY };
 })();

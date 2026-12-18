@@ -737,3 +737,17 @@ Object.assign(window.I18N.en, {
 Object.assign(window.I18N.ru, { works_hint: 'Сайты, которые мы запустили недавно. Откройте кейс — расскажем, что сделали и что это дало.' });
 Object.assign(window.I18N.uz, { works_hint: 'Yaqinda ishga tushirgan saytlarimiz. Keysni oching — nima qilganimiz va qanday natija berganini aytib beramiz.' });
 Object.assign(window.I18N.en, { works_hint: 'Websites we launched recently. Open a case to see what we did and what it changed.' });
+
+/* SEO: заголовок и описание в поиске Google/Яндекс и в превью ссылки */
+Object.assign(window.I18N.ru, {
+  title: 'Создание сайтов в Ташкенте от 399 $ — студия Leadex',
+  descr: 'Сайты под ключ для бизнеса в Ташкенте: лендинг от 399 $ за 7 дней, сайт компании, интернет-магазин с Click и Payme, Telegram-бот. RU, UZ, EN, заявки в Telegram.'
+});
+Object.assign(window.I18N.uz, {
+  title: 'Toshkentda sayt yaratish 399 $ dan — Leadex studiyasi',
+  descr: 'Toshkentda biznes uchun saytlar: 7 kunda 399 $ dan landing, kompaniya sayti, Click va Payme bilan internet-do‘kon, Telegram-bot. RU, UZ, EN, arizalar Telegramda.'
+});
+Object.assign(window.I18N.en, {
+  title: 'Website development in Tashkent from $399 — Leadex studio',
+  descr: 'Turnkey websites for businesses in Tashkent: a landing page from $399 in 7 days, company sites, online stores with Click and Payme, Telegram bots. RU, UZ, EN, leads in Telegram.'
+});

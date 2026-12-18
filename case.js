@@ -16,7 +16,8 @@
 
   function render() {
     const d = t(), lang = LX.lang(), x = w[lang], nx = next[lang];
-    document.title = `${x.name} — Leadex`;
+    document.title = `${x.name} — ${x.niche} — Leadex`;
+    const md = document.querySelector('meta[name="description"]'); if (md && x.about) md.content = x.about;
     let no = 0;
     const num = (s) => s.replace(/^\d+/, () => String(++no).padStart(2, '0')); // номера разделов по порядку
     const lab = (s) => `<p class="chip" style="margin:0"><i></i><span>${esc(num(s))}</span></p>`;
@@ -25,7 +26,7 @@
 
     document.getElementById('case').innerHTML = `
     <section class="wrap case-top">
-      <a class="back-fix" href="index.html#works" data-home>${esc(d.c_back)}</a>
+      <a class="back-fix" href="${LX.home()}#works" data-home>${esc(d.c_back)}</a>
       <div class="tags"><p class="chip"><i></i><span>${esc(d.works_title)}</span></p>${w.pack ? `<span class="pill" style="font-size:14px;padding:6px 14px">${esc(w.pack)}</span>` : ''}</div>
       <h1 class="in">${esc(x.name)}<span class="sub"><i>${esc(x.niche)}.</i></span></h1>
       <p class="v-lead in" style="animation-delay:.15s">${esc(x.about)}</p>
@@ -80,7 +81,7 @@
     </section>
 
     <section class="wrap" style="padding-bottom:80px">
-      <div style="margin-bottom:32px"><a class="btn btn-line" href="index.html#works" data-home>${esc(d.c_all)}</a></div>
+      <div style="margin-bottom:32px"><a class="btn btn-line" href="${LX.home()}#works" data-home>${esc(d.c_all)}</a></div>
       <div class="cta">
         <div><h2>${accent(d.c_cta)}</h2><p>${esc(d.c_cta_sub)}</p></div>
         <button type="button" class="btn" data-quiz><span>${esc(d.cta_btn)}</span> <span class="arrow" aria-hidden="true">→</span></button>
@@ -92,7 +93,7 @@
   document.addEventListener('click', (e) => {
     const a = e.target.closest('[data-home]');
     if (!a) return;
-    try { if (sessionStorage.getItem('lx-home-y') !== null) { sessionStorage.setItem('lx-restore', '1'); a.href = 'index.html'; } } catch (_) {}
+    try { if (sessionStorage.getItem('lx-home-y') !== null) { sessionStorage.setItem('lx-restore', '1'); a.href = LX.home(); } } catch (_) {}
   });
 
   LX.init(false);
