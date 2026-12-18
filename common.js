@@ -189,6 +189,15 @@
     if (lastFocus) lastFocus.focus();
   }
 
+  // Отправка заявки в Telegram (общая для квиза и формы внизу главной). Не чаще раза в минуту.
+  const LEAD_URL = 'https://157-90-237-64.sslip.io/lead';
+  const sentRecently = () => { let last = 0; try { last = +localStorage.getItem('lx-sent') || 0; } catch (e) {} return Date.now() - last < 60000; };
+  async function sendLead(payload) {
+    const r = await fetch(LEAD_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    try { localStorage.setItem('lx-sent', String(Date.now())); } catch (e) {}
+  }
+
   async function submit(form) {
     const d = t();
     const fd = new FormData(form);
@@ -196,8 +205,7 @@
     Q.contact = String(fd.get('contact') || '').trim();
     if (fd.get('website')) { Q.state = 'done'; renderQuiz(true); return; } // бот-ловушка
     if (!Q.name || Q.contact.length < 4) { Q.error = d.q_need; renderQuiz(); return; }
-    let last = 0; try { last = +localStorage.getItem('lx-sent') || 0; } catch (e) {}
-    if (Date.now() - last < 60000) { Q.error = d.q_wait; renderQuiz(); return; }
+    if (sentRecently()) { Q.error = d.q_wait; renderQuiz(); return; }
 
     const ru = window.I18N.ru.quiz;
     const payload = {
@@ -207,9 +215,7 @@
     };
     Q.state = 'sending'; Q.error = ''; renderQuiz();
     try {
-      const r = await fetch('https://157-90-237-64.sslip.io/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      try { localStorage.setItem('lx-sent', String(Date.now())); } catch (e) {}
+      await sendLead(payload);
       Q.state = 'done'; Q.name = ''; Q.contact = '';
       renderQuiz(true);
     } catch (e) {
@@ -264,5 +270,5 @@
     document.documentElement.lang = lang;
   }
 
-  window.LX = { openQuiz, link, TEL, esc, CHECK, TRI, LOGO, t, lang: () => lang, onLang: (fn) => listeners.push(fn), applyStatic, reveal, init, scrollTo: scrollToY };
+  window.LX = { openQuiz, sendLead, sentRecently, link, TEL, esc, CHECK, TRI, LOGO, t, lang: () => lang, onLang: (fn) => listeners.push(fn), applyStatic, reveal, init, scrollTo: scrollToY };
 })();

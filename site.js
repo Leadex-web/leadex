@@ -224,15 +224,59 @@
     seen.forEach((fn) => fn());
     document.querySelectorAll('[data-stg]').forEach((b) => b.setAttribute('aria-label', +b.dataset.stg < 0 ? t.steps_prev : t.steps_next));
     stgArr();
+    buildForm();
     LX.reveal();
   }
 
-  // ---------- Форма в призыве: открывает квиз ----------
-  $('cta-form').addEventListener('submit', (e) => {
+  // ---------- Форма «Оставить заявку»: заявка сразу уходит в Telegram ----------
+  const fm = $('lead-form');
+  const FM = { need: 0, biz: '', name: '', phone: '', ok: true, state: 'ask', err: '' };
+  function buildForm() {
+    const t = d();
+    if (FM.state === 'done') {
+      fm.innerHTML = `<div class="fm-done" role="status"><b aria-hidden="true">✓</b><h2 tabindex="-1">${esc(t.fm_done)}</h2><p>${esc(t.fm_done_p)}</p><button type="button" class="btn btn-line" data-fm-again>${esc(t.fm_again)}</button></div>`;
+      return;
+    }
+    const busy = FM.state === 'sending';
+    fm.innerHTML = `<h2 class="fm-h">${esc(t.fm_h)}</h2>
+      <label class="fm-f"><span>${esc(t.fm_need)}</span><span class="fm-sel"><select name="need">${t.fm_opts.map((o, i) => `<option value="${i}"${i === FM.need ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select></span></label>
+      <label class="fm-f"><span>${esc(t.fm_biz)}</span><input name="biz" type="text" maxlength="150" placeholder="${esc(t.fm_biz_ph)}" value="${esc(FM.biz)}"></label>
+      <div class="fm-two">
+        <label class="fm-f"><span>${esc(t.fm_name)}<i>*</i></span><input name="name" type="text" maxlength="60" autocomplete="name" placeholder="${esc(t.fm_name_ph)}" value="${esc(FM.name)}" required></label>
+        <label class="fm-f"><span>${esc(t.fm_phone)}<i>*</i></span><input name="phone" type="tel" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="${esc(t.fm_phone_ph)}" value="${esc(FM.phone)}" required></label>
+      </div>
+      <input name="website" type="text" tabindex="-1" autocomplete="off" class="fm-trap" aria-hidden="true">
+      <label class="fm-ok"><input name="ok" type="checkbox"${FM.ok ? ' checked' : ''}><span>${esc(t.fm_ok)}</span></label>
+      ${FM.err ? `<p class="fm-err" role="alert">${esc(FM.err)}</p>` : ''}
+      <button type="submit" class="btn btn-acc fm-btn"${busy ? ' disabled' : ''}>${esc(busy ? t.q_sending : t.fm_btn)}</button>
+      <small class="fm-note">*${esc(t.fm_note)}</small>`;
+  }
+  fm.addEventListener('input', (e) => {
+    const n = e.target.name;
+    if (n === 'need') FM.need = +e.target.value; else if (n === 'ok') FM.ok = e.target.checked; else if (n in FM) FM[n] = e.target.value;
+  });
+  fm.addEventListener('change', (e) => { if (e.target.name === 'need') FM.need = +e.target.value; if (e.target.name === 'ok') FM.ok = e.target.checked; });
+  fm.addEventListener('focusin', (e) => { if (e.target.name === 'phone' && !e.target.value) { e.target.value = FM.phone = '+998 '; } });
+  fm.addEventListener('click', (e) => { if (e.target.closest('[data-fm-again]')) { FM.state = 'ask'; buildForm(); } });
+  fm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const v = e.target.contact.value.trim();
-    try { if (v) sessionStorage.setItem('lx-contact', v); } catch (_) {}
-    LX.openQuiz();
+    if (FM.state === 'sending') return;
+    const t = d(), fail = (msg, field) => { FM.err = msg; buildForm(); const f = field && fm.querySelector(`[name="${field}"]`); if (f) f.focus(); };
+    if (fm.website.value) { FM.state = 'done'; return buildForm(); } // бот-ловушка
+    const name = FM.name.trim(), phone = FM.phone.trim();
+    if (!name) return fail(t.fm_need_in, 'name');
+    if (phone.replace(/\D/g, '').length < 9) return fail(t.fm_need_in, 'phone');
+    if (!FM.ok) return fail(t.fm_need_ok, 'ok');
+    if (LX.sentRecently()) return fail(t.q_wait);
+    FM.state = 'sending'; FM.err = ''; buildForm();
+    try {
+      await LX.sendLead({
+        need: window.I18N.ru.fm_opts[FM.need], business: FM.biz.trim().slice(0, 150), when: 'Форма «Оставить заявку»', pack: '',
+        name: name.slice(0, 100), contact: phone.slice(0, 100), lang: LX.lang(), page: location.pathname + location.search, website: ''
+      });
+      FM.state = 'done'; FM.biz = FM.name = FM.phone = ''; buildForm();
+      fm.querySelector('h2').focus();
+    } catch (_) { FM.state = 'ask'; fail(t.q_fail); }
   });
 
   LX.onLang(render);

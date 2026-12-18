@@ -383,10 +383,32 @@ section{scroll-margin-top:84px}
 .v-cta-main h2{margin:0;font:800 clamp(30px,3.4vw,48px)/1.05 var(--head);letter-spacing:-.035em}
 .v-cta-main h2 i{color:var(--acc-b)}
 .v-cta-main p{margin:14px 0 26px;font-size:16px;color:#B9B9BE}
-.cta-form{display:flex;gap:8px;max-width:540px;padding:6px;border-radius:999px;background:#fff}
-.cta-form input{flex:1;min-width:0;border:0;outline:0;background:none;padding:0 18px;font:15px var(--body);color:var(--ink)}
-.cta-form .btn{background:var(--acc);color:#fff}
-.cta-form .btn:hover{background:var(--acc-d)}
+/* Форма «Оставить заявку» */
+.lead-form{position:relative;display:grid;gap:16px}
+.v-cta-main .fm-h{margin:0 0 8px;font:800 clamp(22px,2.3vw,30px)/1.2 var(--head);letter-spacing:-.02em}
+.fm-f{display:grid;gap:8px;min-width:0}
+.fm-f>span{font-size:14px;color:#C4C4C9}
+.fm-f>span i{color:var(--acc-b);margin-left:2px}
+.lead-form :is(input[type=text],input[type=tel],select){width:100%;height:54px;padding:0 16px;border:0;border-radius:14px;background:#fff;color:var(--ink);font:16px var(--body);outline:0;transition:box-shadow .2s}
+.lead-form :is(input,select):focus-visible{box-shadow:0 0 0 3px rgba(224,22,40,.55)}
+.lead-form input::placeholder{color:#9A9AA0}
+.fm-sel{position:relative;display:block}
+.fm-sel select{appearance:none;-webkit-appearance:none;padding-right:44px;cursor:pointer}
+.fm-sel::after{content:'';position:absolute;right:18px;top:50%;width:9px;height:9px;margin-top:-7px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg);pointer-events:none}
+.fm-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fm-trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.fm-ok{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.45;color:#A9A9AF;cursor:pointer}
+.fm-ok input{flex:none;width:18px;height:18px;margin:1px 0 0;accent-color:var(--acc);cursor:pointer}
+.fm-err{margin:0;font-size:14px;color:#FF8A94}
+.fm-btn{width:100%;min-height:58px;font-size:17px}
+.fm-btn:disabled{opacity:.7;cursor:progress}
+.fm-note{color:#8A8A90;font-size:13px}
+.fm-done{display:grid;justify-items:center;gap:10px;padding:24px 0;text-align:center}
+.fm-done b{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#fff;font-size:30px}
+.v-cta-main .fm-done h2{margin-top:8px;font-size:clamp(26px,2.6vw,36px);outline:0}
+.v-cta-main .fm-done p{margin:0 0 12px}
+.fm-done .btn-line{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3)}
+.fm-done .btn-line:hover{color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
 
 /* ===== Подвал с огромным LEADEX ===== */
 .footer{position:relative;overflow:hidden;margin-top:40px;padding-top:56px;background:var(--bg2);border-top:1px solid var(--line)}
@@ -673,7 +695,7 @@ a.it:hover{border-color:var(--acc);transform:translateY(-3px);color:var(--ink)}
   .table-box td.g{background:none}
   .table-box table{table-layout:auto}.table-box :is(thead th,td):not(:first-child){white-space:nowrap;width:36%}
   .v-cta-main{padding:28px}
-  .cta-form{flex-direction:column;border-radius:20px}.cta-form input{padding:14px}
+  .fm-two{grid-template-columns:1fr}
   .contacts{grid-template-columns:1fr}
   .opts{grid-template-columns:1fr}
   .quiz{padding:24px}

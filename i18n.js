@@ -680,3 +680,35 @@ Object.assign(window.I18N.en, {
     ['Launch', 'We connect the domain, leads to Telegram and Google Sheets, and send a video guide to managing the site.', 'A live site and a 30-day guarantee']
   ]
 });
+
+// Форма «Оставить заявку» внизу главной (2026-12)
+Object.assign(window.I18N.ru, {
+  fm_h: 'Оставьте заявку — пришлём расчёт и примеры работ в течение дня',
+  fm_need: 'Вам необходимо', fm_opts: ['Разработать сайт', 'Интернет-магазин', 'Telegram-бот', 'Доработать мой сайт', 'Другое'],
+  fm_biz: 'Чем вы занимаетесь? (можно ссылку на сайт или Instagram)', fm_biz_ph: 'Например: мебель на заказ',
+  fm_name: 'Ваше имя', fm_name_ph: 'Например, Азиз', fm_phone: 'Ваш телефон', fm_phone_ph: '+998 __ ___ __ __',
+  fm_ok: 'Нажимая «Получить предложение», я даю согласие на обработку моих персональных данных',
+  fm_btn: 'Получить предложение', fm_note: 'Заявка вас ни к чему не обязывает',
+  fm_need_in: 'Напишите имя и телефон', fm_need_ok: 'Отметьте согласие на обработку данных',
+  fm_done: 'Заявка отправлена!', fm_done_p: 'Свяжемся с вами в течение дня.', fm_again: 'Отправить ещё одну'
+});
+Object.assign(window.I18N.uz, {
+  fm_h: 'Ariza qoldiring — bir kun ichida hisob-kitob va ish namunalarini yuboramiz',
+  fm_need: 'Sizga kerak', fm_opts: ['Sayt yaratish', 'Internet-do‘kon', 'Telegram-bot', 'Saytimni yaxshilash', 'Boshqa'],
+  fm_biz: 'Nima bilan shug‘ullanasiz? (sayt yoki Instagram havolasi ham mumkin)', fm_biz_ph: 'Masalan: buyurtma asosida mebel',
+  fm_name: 'Ismingiz', fm_name_ph: 'Masalan, Aziz', fm_phone: 'Telefoningiz', fm_phone_ph: '+998 __ ___ __ __',
+  fm_ok: '«Taklif olish» tugmasini bosib, shaxsiy ma’lumotlarimni qayta ishlashga roziligimni beraman',
+  fm_btn: 'Taklif olish', fm_note: 'Ariza sizni hech narsaga majburlamaydi',
+  fm_need_in: 'Ism va telefonni yozing', fm_need_ok: 'Ma’lumotlarni qayta ishlashga rozilikni belgilang',
+  fm_done: 'Ariza yuborildi!', fm_done_p: 'Bir kun ichida siz bilan bog‘lanamiz.', fm_again: 'Yana bitta yuborish'
+});
+Object.assign(window.I18N.en, {
+  fm_h: 'Leave a request and we’ll send a quote and examples of our work within a day',
+  fm_need: 'You need', fm_opts: ['A new website', 'An online store', 'A Telegram bot', 'Improve my website', 'Something else'],
+  fm_biz: 'What does your business do? (a website or Instagram link is fine)', fm_biz_ph: 'For example: custom furniture',
+  fm_name: 'Your name', fm_name_ph: 'For example, Aziz', fm_phone: 'Your phone', fm_phone_ph: '+998 __ ___ __ __',
+  fm_ok: 'By clicking “Get an offer” I agree to the processing of my personal data',
+  fm_btn: 'Get an offer', fm_note: 'The request doesn’t commit you to anything',
+  fm_need_in: 'Enter your name and phone', fm_need_ok: 'Tick the consent to data processing',
+  fm_done: 'Request sent!', fm_done_p: 'We’ll get in touch within a day.', fm_again: 'Send another one'
+});
