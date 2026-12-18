@@ -163,6 +163,19 @@
     }).join('');
   }
 
+  // ---------- Этапы: стрелки листают ленту на одну карточку ----------
+  const stgL = $('steps-grid');
+  const stgArr = () => document.querySelectorAll('[data-stg]').forEach((b) => {
+    b.disabled = +b.dataset.stg < 0 ? stgL.scrollLeft < 8 : stgL.scrollLeft > stgL.scrollWidth - stgL.clientWidth - 8;
+  });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-stg]'); if (!b) return;
+    const c = stgL.firstElementChild; if (!c) return;
+    stgL.scrollBy({ left: +b.dataset.stg * (c.offsetWidth + 16), behavior: reduce ? 'auto' : 'smooth' });
+  });
+  stgL.addEventListener('scroll', stgArr, { passive: true });
+  addEventListener('resize', stgArr);
+
   // ---------- Анимации, когда блок появился на экране ----------
   const seen = new Set();
   function onView(el, fn) {
@@ -209,6 +222,8 @@
     $('speed').innerHTML = t.v_speed.map((s, i) => `<div><span>${esc(s)}</span><span class="tr"><i data-w="${[96, 100, 98][i]}"></i></span><b>${[96, 100, 98][i]}</b></div>`).join('');
     $('stats').innerHTML = t.v_stats.map(([n, u, p], i) => `<div class="reveal"><b><span data-n="${esc(n)}">${esc(n)}</span><small>${esc(u)}</small></b><p>${esc(p)}</p><div class="line"><i data-w="${[45, 60, 100, 80, 70][i]}"></i></div></div>`).join('');
     seen.forEach((fn) => fn());
+    document.querySelectorAll('[data-stg]').forEach((b) => b.setAttribute('aria-label', +b.dataset.stg < 0 ? t.steps_prev : t.steps_next));
+    stgArr();
     LX.reveal();
   }
 

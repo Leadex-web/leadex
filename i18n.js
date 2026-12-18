@@ -644,7 +644,7 @@ Object.assign(window.I18N.en, {
 Object.assign(window.I18N.ru, {
   steps_title: 'Этапы <i>разработки.</i>',
   steps_p: 'Шесть шагов от заявки до запуска. На каждом понятно, что мы делаем и что вы получаете.',
-  steps_get: 'Вы получаете', steps_cta: 'Первый шаг бесплатный: подберём тариф и посчитаем ваш сайт.', steps_btn: 'Обсудить проект',
+  steps_get: 'Вы получаете', steps_prev: 'Предыдущий этап', steps_next: 'Следующий этап', steps_cta: 'Первый шаг бесплатный: подберём тариф и посчитаем ваш сайт.', steps_btn: 'Обсудить проект',
   steps: [
     ['Заявка и знакомство', 'Рассказываете о бизнесе в Telegram или по телефону. Разбираемся, что нужно, и подбираем тариф.', 'Цену и срок до начала работы'],
     ['Бриф', 'Вместе заполняем анкету: какие блоки, тексты, фото и языки нужны на сайте.', 'План сайта и список материалов'],
@@ -657,7 +657,7 @@ Object.assign(window.I18N.ru, {
 Object.assign(window.I18N.uz, {
   steps_title: 'Ishlab chiqish <i>bosqichlari.</i>',
   steps_p: 'Arizadan ishga tushirishgacha olti qadam. Har birida nima qilishimiz va nima olishingiz aniq.',
-  steps_get: 'Siz olasiz', steps_cta: 'Birinchi qadam bepul: tarifni tanlab, saytingizni hisoblab beramiz.', steps_btn: 'Loyihani muhokama qilish',
+  steps_get: 'Siz olasiz', steps_prev: 'Oldingi bosqich', steps_next: 'Keyingi bosqich', steps_cta: 'Birinchi qadam bepul: tarifni tanlab, saytingizni hisoblab beramiz.', steps_btn: 'Loyihani muhokama qilish',
   steps: [
     ['Ariza va tanishuv', 'Biznesingiz haqida Telegramda yoki telefonda aytib berasiz. Nima kerakligini aniqlab, tarif tanlaymiz.', 'Ish boshlanishidan oldin narx va muddat'],
     ['Brif', 'Birgalikda anketa to‘ldiramiz: saytga qanday bloklar, matnlar, rasmlar va tillar kerak.', 'Sayt rejasi va materiallar ro‘yxati'],
@@ -670,7 +670,7 @@ Object.assign(window.I18N.uz, {
 Object.assign(window.I18N.en, {
   steps_title: 'Development <i>stages.</i>',
   steps_p: 'Six steps from request to launch. At each one it’s clear what we do and what you get.',
-  steps_get: 'You get', steps_cta: 'The first step is free: we’ll pick a plan and price your site.', steps_btn: 'Discuss a project',
+  steps_get: 'You get', steps_prev: 'Previous stage', steps_next: 'Next stage', steps_cta: 'The first step is free: we’ll pick a plan and price your site.', steps_btn: 'Discuss a project',
   steps: [
     ['Request and intro', 'You tell us about your business in Telegram or by phone. We work out what you need and pick a plan.', 'A price and timeline before work starts'],
     ['Brief', 'We fill in a questionnaire together: which sections, texts, photos and languages the site needs.', 'A site plan and a list of materials'],
