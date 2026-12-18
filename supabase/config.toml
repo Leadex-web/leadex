@@ -1,0 +1,18 @@
+# Настройки для Supabase CLI (supabase functions deploy admin, supabase config push)
+project_id = "leadex"
+
+[auth]
+# ссылка из письма возвращает сюда
+site_url = "https://leadex.uz/admin/"
+additional_redirect_urls = ["https://leadex.uz/admin/", "https://leadex.uz/admin/index.html"]
+# новых пользователей создаёт только функция admin — для адресов из таблицы admins
+enable_signup = false
+
+[auth.email]
+enable_confirmations = false
+otp_expiry = 900
+max_frequency = "30s"
+
+[functions.admin]
+# письмо для входа запрашивается до авторизации, поэтому ключ проверяет сама функция
+verify_jwt = false
