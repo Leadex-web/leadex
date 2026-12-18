@@ -286,7 +286,14 @@ section{scroll-margin-top:84px}
 .checks svg{flex-shrink:0;width:18px;height:18px;margin-top:1px;stroke:var(--acc)}
 .gift{margin:22px 0 12px;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
 .plan .btn{width:100%;margin-top:auto;background:var(--bg2);color:var(--ink)}
-.plan .checks+.btn{margin-top:26px}
+.plan .checks:has(+.btn){margin-bottom:26px}
+/* Тарифы выровнены по строкам: цены, «Что входит», «В подарок» и кнопки стоят на одной линии во всех карточках */
+@supports (grid-template-rows:subgrid){ @media (min-width:1101px){
+  .plans{row-gap:0}
+  .plan{display:grid;grid-row:span 13;grid-template-rows:subgrid;align-content:start}
+  .plan>*{min-width:0}
+  .plan .btn{align-self:end}
+}}
 .plan .btn:hover{background:var(--ink);color:#fff}
 .plan.hot .btn{background:var(--acc);color:#fff}.plan.hot .btn:hover{background:var(--acc-d)}
 .parts{width:fit-content;max-width:100%;margin:32px auto 0;padding:14px 24px;border-radius:999px;background:var(--bg2);text-align:center;font-size:15.5px;line-height:1.5}
