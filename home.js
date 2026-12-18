@@ -1,7 +1,7 @@
 // Главная страница: рисует работы, тарифы, таблицу, вопросы, шаги.
 (function () {
   const { esc, CHECK, TRI, t } = LX;
-  const S = { pay: 'full', table: false, faq: 0, plan: 1, closed: {} };
+  const S = { work: 0, pay: 'full', table: false, faq: 0, plan: 1, closed: {} };
   let first = true; // анимация появления только при первой отрисовке
   const $ = (id) => document.getElementById(id);
 
@@ -9,18 +9,8 @@
     const d = t(), lang = LX.lang();
     const rv = first ? 'reveal' : 'reveal seen';
 
-    // Наши последние проекты: до 5 работ, на карточке — экран сайта на телефоне
-    const list = window.WORKS.slice(0, 5);
-    $('works-grid').dataset.n = list.length;
-    $('works-grid').innerHTML = list.map((w) => {
-      const x = w[lang];
-      const src = (w.phones && w.phones[0]) || w.cover || '';
-      const img = src ? `<img src="${esc(src.replace(/\.webp$/, '-sm.webp'))}" alt="${esc(x.name)}" loading="lazy">` : '';
-      return `<a class="card ${rv}" href="case.html?id=${encodeURIComponent(w.id)}">
-        <div class="shot">${img}<em aria-hidden="true">↗</em></div>
-        <div class="card-body"><b>${esc(x.name)}</b><small>${esc(x.niche)}</small></div>
-      </a>`;
-    }).join('');
+    // Наши последние проекты: витрина — выбранный проект на MacBook и iPhone, слева список (до 5 работ)
+    renderShowcase(rv);
 
     // Тарифы
     $('pay-switch').setAttribute('aria-label', d.pay_label);
@@ -72,6 +62,32 @@
     first = false;
   }
 
+  // Витрина проектов. Список слева, устройства справа; переключение без перезагрузки картинок других проектов
+  function renderShowcase(rv) {
+    const d = t(), lang = LX.lang(), list = window.WORKS.slice(0, 5);
+    if (!list.length) { $('sc').hidden = true; return; }
+    S.work = Math.min(S.work || 0, list.length - 1);
+    const sm = (src) => String(src || '').replace(/\.webp$/, '-sm.webp');
+    $('sc').className = 'sc ' + rv;
+    $('sc').innerHTML = `<div class="sc-dev" aria-hidden="true">
+        <div class="mac"><div class="scr">${list.map((w, i) => `<img src="${esc(w.shot || w.cover || '')}" alt="" ${i ? 'loading="lazy"' : ''} data-w="${i}">`).join('')}</div><div class="base"></div></div>
+        <div class="iph">${list.map((w, i) => `<img src="${esc(sm((w.phones || [])[0] || ''))}" alt="" ${i ? 'loading="lazy"' : ''} data-w="${i}">`).join('')}</div>
+      </div>
+      <div class="sc-side">
+        <div class="sc-list" role="tablist" aria-label="${esc(d.works_title)}">${list.map((w, i) => `<button type="button" role="tab" data-work="${i}" aria-selected="false"><i>0${i + 1}</i><span><b>${esc(w[lang].name)}</b><small>${esc(w[lang].niche)}</small></span></button>`).join('')}</div>
+        <div class="sc-info" role="tabpanel" aria-live="polite"></div>
+      </div>`;
+    pickWork(S.work);
+  }
+  function pickWork(i) {
+    const d = t(), w = window.WORKS[i], x = w[LX.lang()];
+    S.work = i;
+    document.querySelectorAll('#sc [data-work]').forEach((b) => b.setAttribute('aria-selected', String(+b.dataset.work === i)));
+    document.querySelectorAll('#sc img[data-w]').forEach((im) => im.classList.toggle('on', +im.dataset.w === i));
+    $('sc').querySelector('.sc-info').innerHTML = `<p>${esc(x.about || '')}</p>
+      <div class="sc-btns"><a class="btn btn-acc" href="case.html?id=${encodeURIComponent(w.id)}">${esc(d.sc_case)} <span aria-hidden="true">→</span></a>${w.url ? LX.link(w.url, esc(d.c_open), 'btn btn-line') : ''}</div>`;
+  }
+
   // Цены: «Сразу 100%» — со скидкой 5%, «Частями» — полная
   const shown = {};
   function updatePay(anim) {
@@ -119,10 +135,11 @@
   }
 
   document.addEventListener('click', (e) => {
-    const card = e.target.closest('.works .card');
+    const wk = e.target.closest('#sc [data-work]');
+    if (wk) { pickWork(+wk.dataset.work); return; }
+    const card = e.target.closest('#sc a[href^="case.html"]');
     if (card) { // запомнить место, чтобы кнопка «Назад» вернула сюда же
       try { sessionStorage.setItem('lx-home-y', String(Math.round(scrollY - $('works').offsetTop))); } catch (_) {}
-      card.querySelector('.shot').style.viewTransitionName = 'case-shot';
     }
     const inf = e.target.closest('#pay-i');
     $('pay-i').setAttribute('aria-expanded', String(!!inf && $('pay-i').getAttribute('aria-expanded') !== 'true'));
