@@ -242,20 +242,9 @@
     if (location.hash === '#quiz') setTimeout(openQuiz, 300);
   }
 
-  // Плавная прокрутка (Lenis, файл vendor/lenis.min.js). Нет библиотеки или анимации выключены — обычная прокрутка.
-  let lenis = null;
-  function smooth() {
-    // По умолчанию обычная прокрутка браузера (без задержки). Сглаживание колёсика — только с ?smooth в адресе.
-    if (!/[?&]smooth\b/.test(location.search) || !window.Lenis || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    lenis = new window.Lenis({ lerp: 0.15, smoothWheel: true, anchors: { offset: -76 } });
-    (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
-    addEventListener('lx:quiz-open', () => lenis.stop());
-    addEventListener('lx:quiz-close', () => lenis.start());
-  }
-  const scrollToY = (y) => (lenis ? lenis.scrollTo(y, { immediate: true, force: true }) : scrollTo({ top: y, behavior: 'instant' }));
+  const scrollToY = (y) => scrollTo({ top: y, behavior: 'instant' });
 
   function init(home) {
-    smooth();
     document.body.insertAdjacentHTML('afterbegin', header(home));
     document.body.insertAdjacentHTML('beforeend', footer());
     document.addEventListener('click', (e) => {
