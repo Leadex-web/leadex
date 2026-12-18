@@ -1,7 +1,7 @@
 // Главная страница: рисует работы, тарифы, таблицу, вопросы, шаги.
 (function () {
   const { esc, CHECK, TRI, t } = LX;
-  const S = { pay: 'full', table: false, faq: 0, plan: 1, closed: {} };
+  const S = { work: 0, pay: 'full', table: false, faq: 0, plan: 1, closed: {} };
   let first = true; // анимация появления только при первой отрисовке
   const $ = (id) => document.getElementById(id);
 
@@ -9,18 +9,8 @@
     const d = t(), lang = LX.lang();
     const rv = first ? 'reveal' : 'reveal seen';
 
-    // Работы
-    $('works-grid').innerHTML = window.WORKS.map((w) => {
-      const x = w[lang];
-      const L = w.logo;
-      const img = L
-        ? `<div class="wlogo${L.wide ? ' wide' : ''}${L.round ? ' round' : ''}"><img src="${esc(L.img)}" alt="${esc(x.name)}" loading="lazy">${L.name ? `<span><b>${esc(L.name)}</b>${L.sub ? `<small>${esc(L.sub)}</small>` : ''}</span>` : ''}</div>`
-        : w.cover ? `<img src="${esc(w.cover)}" alt="${esc(x.name)}" loading="lazy">` : esc(d.shot);
-      return `<a class="card ${rv}" href="case.html?id=${encodeURIComponent(w.id)}">
-        <div class="shot${L ? ' logo-shot' : ''}"${L && L.glow ? ` style="--glow:${esc(L.glow)}"` : ''}><div class="shot-in">${img}</div></div>
-        <div class="card-body"><div><b>${esc(x.name)}</b><small>${esc(x.niche)}</small></div>${w.pack ? `<span class="pill">${esc(w.pack)}</span>` : ''}</div>
-      </a>`;
-    }).join('');
+    // Наши последние проекты: витрина — выбранный проект на MacBook и iPhone, слева список (до 5 работ)
+    renderShowcase(rv);
 
     // Тарифы
     $('pay-switch').setAttribute('aria-label', d.pay_label);
@@ -60,16 +50,39 @@
     updatePay(false);
 
     // Шаги
-    $('steps-grid').innerHTML = d.steps.map(([h, p], i) =>
-      `<div class="step"><div class="sbar"><i></i></div><b>0${i + 1}</b><h4>${esc(h)}</h4><p>${esc(p)}</p></div>`).join('');
+    $('steps-grid').innerHTML = d.steps.map(([h, p, get], i) =>
+      `<li class="stg-c ${rv}"><b aria-label="${i + 1}/${d.steps.length}">0${i + 1}</b><h3>${esc(h)}</h3><p>${esc(p)}</p>${get ? `<div class="stg-get"><small>${esc(d.steps_get)}</small>${esc(get)}</div>` : ''}</li>`).join('');
 
     // Контакты в финальном блоке
-    const L = window.LEADEX, ic = (n) => `<img src="logos/${n}.svg" alt="" width="20" height="20">`;
-    $('contacts').innerHTML = LX.link(L.telegram, ic('telegram') + 'Telegram', 'cbtn lg') + LX.link(L.instagram, ic('instagram') + 'Instagram', 'cbtn lg') + LX.link(L.whatsapp, ic('whatsapp') + 'WhatsApp', 'cbtn lg') +
-      `<a class="cbtn lg" href="${LX.TEL}">${ic('phone')}${esc(L.phone)}</a>`;
+    const L = window.LEADEX, handle = (u) => '@' + u.replace(/\/+$/, '').split('/').pop();
+    const tile = (n, label, value) => `<i aria-hidden="true"><img src="logos/${n}.svg" alt="" width="20" height="20"></i><span><small>${esc(label)}</small>${esc(value)}</span>`;
+    $('contacts').innerHTML = LX.link(L.telegram, tile('telegram', 'Telegram', handle(L.telegram)), 'cbtn') + LX.link(L.instagram, tile('instagram', 'Instagram', handle(L.instagram)), 'cbtn') +
+      LX.link(L.whatsapp, tile('whatsapp', 'WhatsApp', d.cs_write), 'cbtn') + `<a class="cbtn" href="${LX.TEL}">${tile('phone', d.cs_phone, L.phone)}</a>`;
 
     LX.reveal();
     first = false;
+  }
+
+  // Витрина проектов. Список слева, устройства справа; переключение без перезагрузки картинок других проектов
+  function renderShowcase(rv) {
+    const d = t(), lang = LX.lang(), list = window.WORKS.slice(0, 5);
+    if (!list.length) { $('sc').hidden = true; return; }
+    const host = (u) => String(u || '').replace(/^https?:\/\//, '').replace(/\/$/, '');
+    $('sc').innerHTML = list.map((w, i) => {
+      const x = w[lang], href = `case.html?id=${encodeURIComponent(w.id)}`;
+      return `<li class="pj-i ${rv}">
+        <a class="pj-shot" href="${href}" aria-label="${esc(d.sc_case)}: ${esc(x.name)}" tabindex="-1">
+          <span class="pj-bar" aria-hidden="true"><i></i><i></i><i></i><em>${esc(host(w.url) || x.name)}</em></span>
+          <img src="${esc(w.shot || w.cover || '')}" alt="" loading="lazy" width="2016" height="1134">
+        </a>
+        <div class="pj-info">
+          <p class="pj-meta"><b>0${i + 1}</b><span aria-hidden="true"></span>${esc(x.niche)}</p>
+          <h3>${esc(x.name)}</h3>
+          <p class="pj-about">${esc(x.about || '')}</p>
+          <div class="pj-btns"><a class="btn btn-acc" href="${href}">${esc(d.sc_case)} <span aria-hidden="true">→</span></a>${w.url ? LX.link(w.url, `${esc(host(w.url))} <span aria-hidden="true">↗</span>`, 'pj-url') : ''}</div>
+        </div>
+      </li>`;
+    }).join('');
   }
 
   // Цены: «Сразу 100%» — со скидкой 5%, «Частями» — полная
@@ -119,10 +132,9 @@
   }
 
   document.addEventListener('click', (e) => {
-    const card = e.target.closest('.works .card');
+    const card = e.target.closest('#sc a[href^="case.html"]');
     if (card) { // запомнить место, чтобы кнопка «Назад» вернула сюда же
       try { sessionStorage.setItem('lx-home-y', String(Math.round(scrollY - $('works').offsetTop))); } catch (_) {}
-      card.querySelector('.shot').style.viewTransitionName = 'case-shot';
     }
     const inf = e.target.closest('#pay-i');
     $('pay-i').setAttribute('aria-expanded', String(!!inf && $('pay-i').getAttribute('aria-expanded') !== 'true'));
@@ -147,7 +159,7 @@
     if (sessionStorage.getItem('lx-restore')) {
       sessionStorage.removeItem('lx-restore');
       history.scrollRestoration = 'manual';
-      const back = () => scrollTo({ top: $('works').offsetTop + +sessionStorage.getItem('lx-home-y'), behavior: 'instant' });
+      const back = () => LX.scrollTo($('works').offsetTop + +sessionStorage.getItem('lx-home-y'));
       back(); setTimeout(back, 60); addEventListener('load', () => { back(); setTimeout(() => { history.scrollRestoration = 'auto'; }, 500); });
     }
   } catch (_) {}

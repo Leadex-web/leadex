@@ -2,12 +2,19 @@
 (function () {
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const CHECK = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>';
-  const LOGO = '<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 24 L12 4 L16 4 L8 24 Z" fill="#FFFFFF"/><path d="M15 24 L22 24 L18.5 15 Z" fill="#C8F23B"/></svg>';
-  const TRI = '<svg width="14" height="14" viewBox="0 0 28 28" aria-hidden="true"><path d="M7 24 L21 24 L14 6 Z" fill="#C8F23B"/></svg>';
+  // Логотип: тёмная плашка, белый слэш, красный треугольник
+  const LOGO = '<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#0E0E0E"/><path d="M4 24 L12 4 L16 4 L8 24 Z" fill="#FFFFFF"/><path d="M15 24 L22 24 L18.5 15 Z" fill="#E01628"/></svg>';
+  const TRI = '<svg width="14" height="14" viewBox="0 0 28 28" aria-hidden="true"><path d="M7 24 L21 24 L14 6 Z" fill="#E01628"/></svg>';
 
   const TEL = 'tel:' + window.LEADEX.phone.replace(/\s/g, '');
 
+  // У главной свой адрес на каждый язык: / (RU), /uz/, /en/ — язык страницы задан в <html data-page-lang>.
+  // Страница кейса одна на все языки — там язык переключается на месте и запоминается.
+  const PAGE_LANG = document.documentElement.dataset.pageLang || '';
+  const homeUrl = (l) => (l === 'ru' ? 'index.html' : l + '/'); // относительно корня сайта
+  const here = PAGE_LANG && PAGE_LANG !== 'ru' ? PAGE_LANG + '/' : ''; // ссылки на разделы своей главной
   function getLang() {
+    if (PAGE_LANG) { try { localStorage.setItem('lx-lang', PAGE_LANG); } catch (e) {} return PAGE_LANG; }
     try { const l = localStorage.getItem('lx-lang'); if (window.I18N[l]) return l; } catch (e) {}
     return 'ru';
   }
@@ -16,6 +23,13 @@
   const t = () => window.I18N[lang];
 
   function setLang(l) {
+    if (PAGE_LANG) { // на главной — переходим на страницу нужного языка, к тому же разделу
+      if (l === lang) return;
+      try { localStorage.setItem('lx-lang', l); } catch (e) {}
+      const sec = [...document.querySelectorAll('main section[id]')].filter((s) => s.getBoundingClientRect().top < innerHeight / 2).pop();
+      location.href = new URL(homeUrl(l), document.baseURI).href.replace(/index\.html$/, '') + (sec && scrollY > 200 ? '#' + sec.id : '');
+      return;
+    }
     lang = l;
     try { localStorage.setItem('lx-lang', l); } catch (e) {}
     document.documentElement.lang = l;
@@ -31,24 +45,25 @@
     document.querySelectorAll('[data-i18n-html]').forEach((el) => {
       const v = d[el.dataset.i18nHtml]; if (typeof v === 'string') el.innerHTML = v;
     });
-    if (document.body.classList.contains('v2')) { // заголовок вкладки и описание — только на главной
+    if (document.body.classList.contains('home')) { // заголовок вкладки и описание — только на главной
       document.title = d.title;
       const m = document.querySelector('meta[name="description"]'); if (m) m.content = d.descr;
     }
     document.querySelectorAll('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
     const burger = document.querySelector('.burger'); if (burger) burger.setAttribute('aria-label', d.menu);
+    if (!PAGE_LANG) document.querySelectorAll('a[data-sec]').forEach((a) => { a.href = homeUrl(lang) + '#' + a.dataset.sec; }); // со страницы кейса — на главную своего языка
   }
 
   function header(home) {
-    const p = home ? '' : 'index.html';
+    const p = home ? here : homeUrl(lang), sec = (id) => `href="${p}#${id}" data-sec="${id}"`;
     return `
     <header class="header"><div class="wrap">
-      <a class="logo" href="${p}#top">${LOGO}<span>LEADEX</span></a>
+      <a class="logo" ${sec('top')}>${LOGO}<span>LEADEX</span></a>
       <nav class="nav" id="nav">
-        <a href="${p}#about" data-i18n="nav_about"></a>
-        <a href="${p}#works" data-i18n="nav_works"></a>
-        <a href="${p}#prices" data-i18n="nav_prices"></a>
-        <a href="${p}#steps" data-i18n="nav_steps"></a>
+        <a ${sec('about')} data-i18n="nav_about"></a>
+        <a ${sec('works')} data-i18n="nav_works"></a>
+        <a ${sec('prices')} data-i18n="nav_prices"></a>
+        <a ${sec('steps')} data-i18n="nav_steps"></a>
         <a class="btn btn-acc nav-call" href="${TEL}" data-call data-i18n="discuss"></a>
       </nav>
       <div class="head-right">
@@ -93,10 +108,12 @@
   function footer() {
     const L = window.LEADEX;
     return `
-    <footer class="wrap footer">
-      <span class="brand">LEADEX</span>
-      <div>${link(L.telegram, 'Telegram')}${link(L.instagram, 'Instagram')}<a href="${TEL}">${esc(L.phone)}</a></div>
-      <span data-i18n="copy"></span>
+    <footer class="footer">
+      <div class="wrap f-row">
+        <div><b data-i18n="foot_h"></b><span data-i18n="foot_p"></span></div>
+        <div><div class="f-links">${link(L.telegram, 'Telegram')}${link(L.instagram, 'Instagram')}<a href="${TEL}">${esc(L.phone)}</a></div><p class="f-copy" data-i18n="copy"></p></div>
+      </div>
+      <span class="giant" aria-hidden="true">LEADE<span>X</span></span>
     </footer>`;
   }
 
@@ -129,7 +146,7 @@
     const label = Q.state === 'done' ? d.q_done_label : d.q_step(Q.step + 1);
     let body = '';
     if (Q.state === 'done') {
-      body = `<div class="done"><div class="ok">${CHECK.replace('stroke-width="2.6"', 'stroke="#0A0A0A" stroke-width="3"').replace('width="20" height="20"', 'width="28" height="28"')}</div>
+      body = `<div class="done"><div class="ok">${CHECK.replace('stroke-width="2.6"', 'stroke="#FFFFFF" stroke-width="3"').replace('width="20" height="20"', 'width="28" height="28"')}</div>
         <h2 id="quiz-title">${esc(d.q_thanks)}</h2><p class="soft" style="margin:0">${esc(d.q_thanks_sub)}</p></div>`;
     } else if (Q.step < 3) {
       const cur = d.quiz[Q.step];
@@ -176,14 +193,25 @@
     if (!Q.contact) { try { Q.contact = sessionStorage.getItem('lx-contact') || ''; } catch (e) {} } // контакт из формы внизу страницы
     modal.hidden = false;
     document.body.style.overflow = 'hidden';
+    if (lenis) lenis.stop();
     dispatchEvent(new Event('lx:quiz-open'));
     renderQuiz(true);
   }
   function closeQuiz() {
     modal.hidden = true;
     document.body.style.overflow = '';
+    if (lenis) lenis.start();
     dispatchEvent(new Event('lx:quiz-close'));
     if (lastFocus) lastFocus.focus();
+  }
+
+  // Отправка заявки в Telegram (общая для квиза и формы внизу главной). Не чаще раза в минуту.
+  const LEAD_URL = 'https://157-90-237-64.sslip.io/lead';
+  const sentRecently = () => { let last = 0; try { last = +localStorage.getItem('lx-sent') || 0; } catch (e) {} return Date.now() - last < 60000; };
+  async function sendLead(payload) {
+    const r = await fetch(LEAD_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    try { localStorage.setItem('lx-sent', String(Date.now())); } catch (e) {}
   }
 
   async function submit(form) {
@@ -193,8 +221,7 @@
     Q.contact = String(fd.get('contact') || '').trim();
     if (fd.get('website')) { Q.state = 'done'; renderQuiz(true); return; } // бот-ловушка
     if (!Q.name || Q.contact.length < 4) { Q.error = d.q_need; renderQuiz(); return; }
-    let last = 0; try { last = +localStorage.getItem('lx-sent') || 0; } catch (e) {}
-    if (Date.now() - last < 60000) { Q.error = d.q_wait; renderQuiz(); return; }
+    if (sentRecently()) { Q.error = d.q_wait; renderQuiz(); return; }
 
     const ru = window.I18N.ru.quiz;
     const payload = {
@@ -204,9 +231,7 @@
     };
     Q.state = 'sending'; Q.error = ''; renderQuiz();
     try {
-      const r = await fetch('https://157-90-237-64.sslip.io/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      try { localStorage.setItem('lx-sent', String(Date.now())); } catch (e) {}
+      await sendLead(payload);
       Q.state = 'done'; Q.name = ''; Q.contact = '';
       renderQuiz(true);
     } catch (e) {
@@ -239,6 +264,24 @@
     if (location.hash === '#quiz') setTimeout(openQuiz, 300);
   }
 
+  // Плавный скролл (Lenis, как на webtik.uz: lerp 0.1). При «уменьшить движение» в системе — обычный скролл.
+  let lenis = null;
+  function smooth() {
+    if (!window.Lenis || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    lenis = new window.Lenis({ lerp: 0.1, smoothWheel: true, allowNestedScroll: true, autoRaf: true });
+    // Ссылки на разделы (#works, #prices…) — плавно; отступ под шапку берётся из scroll-margin-top секций
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href*="#"]');
+      if (!a || e.defaultPrevented || a.hasAttribute('data-quiz') || a.origin !== location.origin || a.pathname !== location.pathname) return;
+      const el = a.hash.length > 1 && document.getElementById(decodeURIComponent(a.hash.slice(1)));
+      if (!el) return;
+      e.preventDefault();
+      lenis.scrollTo(el);
+      history.pushState(null, '', location.pathname + location.search + a.hash);
+    });
+  }
+  const scrollToY = (y) => (lenis ? lenis.scrollTo(y, { immediate: true, force: true }) : scrollTo({ top: y, behavior: 'instant' }));
+
   function init(home) {
     document.body.insertAdjacentHTML('afterbegin', header(home));
     document.body.insertAdjacentHTML('beforeend', footer());
@@ -254,10 +297,11 @@
       else if (e.target.closest('.nav a')) { nav.classList.remove('open'); document.querySelector('.burger').setAttribute('aria-expanded', 'false'); }
     });
     document.addEventListener('keydown', (e) => { const p = e.key === 'Escape' && document.querySelector('.callpop'); if (p) { p.remove(); p._for.focus(); } });
+    smooth();
     initQuiz();
     listeners.push(() => renderQuiz());
     document.documentElement.lang = lang;
   }
 
-  window.LX = { openQuiz, link, TEL, esc, CHECK, TRI, t, lang: () => lang, onLang: (fn) => listeners.push(fn), applyStatic, reveal, init };
+  window.LX = { home: () => homeUrl(lang), openQuiz, sendLead, sentRecently, link, TEL, esc, CHECK, TRI, LOGO, t, lang: () => lang, onLang: (fn) => listeners.push(fn), applyStatic, reveal, init, scrollTo: scrollToY };
 })();

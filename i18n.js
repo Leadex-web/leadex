@@ -557,3 +557,301 @@ Object.assign(window.I18N.en, {
   v_cta_p: 'Answer 4 questions and we’ll send a price in Telegram within a day.',
   v_cta_ph: 'Your Telegram or phone', v_cta_btn: 'Get a price'
 });
+
+// Тексты светлой главной (2026-12): первый экран, «Наши последние проекты», «Что получит бизнес», подвал
+Object.assign(window.I18N.ru, {
+  hero_chip: 'Студия сайтов · Ташкент',
+  v_btn2: 'Наши последние проекты',
+  trust: [['7', '', 'дней — самый быстрый запуск'], ['3', '', 'языка в каждом сайте'], ['24', '/7', 'заявки в Telegram']],
+  works_chip: 'Портфолио', works_title: 'Наши последние проекты', works_hint: 'Нажмите на проект — откроется его история',
+  gains_chip: 'Зачем бизнесу сайт',
+  gains_h: 'Что получит ваш <i>бизнес.</i>',
+  gains_p: 'Сайт — это не визитка в интернете, а сотрудник, который каждый день приводит клиентов.',
+  gains: [['Больше заявок', 'Клиент находит вас в поиске и пишет сразу, без звонков и ожидания.'], ['Работает 24/7', 'Сайт принимает заявки ночью и в выходные, пока вы отдыхаете.'], ['Доверие', 'Цены, работы и отзывы на одной странице. Клиенту проще решиться.'], ['Рост продаж', 'Каталог, корзина и оплата: сайт продаёт вместо менеджера.']],
+  foot_h: 'Обсудим ваш сайт?', foot_p: 'Напишите в Telegram — ответим в течение дня.'
+});
+Object.assign(window.I18N.uz, {
+  hero_chip: 'Saytlar studiyasi · Toshkent',
+  v_btn2: 'So‘nggi loyihalarimiz',
+  trust: [['7', '', 'kun — eng tez ishga tushirish'], ['3', '', 'til har bir saytda'], ['24', '/7', 'arizalar Telegramda']],
+  works_chip: 'Portfolio', works_title: 'So‘nggi loyihalarimiz', works_hint: 'Loyihani bosing — uning tarixi ochiladi',
+  gains_chip: 'Biznesga sayt nima uchun kerak',
+  gains_h: 'Biznesingiz nimaga <i>ega bo‘ladi.</i>',
+  gains_p: 'Sayt — internetdagi vizitka emas, balki har kuni mijoz olib keladigan xodim.',
+  gains: [['Ko‘proq arizalar', 'Mijoz sizni qidiruvda topadi va qo‘ng‘iroqsiz, kutmasdan darhol yozadi.'], ['24/7 ishlaydi', 'Siz dam olayotganingizda sayt kechasi va dam olish kunlari ham ariza qabul qiladi.'], ['Ishonch', 'Narxlar, ishlar va sharhlar bitta sahifada. Mijozga qaror qilish osonroq.'], ['Savdo o‘sishi', 'Katalog, savat va to‘lov: sayt menejer o‘rniga sotadi.']],
+  foot_h: 'Saytingizni muhokama qilamizmi?', foot_p: 'Telegramga yozing — bir kun ichida javob beramiz.'
+});
+Object.assign(window.I18N.en, {
+  hero_chip: 'Web studio · Tashkent',
+  v_btn2: 'Our latest projects',
+  trust: [['7', '', 'days — our fastest launch'], ['3', '', 'languages in every site'], ['24', '/7', 'leads in Telegram']],
+  works_chip: 'Portfolio', works_title: 'Our latest projects', works_hint: 'Tap a project to see its story',
+  gains_chip: 'Why a business needs a website',
+  gains_h: 'What your <i>business</i> gets.',
+  gains_p: 'A website is not a business card online — it is an employee that brings in clients every day.',
+  gains: [['More leads', 'Clients find you in search and message you right away, no calls or waiting.'], ['Works 24/7', 'Your site takes requests at night and on weekends while you rest.'], ['Trust', 'Prices, work and reviews on one page make it easier to decide.'], ['More sales', 'Catalog, cart and payment: the site sells instead of a manager.']],
+  foot_h: 'Let’s talk about your website?', foot_p: 'Message us on Telegram — we reply within a day.'
+});
+
+// Этап 2 (2026-12): «Какие сайты мы делаем», витрина проектов, отрасли, «Почему Leadex»
+Object.assign(window.I18N.ru, {
+  types_chip: 'Что мы делаем', types_h: 'Какие сайты мы <i>делаем.</i>', types_p: 'Выберите тип сайта — покажем, как он работает.', types_btn: 'Узнать цену',
+  types: [
+    ['Лендинг / сайт-визитка', 'от 399 $ · 7 дней', 'Одна страница, которая быстро объясняет, чем вы занимаетесь, и собирает заявки.', ['5–7 блоков на одной странице', 'Заявки сразу в Telegram', 'Карта и кнопки мессенджеров']],
+    ['Сайт компании с каталогом', 'от 749 $ · 14 дней', 'Несколько страниц: услуги или товары с фильтрами, цены, команда и контакты.', ['До 10 страниц', 'Каталог с фильтрами и кнопкой «Заказать»', 'Сайт в поиске Google и Яндекс']],
+    ['Интернет-магазин', 'от 1299 $ · 30 дней', 'Корзина, оформление заказа и онлайн-оплата: сайт продаёт без менеджера.', ['Корзина и личный кабинет', 'Оплата Click, Payme, Uzum', 'Индивидуальный дизайн']],
+    ['Telegram-бот (мини-приложение)', '299 $', 'Каталог и запись прямо в Telegram: клиенту ничего не нужно устанавливать.', ['Заявки и запись 24/7', 'Каталог и рассылки', 'Работает вместе с сайтом']]
+  ],
+  dm: { url: ['vash-sayt.uz', 'vash-sayt.uz/katalog', 'vash-magazin.uz', 't.me/vash_bot'], order: 'Записаться', sent: 'Новая заявка в Telegram', all: 'Все', f1: 'Новинки', f2: 'Хиты', buy: 'Заказать', cart: 'В корзину', sum: 'сум', total: 'Итого', pay: 'Оплата', paid: 'Оплачено', bot: 'Ваш бот', bot1: 'Здравствуйте! Чем помочь?', cat: 'Каталог', bot2: 'Записаться', bot3: 'Выберите время', bot4: 'Вы записаны на 15:00' },
+  sc_case: 'Смотреть кейс', works_hint: 'Выберите проект — покажем его на компьютере и телефоне.',
+  ind_chip: 'Отрасли', ind_h: 'Сайты для любой <i>отрасли.</i>', ind_p: 'Знаем, что важно клиентам в каждой нише. Отмеченные плитки ведут на наши работы.', ind_case: 'Кейс',
+  ind: ['Салоны красоты', 'Стоматологии', 'Клиники', 'Учебные центры', 'Магазины', 'Кафе и рестораны', 'Отели и туризм', 'Автосервисы', 'Строительство и ремонт', 'Недвижимость', 'Услуги для бизнеса', 'Производство'],
+  ab_h: 'Почему Leadex.',
+  ab: [['Цена не вырастет.', 'Стоимость фиксируем в договоре до начала работы.'], ['Запуск от 7 дней.', 'Срок прописан в тарифе, этапы понятны заранее.'], ['Заявки сразу в Telegram.', 'И копия каждой заявки в Google Таблице.'], ['Три языка без доплаты.', 'Русский, узбекский и английский в каждом сайте.'], ['Домен — ваш.', 'Покупаете его сами и остаётесь владельцем, мы всё настроим.'], ['Гарантия и поддержка.', '30 дней гарантии, дальше — поддержка по желанию.']]
+});
+Object.assign(window.I18N.uz, {
+  types_chip: 'Nima qilamiz', types_h: 'Qanday saytlar <i>qilamiz.</i>', types_p: 'Sayt turini tanlang — qanday ishlashini ko‘rsatamiz.', types_btn: 'Narxni bilish',
+  types: [
+    ['Lending / sayt-vizitka', '399 $ dan · 7 kun', 'Nima bilan shug‘ullanishingizni tez tushuntiradigan va arizalar yig‘adigan bitta sahifa.', ['Bir sahifada 5–7 blok', 'Arizalar darhol Telegramga', 'Xarita va messenjer tugmalari']],
+    ['Katalogli kompaniya sayti', '749 $ dan · 14 kun', 'Bir nechta sahifa: filtrli xizmatlar yoki tovarlar, narxlar, jamoa va kontaktlar.', ['10 sahifagacha', 'Filtrli va «Buyurtma» tugmali katalog', 'Sayt Google va Yandex qidiruvida']],
+    ['Internet-do‘kon', '1299 $ dan · 30 kun', 'Savat, buyurtma rasmiylashtirish va onlayn to‘lov: sayt menejersiz sotadi.', ['Savat va shaxsiy kabinet', 'Click, Payme, Uzum orqali to‘lov', 'Individual dizayn']],
+    ['Telegram-bot (mini-ilova)', '299 $', 'Katalog va yozilish to‘g‘ridan-to‘g‘ri Telegramda: mijoz hech narsa o‘rnatmaydi.', ['Arizalar va yozilish 24/7', 'Katalog va xabar yuborish', 'Sayt bilan birga ishlaydi']]
+  ],
+  dm: { url: ['sizning-sayt.uz', 'sizning-sayt.uz/katalog', 'sizning-dokon.uz', 't.me/sizning_bot'], order: 'Yozilish', sent: 'Telegramga yangi ariza', all: 'Hammasi', f1: 'Yangilar', f2: 'Xitlar', buy: 'Buyurtma', cart: 'Savatga', sum: 'so‘m', total: 'Jami', pay: 'To‘lov', paid: 'To‘landi', bot: 'Sizning botingiz', bot1: 'Assalomu alaykum! Qanday yordam beray?', cat: 'Katalog', bot2: 'Yozilish', bot3: 'Vaqtni tanlang', bot4: 'Siz 15:00 ga yozildingiz' },
+  sc_case: 'Keysni ko‘rish', works_hint: 'Loyihani tanlang — uni kompyuter va telefonda ko‘rsatamiz.',
+  ind_chip: 'Sohalar', ind_h: 'Har qanday <i>soha</i> uchun saytlar.', ind_p: 'Har bir sohada mijozlar uchun nima muhimligini bilamiz. Belgilangan plitkalar ishlarimizga olib boradi.', ind_case: 'Keys',
+  ind: ['Go‘zallik salonlari', 'Stomatologiyalar', 'Klinikalar', 'O‘quv markazlari', 'Do‘konlar', 'Kafe va restoranlar', 'Mehmonxona va turizm', 'Avtoservislar', 'Qurilish va ta’mir', 'Ko‘chmas mulk', 'Biznes uchun xizmatlar', 'Ishlab chiqarish'],
+  ab_h: 'Nega Leadex.',
+  ab: [['Narx oshmaydi.', 'Narxni ish boshlanishidan oldin shartnomada qotiramiz.'], ['7 kundan ishga tushirish.', 'Muddat tarifda yozilgan, bosqichlar oldindan aniq.'], ['Arizalar darhol Telegramda.', 'Har bir arizaning nusxasi Google Jadvalda.'], ['Uchta til qo‘shimcha to‘lovsiz.', 'Har bir saytda rus, o‘zbek va ingliz tillari.'], ['Domen — sizniki.', 'Uni o‘zingiz sotib olasiz va egasi bo‘lib qolasiz, hammasini sozlab beramiz.'], ['Kafolat va qo‘llab-quvvatlash.', '30 kun kafolat, keyin — xohishingizga ko‘ra qo‘llab-quvvatlash.']]
+});
+Object.assign(window.I18N.en, {
+  types_chip: 'What we build', types_h: 'The websites we <i>build.</i>', types_p: 'Pick a type and we’ll show you how it works.', types_btn: 'Get a price',
+  types: [
+    ['Landing page / business card site', 'from $399 · 7 days', 'One page that quickly explains what you do and collects leads.', ['5–7 sections on one page', 'Leads go straight to Telegram', 'Map and messenger buttons']],
+    ['Company site with a catalog', 'from $749 · 14 days', 'Several pages: services or products with filters, prices, team and contacts.', ['Up to 10 pages', 'Catalog with filters and an “Order” button', 'Your site in Google and Yandex search']],
+    ['Online store', 'from $1299 · 30 days', 'Cart, checkout and online payment: the site sells without a manager.', ['Cart and customer account', 'Click, Payme, Uzum payments', 'Custom design']],
+    ['Telegram bot (mini app)', '$299', 'Catalog and booking right inside Telegram: customers install nothing.', ['Leads and booking 24/7', 'Catalog and broadcasts', 'Works together with your site']]
+  ],
+  dm: { url: ['your-site.uz', 'your-site.uz/catalog', 'your-store.uz', 't.me/your_bot'], order: 'Book now', sent: 'New lead in Telegram', all: 'All', f1: 'New', f2: 'Hits', buy: 'Order', cart: 'Add to cart', sum: 'UZS', total: 'Total', pay: 'Payment', paid: 'Paid', bot: 'Your bot', bot1: 'Hello! How can we help?', cat: 'Catalog', bot2: 'Book', bot3: 'Choose a time', bot4: 'You’re booked for 15:00' },
+  sc_case: 'View the case', works_hint: 'Pick a project to see it on a computer and a phone.',
+  ind_chip: 'Industries', ind_h: 'Websites for any <i>industry.</i>', ind_p: 'We know what matters to customers in each niche. Marked tiles lead to our work.', ind_case: 'Case',
+  ind: ['Beauty salons', 'Dental clinics', 'Clinics', 'Learning centers', 'Shops', 'Cafés and restaurants', 'Hotels and travel', 'Car services', 'Construction and repair', 'Real estate', 'Business services', 'Manufacturing'],
+  ab_h: 'Why Leadex.',
+  ab: [['The price won’t grow.', 'We fix the cost in the contract before work starts.'], ['Launch from 7 days.', 'The timeline is set in your plan, every stage is clear upfront.'], ['Leads straight to Telegram.', 'Plus a copy of every lead in Google Sheets.'], ['Three languages, no extra fee.', 'Russian, Uzbek and English on every site.'], ['The domain is yours.', 'You buy it and stay its owner; we set everything up.'], ['Guarantee and support.', '30-day guarantee, then support if you want it.']]
+});
+
+// Этапы разработки (2026-12): номер, этап, что делаем, что вы получаете
+Object.assign(window.I18N.ru, {
+  steps_title: 'Этапы <i>разработки.</i>',
+  steps_p: 'Шесть шагов от заявки до запуска. На каждом понятно, что мы делаем и что вы получаете.',
+  steps_get: 'Вы получаете', steps_prev: 'Предыдущий этап', steps_next: 'Следующий этап', steps_cta: 'Первый шаг бесплатный: подберём тариф и посчитаем ваш сайт.', steps_btn: 'Обсудить проект',
+  steps: [
+    ['Заявка и знакомство', 'Рассказываете о бизнесе в Telegram или по телефону. Разбираемся, что нужно, и подбираем тариф.', 'Цену и срок до начала работы'],
+    ['Бриф', 'Вместе заполняем анкету: какие блоки, тексты, фото и языки нужны на сайте.', 'План сайта и список материалов'],
+    ['Договор и оплата', '100% сразу со скидкой 5% или 50 / 50. Срок считаем с дня оплаты и получения материалов.', 'Договор с фиксированной ценой и сроком'],
+    ['Дизайн и разработка', 'Делаем сайт в срок тарифа — 7, 14 или 30 дней. Три языка и удобство на телефоне с первого дня.', 'Готовый сайт на показ'],
+    ['Правки', 'Дорабатываем по вашим замечаниям: от 5 правок в Silver до правок без ограничений в Platinum и VIP.', 'Сайт, который вас устраивает'],
+    ['Запуск', 'Подключаем домен, заявки в Telegram и Google Таблицу, присылаем видео-инструкцию по управлению сайтом.', 'Работающий сайт и 30 дней гарантии']
+  ]
+});
+Object.assign(window.I18N.uz, {
+  steps_title: 'Ishlab chiqish <i>bosqichlari.</i>',
+  steps_p: 'Arizadan ishga tushirishgacha olti qadam. Har birida nima qilishimiz va nima olishingiz aniq.',
+  steps_get: 'Siz olasiz', steps_prev: 'Oldingi bosqich', steps_next: 'Keyingi bosqich', steps_cta: 'Birinchi qadam bepul: tarifni tanlab, saytingizni hisoblab beramiz.', steps_btn: 'Loyihani muhokama qilish',
+  steps: [
+    ['Ariza va tanishuv', 'Biznesingiz haqida Telegramda yoki telefonda aytib berasiz. Nima kerakligini aniqlab, tarif tanlaymiz.', 'Ish boshlanishidan oldin narx va muddat'],
+    ['Brif', 'Birgalikda anketa to‘ldiramiz: saytga qanday bloklar, matnlar, rasmlar va tillar kerak.', 'Sayt rejasi va materiallar ro‘yxati'],
+    ['Shartnoma va to‘lov', 'Birdaniga 100% 5% chegirma bilan yoki 50 / 50. Muddat to‘lov va materiallar olingan kundan hisoblanadi.', 'Qat’iy narx va muddatli shartnoma'],
+    ['Dizayn va ishlab chiqish', 'Saytni tarif muddatida qilamiz — 7, 14 yoki 30 kun. Birinchi kundan uchta til va telefonda qulaylik.', 'Ko‘rsatishga tayyor sayt'],
+    ['Tuzatishlar', 'Izohlaringiz bo‘yicha qayta ishlaymiz: Silverda 5 ta tuzatishdan Platinum va VIPda cheksiz tuzatishgacha.', 'Sizga ma’qul bo‘lgan sayt'],
+    ['Ishga tushirish', 'Domenni ulaymiz, arizalarni Telegram va Google Jadvalga yo‘naltiramiz, saytni boshqarish bo‘yicha video-qo‘llanma yuboramiz.', 'Ishlayotgan sayt va 30 kun kafolat']
+  ]
+});
+Object.assign(window.I18N.en, {
+  steps_title: 'Development <i>stages.</i>',
+  steps_p: 'Six steps from request to launch. At each one it’s clear what we do and what you get.',
+  steps_get: 'You get', steps_prev: 'Previous stage', steps_next: 'Next stage', steps_cta: 'The first step is free: we’ll pick a plan and price your site.', steps_btn: 'Discuss a project',
+  steps: [
+    ['Request and intro', 'You tell us about your business in Telegram or by phone. We work out what you need and pick a plan.', 'A price and timeline before work starts'],
+    ['Brief', 'We fill in a questionnaire together: which sections, texts, photos and languages the site needs.', 'A site plan and a list of materials'],
+    ['Contract and payment', '100% upfront with 5% off, or 50 / 50. The timeline starts once we have payment and materials.', 'A contract with a fixed price and timeline'],
+    ['Design and development', 'We build the site within your plan’s timeline — 7, 14 or 30 days. Three languages and mobile-friendly from day one.', 'A finished site to review'],
+    ['Revisions', 'We refine it based on your feedback: from 5 revisions in Silver to unlimited in Platinum and VIP.', 'A site you’re happy with'],
+    ['Launch', 'We connect the domain, leads to Telegram and Google Sheets, and send a video guide to managing the site.', 'A live site and a 30-day guarantee']
+  ]
+});
+
+// Форма «Оставить заявку» внизу главной (2026-12)
+Object.assign(window.I18N.ru, {
+  fm_h: 'Оставьте заявку — пришлём расчёт и примеры работ в течение дня',
+  fm_need: 'Вам необходимо', fm_opts: ['Разработать сайт', 'Интернет-магазин', 'Telegram-бот', 'Доработать мой сайт', 'Другое'],
+  fm_biz: 'Чем вы занимаетесь? (можно ссылку на сайт или Instagram)', fm_biz_ph: 'Например: мебель на заказ',
+  fm_name: 'Ваше имя', fm_name_ph: 'Например, Азиз', fm_phone: 'Ваш телефон', fm_phone_ph: '+998 __ ___ __ __',
+  fm_ok: 'Нажимая «Получить предложение», я даю согласие на обработку моих персональных данных',
+  fm_btn: 'Получить предложение', fm_note: 'Заявка вас ни к чему не обязывает',
+  fm_need_in: 'Напишите имя и телефон', fm_need_ok: 'Отметьте согласие на обработку данных',
+  fm_done: 'Заявка отправлена!', fm_done_p: 'Свяжемся с вами в течение дня.', fm_again: 'Отправить ещё одну'
+});
+Object.assign(window.I18N.uz, {
+  fm_h: 'Ariza qoldiring — bir kun ichida hisob-kitob va ish namunalarini yuboramiz',
+  fm_need: 'Sizga kerak', fm_opts: ['Sayt yaratish', 'Internet-do‘kon', 'Telegram-bot', 'Saytimni yaxshilash', 'Boshqa'],
+  fm_biz: 'Nima bilan shug‘ullanasiz? (sayt yoki Instagram havolasi ham mumkin)', fm_biz_ph: 'Masalan: buyurtma asosida mebel',
+  fm_name: 'Ismingiz', fm_name_ph: 'Masalan, Aziz', fm_phone: 'Telefoningiz', fm_phone_ph: '+998 __ ___ __ __',
+  fm_ok: '«Taklif olish» tugmasini bosib, shaxsiy ma’lumotlarimni qayta ishlashga roziligimni beraman',
+  fm_btn: 'Taklif olish', fm_note: 'Ariza sizni hech narsaga majburlamaydi',
+  fm_need_in: 'Ism va telefonni yozing', fm_need_ok: 'Ma’lumotlarni qayta ishlashga rozilikni belgilang',
+  fm_done: 'Ariza yuborildi!', fm_done_p: 'Bir kun ichida siz bilan bog‘lanamiz.', fm_again: 'Yana bitta yuborish'
+});
+Object.assign(window.I18N.en, {
+  fm_h: 'Leave a request and we’ll send a quote and examples of our work within a day',
+  fm_need: 'You need', fm_opts: ['A new website', 'An online store', 'A Telegram bot', 'Improve my website', 'Something else'],
+  fm_biz: 'What does your business do? (a website or Instagram link is fine)', fm_biz_ph: 'For example: custom furniture',
+  fm_name: 'Your name', fm_name_ph: 'For example, Aziz', fm_phone: 'Your phone', fm_phone_ph: '+998 __ ___ __ __',
+  fm_ok: 'By clicking “Get an offer” I agree to the processing of my personal data',
+  fm_btn: 'Get an offer', fm_note: 'The request doesn’t commit you to anything',
+  fm_need_in: 'Enter your name and phone', fm_need_ok: 'Tick the consent to data processing',
+  fm_done: 'Request sent!', fm_done_p: 'We’ll get in touch within a day.', fm_again: 'Send another one'
+});
+
+/* Блок заявки: заголовок, контакты, варианты услуги */
+Object.assign(window.I18N.ru, {
+  cs_h: 'Нужен сайт, который <i>приводит клиентов?</i>',
+  cs_p: 'Оставьте заявку — пришлём расчёт и примеры работ в течение дня. Или напишите нам напрямую, как вам удобнее.',
+  cs_write: 'Написать', cs_phone: 'Телефон', fm_need: 'Что нужно сделать',
+  fm_opts: ['Лендинг / визитка', 'Сайт компании', 'Интернет-магазин', 'Telegram-бот', 'Доработать сайт', 'Другое']
+});
+Object.assign(window.I18N.uz, {
+  cs_h: 'Mijoz olib keladigan <i>sayt kerakmi?</i>',
+  cs_p: 'Ariza qoldiring — bir kun ichida hisob-kitob va ish namunalarini yuboramiz. Yoki o‘zingizga qulay usulda to‘g‘ridan-to‘g‘ri yozing.',
+  cs_write: 'Yozish', cs_phone: 'Telefon', fm_need: 'Nima qilish kerak',
+  fm_opts: ['Landing / vizitka', 'Kompaniya sayti', 'Internet-do‘kon', 'Telegram-bot', 'Saytni yaxshilash', 'Boshqa']
+});
+Object.assign(window.I18N.en, {
+  cs_h: 'Need a website that <i>brings clients?</i>',
+  cs_p: 'Leave a request and we’ll send a quote and examples of our work within a day. Or message us directly, whichever suits you.',
+  cs_write: 'Message us', cs_phone: 'Phone', fm_need: 'What do you need',
+  fm_opts: ['Landing / business card', 'Company website', 'Online store', 'Telegram bot', 'Improve my website', 'Something else']
+});
+
+/* Последние проекты */
+Object.assign(window.I18N.ru, { works_hint: 'Сайты, которые мы запустили недавно. Откройте кейс — расскажем, что сделали и что это дало.' });
+Object.assign(window.I18N.uz, { works_hint: 'Yaqinda ishga tushirgan saytlarimiz. Keysni oching — nima qilganimiz va qanday natija berganini aytib beramiz.' });
+Object.assign(window.I18N.en, { works_hint: 'Websites we launched recently. Open a case to see what we did and what it changed.' });
+
+/* SEO: заголовок и описание в поиске Google/Яндекс и в превью ссылки */
+Object.assign(window.I18N.ru, {
+  title: 'Создание сайтов в Ташкенте от 399 $ — студия Leadex',
+  descr: 'Сайты под ключ для бизнеса в Ташкенте: лендинг от 399 $ за 7 дней, сайт компании, интернет-магазин с Click и Payme, Telegram-бот. RU, UZ, EN, заявки в Telegram.'
+});
+Object.assign(window.I18N.uz, {
+  title: 'Toshkentda sayt yaratish 399 $ dan — Leadex studiyasi',
+  descr: 'Toshkentda biznes uchun saytlar: 7 kunda 399 $ dan landing, kompaniya sayti, Click va Payme bilan internet-do‘kon, Telegram-bot. RU, UZ, EN, arizalar Telegramda.'
+});
+Object.assign(window.I18N.en, {
+  title: 'Website development in Tashkent from $399 — Leadex studio',
+  descr: 'Turnkey websites for businesses in Tashkent: a landing page from $399 in 7 days, company sites, online stores with Click and Payme, Telegram bots. RU, UZ, EN, leads in Telegram.'
+});
+
+/* Конструктор сайта (builder.html) */
+Object.assign(window.I18N.ru, {
+  bd_title: 'Конструктор сайта — соберите сайт и узнайте цену | Leadex',
+  bd_descr: 'Выберите тип сайта, блоки, стиль и интеграции — сразу увидите, как будет выглядеть сайт и сколько он стоит. Студия Leadex, Ташкент.',
+  bd_chip: 'Конструктор сайта', bd_h: 'Соберите свой <i>сайт.</i>',
+  bd_p: 'Выберите тип, блоки, стиль и нужные функции — в превью сразу видно, как будет выглядеть сайт и сколько он стоит.',
+  bd_cta: 'Собрать свой сайт', bd_parts_link: 'Собрать в конструкторе →',
+  bd_steps: ['Тип сайта', 'Блоки', 'Стиль', 'Функции', 'Заявка'],
+  bd_types: [
+    ['Лендинг / визитка', 'Одна страница: кто вы, что предлагаете, кнопка заявки.', '7 дней'],
+    ['Сайт компании', 'Несколько страниц: услуги, каталог с фильтрами, команда, вопросы.', '14 дней'],
+    ['Интернет-магазин', 'Каталог, корзина, оплата картой и личный кабинет.', '30 дней']
+  ],
+  bd_blocks: { hero: 'Первый экран', about: 'О компании', services: 'Услуги и цены', catalog: 'Каталог товаров', gallery: 'Галерея работ', reviews: 'Отзывы', team: 'Команда', promo: 'Акции', faq: 'Вопросы и ответы', contacts: 'Контакты и карта' },
+  bd_always: 'всегда', bd_land_max: 'В лендинге до 7 блоков. Нужно больше — выберите «Сайт компании».', bd_cat_need: 'в сайте компании и магазине',
+  bd_color: 'Фирменный цвет', bd_colors: ['Красный', 'Синий', 'Зелёный', 'Фиолетовый', 'Оранжевый', 'Чёрный'],
+  bd_theme: 'Фон', bd_themes: ['Светлый', 'Тёмный'], bd_font: 'Шрифт', bd_fonts: ['Строгий', 'Мягкий', 'Элегантный'],
+  bd_groups: ['Продажи и оплата', 'Клиенты и доверие', 'Автоматизация'],
+  bd_pay: 'Онлайн-оплата', bd_pay_sub: 'Первая система — 79 $, каждая следующая — 19 $',
+  bd_x: {
+    cart: ['Корзина', 'Покупатель собирает заказ из нескольких товаров'], cabinet: ['Личный кабинет покупателя', 'История заказов и повтор в один клик'],
+    calc: ['Калькулятор стоимости', 'Клиент сам считает цену — до 5 параметров'], gmaps: ['Отзывы с Google и Яндекс', 'Подтягиваются на сайт автоматически'],
+    maps: ['Карточка на картах', 'Google, Яндекс и 2GIS — все три'], insta: ['Лента Instagram', 'Свежие посты прямо на сайте'],
+    bot: ['Telegram-бот (мини-приложение)', 'Заявки 24/7, каталог, рассылки'], ai: ['ИИ-консультант', 'Отвечает клиентам как менеджер; оплата ИИ — отдельно'],
+    crm: ['CRM: amoCRM или Bitrix24', 'Заявки с сайта сразу в CRM'], sms: ['SMS-уведомления', 'Клиенту приходит SMS о заказе'], onec: ['1С / МойСклад', 'Товары, цены и остатки обновляются сами']
+  },
+  bd_inc: 'входит', bd_from: 'от ',
+  bd_total: 'Примерная стоимость', bd_days: (n) => `Срок — ${n} дней`, bd_disc: (x) => `Сразу 100% — скидка 5%: ${x} $`,
+  bd_better: (plan, price, save) => `В тарифе ${plan} всё это выйдет ${price} $ — дешевле на ${save} $`, bd_switch: (plan) => `Перейти на ${plan}`,
+  bd_vip: 'В тарифе VIP за 3199 $ всё это уже есть — плюс гарантия заявок и 3 месяца правок.',
+  bd_note: 'Цена ориентировочная: точную назовём после короткого брифа. Бесплатно в любом варианте — онлайн-чат, заявки в Google Таблицу, третий язык и помощь с доменом.',
+  bd_under: 'Работает в фоне:', bd_prev: '← Назад', bd_next: 'Далее →', bd_desk: 'Компьютер', bd_phone: 'Телефон',
+  bd_send_h: 'Почти готово', bd_send_p: 'Оставьте контакты — пришлём точный расчёт и похожие работы в течение дня.',
+  bd_mk: { brand: 'Ваш бренд', hero: 'Ваш бизнес — онлайн', sub: 'Коротко о том, чем вы помогаете клиентам', btn: 'Оставить заявку', more: 'Подробнее', order: 'Заказать', cart: 'В корзину', send: 'Отправить', promo: '−20% на первый заказ', site: 'vashsayt.uz', calc: 'Рассчитать', insta: 'Мы в Instagram' }
+});
+Object.assign(window.I18N.uz, {
+  bd_title: 'Sayt konstruktori — saytni yig‘ing va narxini biling | Leadex',
+  bd_descr: 'Sayt turi, bloklar, uslub va integratsiyalarni tanlang — sayt qanday ko‘rinishi va qancha turishini darhol ko‘rasiz. Leadex studiyasi, Toshkent.',
+  bd_chip: 'Sayt konstruktori', bd_h: 'O‘z <i>saytingizni yig‘ing.</i>',
+  bd_p: 'Tur, bloklar, uslub va kerakli funksiyalarni tanlang — prevyuda sayt qanday ko‘rinishi va qancha turishi darhol ko‘rinadi.',
+  bd_cta: 'O‘z saytingizni yig‘ing', bd_parts_link: 'Konstruktorda yig‘ish →',
+  bd_steps: ['Sayt turi', 'Bloklar', 'Uslub', 'Funksiyalar', 'Ariza'],
+  bd_types: [
+    ['Landing / vizitka', 'Bitta sahifa: kimsiz, nima taklif qilasiz, ariza tugmasi.', '7 kun'],
+    ['Kompaniya sayti', 'Bir nechta sahifa: xizmatlar, filtrli katalog, jamoa, savollar.', '14 kun'],
+    ['Internet-do‘kon', 'Katalog, savat, karta orqali to‘lov va shaxsiy kabinet.', '30 kun']
+  ],
+  bd_blocks: { hero: 'Birinchi ekran', about: 'Kompaniya haqida', services: 'Xizmatlar va narxlar', catalog: 'Mahsulotlar katalogi', gallery: 'Ishlar galereyasi', reviews: 'Sharhlar', team: 'Jamoa', promo: 'Aksiyalar', faq: 'Savol-javoblar', contacts: 'Kontaktlar va xarita' },
+  bd_always: 'doim', bd_land_max: 'Landingda 7 tagacha blok. Ko‘proq kerak bo‘lsa — «Kompaniya sayti»ni tanlang.', bd_cat_need: 'kompaniya sayti va do‘konda',
+  bd_color: 'Brend rangi', bd_colors: ['Qizil', 'Ko‘k', 'Yashil', 'Binafsha', 'To‘q sariq', 'Qora'],
+  bd_theme: 'Fon', bd_themes: ['Yorug‘', 'To‘q'], bd_font: 'Shrift', bd_fonts: ['Qat’iy', 'Yumshoq', 'Nafis'],
+  bd_groups: ['Savdo va to‘lov', 'Mijozlar va ishonch', 'Avtomatlashtirish'],
+  bd_pay: 'Onlayn to‘lov', bd_pay_sub: 'Birinchi tizim — 79 $, har bir keyingisi — 19 $',
+  bd_x: {
+    cart: ['Savat', 'Xaridor bir nechta mahsulotdan buyurtma yig‘adi'], cabinet: ['Xaridor shaxsiy kabineti', 'Buyurtmalar tarixi va bir bosishda takrorlash'],
+    calc: ['Narx kalkulyatori', 'Mijoz narxni o‘zi hisoblaydi — 5 tagacha parametr'], gmaps: ['Google va Yandex sharhlari', 'Saytga avtomatik chiqadi'],
+    maps: ['Xaritalarda kartochka', 'Google, Yandex va 2GIS — uchalasi'], insta: ['Instagram lentasi', 'Yangi postlar to‘g‘ridan-to‘g‘ri saytda'],
+    bot: ['Telegram-bot (mini-ilova)', 'Arizalar 24/7, katalog, xabarnomalar'], ai: ['SI-maslahatchi', 'Mijozlarga menejer kabi javob beradi; SI to‘lovi alohida'],
+    crm: ['CRM: amoCRM yoki Bitrix24', 'Saytdan arizalar darhol CRMga'], sms: ['SMS-xabarnomalar', 'Mijozga buyurtma haqida SMS keladi'], onec: ['1C / MoySklad', 'Mahsulotlar, narxlar va qoldiqlar o‘zi yangilanadi']
+  },
+  bd_inc: 'kiradi', bd_from: '',
+  bd_total: 'Taxminiy narx', bd_days: (n) => `Muddat — ${n} kun`, bd_disc: (x) => `Darhol 100% — 5% chegirma: ${x} $`,
+  bd_better: (plan, price, save) => `${plan} tarifida bularning hammasi ${price} $ — ${save} $ arzonroq`, bd_switch: (plan) => `${plan}ga o‘tish`,
+  bd_vip: '3199 $ lik VIP tarifida bularning hammasi bor — ustiga arizalar kafolati va 3 oy tuzatishlar.',
+  bd_note: 'Narx taxminiy: aniq narxni qisqa brifdan keyin aytamiz. Har qanday variantda bepul — onlayn-chat, arizalar Google Jadvalga, uchinchi til va domen bo‘yicha yordam.',
+  bd_under: 'Fonda ishlaydi:', bd_prev: '← Orqaga', bd_next: 'Keyingi →', bd_desk: 'Kompyuter', bd_phone: 'Telefon',
+  bd_send_h: 'Deyarli tayyor', bd_send_p: 'Kontaktlaringizni qoldiring — bir kun ichida aniq hisob-kitob va o‘xshash ishlarni yuboramiz.',
+  bd_mk: { brand: 'Sizning brend', hero: 'Biznesingiz — onlayn', sub: 'Mijozlarga qanday yordam berishingiz haqida qisqacha', btn: 'Ariza qoldirish', more: 'Batafsil', order: 'Buyurtma', cart: 'Savatga', send: 'Yuborish', promo: 'Birinchi buyurtmaga −20%', site: 'saytingiz.uz', calc: 'Hisoblash', insta: 'Biz Instagramda' }
+});
+Object.assign(window.I18N.en, {
+  bd_title: 'Website builder — put your site together and see the price | Leadex',
+  bd_descr: 'Pick a site type, sections, style and integrations — see right away what your website will look like and what it costs. Leadex studio, Tashkent.',
+  bd_chip: 'Website builder', bd_h: 'Build your <i>website.</i>',
+  bd_p: 'Pick the type, sections, style and features you need — the preview shows right away what your site will look like and what it costs.',
+  bd_cta: 'Build your website', bd_parts_link: 'Put it together in the builder →',
+  bd_steps: ['Site type', 'Sections', 'Style', 'Features', 'Request'],
+  bd_types: [
+    ['Landing / business card', 'One page: who you are, what you offer, a request button.', '7 days'],
+    ['Company website', 'Several pages: services, a catalog with filters, team, FAQ.', '14 days'],
+    ['Online store', 'Catalog, cart, card payments and a customer account.', '30 days']
+  ],
+  bd_blocks: { hero: 'Hero screen', about: 'About us', services: 'Services and prices', catalog: 'Product catalog', gallery: 'Work gallery', reviews: 'Reviews', team: 'Team', promo: 'Offers', faq: 'FAQ', contacts: 'Contacts and map' },
+  bd_always: 'always', bd_land_max: 'A landing page has up to 7 sections. Need more? Choose “Company website”.', bd_cat_need: 'in company sites and stores',
+  bd_color: 'Brand color', bd_colors: ['Red', 'Blue', 'Green', 'Violet', 'Orange', 'Black'],
+  bd_theme: 'Background', bd_themes: ['Light', 'Dark'], bd_font: 'Font', bd_fonts: ['Strict', 'Soft', 'Elegant'],
+  bd_groups: ['Sales and payments', 'Clients and trust', 'Automation'],
+  bd_pay: 'Online payments', bd_pay_sub: 'First system — $79, each next one — $19',
+  bd_x: {
+    cart: ['Cart', 'Customers order several products at once'], cabinet: ['Customer account', 'Order history and one-click reorder'],
+    calc: ['Price calculator', 'Clients work out the price themselves — up to 5 options'], gmaps: ['Google and Yandex reviews', 'Pulled onto the site automatically'],
+    maps: ['Map listings', 'Google, Yandex and 2GIS — all three'], insta: ['Instagram feed', 'Fresh posts right on the site'],
+    bot: ['Telegram bot (mini app)', 'Requests 24/7, catalog, broadcasts'], ai: ['AI consultant', 'Answers clients like a manager; AI usage billed separately'],
+    crm: ['CRM: amoCRM or Bitrix24', 'Website requests go straight to the CRM'], sms: ['SMS notifications', 'Customers get an SMS about their order'], onec: ['1C / MoySklad', 'Products, prices and stock update by themselves']
+  },
+  bd_inc: 'included', bd_from: 'from ',
+  bd_total: 'Estimated price', bd_days: (n) => `Timeline — ${n} days`, bd_disc: (x) => `Pay 100% upfront — 5% off: $${x}`,
+  bd_better: (plan, price, save) => `With the ${plan} plan all of this costs $${price} — $${save} less`, bd_switch: (plan) => `Switch to ${plan}`,
+  bd_vip: 'The VIP plan for $3199 already includes all of this — plus a leads guarantee and 3 months of revisions.',
+  bd_note: 'This is an estimate: we’ll give the exact price after a short brief. Free with any option — online chat, requests to Google Sheets, a third language and help with the domain.',
+  bd_under: 'Works in the background:', bd_prev: '← Back', bd_next: 'Next →', bd_desk: 'Desktop', bd_phone: 'Phone',
+  bd_send_h: 'Almost done', bd_send_p: 'Leave your contacts and we’ll send an exact quote and similar projects within a day.',
+  bd_mk: { brand: 'Your brand', hero: 'Your business, online', sub: 'A short line on how you help your clients', btn: 'Leave a request', more: 'Learn more', order: 'Order', cart: 'Add to cart', send: 'Send', promo: '−20% on your first order', site: 'yoursite.uz', calc: 'Calculate', insta: 'Follow us on Instagram' }
+});
