@@ -179,12 +179,14 @@
     if (!Q.contact) { try { Q.contact = sessionStorage.getItem('lx-contact') || ''; } catch (e) {} } // контакт из формы внизу страницы
     modal.hidden = false;
     document.body.style.overflow = 'hidden';
+    if (lenis) lenis.stop();
     dispatchEvent(new Event('lx:quiz-open'));
     renderQuiz(true);
   }
   function closeQuiz() {
     modal.hidden = true;
     document.body.style.overflow = '';
+    if (lenis) lenis.start();
     dispatchEvent(new Event('lx:quiz-close'));
     if (lastFocus) lastFocus.focus();
   }
@@ -248,7 +250,23 @@
     if (location.hash === '#quiz') setTimeout(openQuiz, 300);
   }
 
-  const scrollToY = (y) => scrollTo({ top: y, behavior: 'instant' });
+  // Плавный скролл (Lenis, как на webtik.uz: lerp 0.1). При «уменьшить движение» в системе — обычный скролл.
+  let lenis = null;
+  function smooth() {
+    if (!window.Lenis || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    lenis = new window.Lenis({ lerp: 0.1, smoothWheel: true, allowNestedScroll: true, autoRaf: true });
+    // Ссылки на разделы (#works, #prices…) — плавно; отступ под шапку берётся из scroll-margin-top секций
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href*="#"]');
+      if (!a || e.defaultPrevented || a.hasAttribute('data-quiz') || a.origin !== location.origin || a.pathname !== location.pathname) return;
+      const el = a.hash.length > 1 && document.getElementById(decodeURIComponent(a.hash.slice(1)));
+      if (!el) return;
+      e.preventDefault();
+      lenis.scrollTo(el);
+      history.pushState(null, '', a.hash);
+    });
+  }
+  const scrollToY = (y) => (lenis ? lenis.scrollTo(y, { immediate: true, force: true }) : scrollTo({ top: y, behavior: 'instant' }));
 
   function init(home) {
     document.body.insertAdjacentHTML('afterbegin', header(home));
@@ -265,6 +283,7 @@
       else if (e.target.closest('.nav a')) { nav.classList.remove('open'); document.querySelector('.burger').setAttribute('aria-expanded', 'false'); }
     });
     document.addEventListener('keydown', (e) => { const p = e.key === 'Escape' && document.querySelector('.callpop'); if (p) { p.remove(); p._for.focus(); } });
+    smooth();
     initQuiz();
     listeners.push(() => renderQuiz());
     document.documentElement.lang = lang;
