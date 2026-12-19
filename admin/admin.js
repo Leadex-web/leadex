@@ -566,10 +566,10 @@
 
   // ---------- контакты ----------
   const CONTACTS = [
-    ['phone', 'Телефон', '+998 95 067 23 31', ''],
+    ['phone', 'Телефон', '+998 50 067 23 31', ''],
     ['telegram', 'Telegram', 'https://t.me/leadex_uz', ''],
     ['instagram', 'Instagram', 'https://www.instagram.com/leadex_uz/', ''],
-    ['whatsapp', 'WhatsApp', 'https://wa.me/998950672331', 'Впишите # — плитка WhatsApp на сайте не показывается']
+    ['whatsapp', 'WhatsApp', 'https://wa.me/998500672331', 'Впишите # — плитка WhatsApp на сайте не показывается']
   ];
   const contactNow = (k) => (ST.edits.contacts[k] != null ? ST.edits.contacts[k] : ST.base.LEADEX[k]);
   function viewContacts() {

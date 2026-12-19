@@ -1,8 +1,8 @@
 // ===== ССЫЛКИ И ТЕЛЕФОН СТУДИИ — впишите свои вместо '#' =====
 const TELEGRAM_URL = 'https://t.me/leadex_uz';   // канал студии
 const INSTAGRAM_URL = 'https://www.instagram.com/leadex_uz/';
-const WHATSAPP_URL = '#';   // например 'https://wa.me/998950672331'
-const PHONE = '+998 95 067 23 31';
+const WHATSAPP_URL = '#';   // например 'https://wa.me/998500672331'
+const PHONE = '+998 50 067 23 31';
 window.LEADEX = { telegram: TELEGRAM_URL, instagram: INSTAGRAM_URL, whatsapp: WHATSAPP_URL, phone: PHONE };
 
 // Все тексты сайта на трёх языках (RU, UZ, EN). Чтобы поменять текст — правьте его здесь.
@@ -438,9 +438,9 @@ window.I18N = {
 
 // Тексты главной (макет 2026-12)
 Object.assign(window.I18N.ru, {
-  title: 'Leadex — сильный бизнес начинается с сайта',
+  title: 'LEADEX. Эксперты по лидам и воронкам',
   descr: 'Студия сайтов в Ташкенте. Сайты любой сложности для любого бизнеса: от визитки до интернет-магазина. RU, UZ, EN, заявки в Telegram.',
-  v_h1: 'Сильный бизнес начинается с <i>сайта.</i>',
+  v_h1: 'Эксперты по лидам и <i>воронкам.</i>',
   v_lead: 'Неважно, чем вы занимаетесь, — мы соберём сайт любой сложности под ваш бизнес: от простой визитки до интернет-магазина.',
   v_btn1: 'Обсудить проект', v_btn2: 'Наше портфолио',
   asm_nav: ['Услуги', 'Цены', 'Контакты'], asm_h: 'Ваш бизнес', asm_p: 'Клиенты находят вас сами', asm_btn: 'Оставить заявку',
@@ -478,9 +478,9 @@ Object.assign(window.I18N.ru, {
   v_cta_ph: 'Ваш Telegram или телефон', v_cta_btn: 'Узнать цену'
 });
 Object.assign(window.I18N.uz, {
-  title: 'Leadex — kuchli biznes saytdan boshlanadi',
+  title: 'LEADEX. Lidlar va voronkalar ekspertlari',
   descr: 'Toshkentdagi saytlar studiyasi. Har qanday biznes uchun har qanday murakkablikdagi saytlar: vizitkadan internet-do‘kongacha. RU, UZ, EN, arizalar Telegramda.',
-  v_h1: 'Kuchli biznes <i>saytdan</i> boshlanadi.',
+  v_h1: 'Lidlar va <i>voronkalar</i> ekspertlari.',
   v_lead: 'Nima bilan shug‘ullanishingizdan qat’i nazar, biznesingizga mos har qanday murakkablikdagi saytni yig‘ib beramiz: oddiy vizitkadan internet-do‘kongacha.',
   v_btn1: 'Loyihani muhokama qilish', v_btn2: 'Portfoliomiz',
   asm_nav: ['Xizmatlar', 'Narxlar', 'Aloqa'], asm_h: 'Sizning biznesingiz', asm_p: 'Mijozlar sizni o‘zi topadi', asm_btn: 'Ariza qoldirish',
@@ -518,9 +518,9 @@ Object.assign(window.I18N.uz, {
   v_cta_ph: 'Telegram yoki telefoningiz', v_cta_btn: 'Narxni bilish'
 });
 Object.assign(window.I18N.en, {
-  title: 'Leadex — strong business starts with a website',
+  title: 'LEADEX. Experts in leads and funnels',
   descr: 'Web studio in Tashkent. Websites of any complexity for any business, from a simple business card site to an online store. RU, UZ, EN, leads in Telegram.',
-  v_h1: 'A strong business starts with a <i>website.</i>',
+  v_h1: 'Experts in leads and <i>funnels.</i>',
   v_lead: 'Whatever you do, we’ll build a site of any complexity for your business — from a simple business card page to an online store.',
   v_btn1: 'Discuss a project', v_btn2: 'Our portfolio',
   asm_nav: ['Services', 'Prices', 'Contacts'], asm_h: 'Your business', asm_p: 'Customers find you on their own', asm_btn: 'Send a request',
