@@ -12,31 +12,31 @@
   const sm = (src) => String(src || '').replace(/\.webp$/, '-sm.webp'); // уменьшенная копия для телефонов
   const LOGO = LX.LOGO;
 
-  // ---------- Первый экран: последний проект на MacBook и iPhone ----------
+  // ---------- Первый экран: живая воронка. Клики из Instagram, Google, Telegram → сайт → новая заявка в Telegram, таблицу, CRM ----------
+  // Координаты в единицах viewBox 500×560; HTML-плашки стоят в процентах от тех же размеров.
   function buildHero() {
-    const w = (window.WORKS || [])[0], el = $('devices');
-    if (!w) { el.hidden = true; return; }
-    const x = w[LX.lang()];
-    const img = (src, cls) => (src ? `<img src="${esc(src)}" alt="" ${cls}>` : '<span class="ph"></span>');
-    el.href = 'case.html?id=' + encodeURIComponent(w.id);
-    el.setAttribute('aria-label', x.name + ' — ' + x.niche);
-    el.innerHTML = `<div class="mac"><div class="scr">${img(w.shot || w.cover, 'fetchpriority="high"')}</div><div class="base"></div></div>
-      <div class="iph">${img(sm((w.phones || [])[0]), '')}</div>
-      <div class="dtag"><i>✓</i><div><b>${esc(x.name)}</b>${esc(x.niche)}</div></div>`;
+    const f = d().fn, el = $('fnl'), P = (x, y) => `left:${x / 5}%;top:${y / 5.6}%`;
+    const SRC = ['instagram', 'google', 'telegram'], X = [86, 250, 414];
+    const paths = X.map((x) => `M${x} 66 C${x} 150 250 120 250 214`);
+    const dots = reduce ? '' : paths.map((p, i) => [0, 1].map((k) => `<circle r="6" class="fd"><animateMotion dur="2.4s" begin="${(i * 0.8 + k * 1.2).toFixed(1)}s" repeatCount="indefinite" path="${p}" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".45 0 .55 1"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="2.4s" begin="${(i * 0.8 + k * 1.2).toFixed(1)}s" repeatCount="indefinite"/></circle>`).join('')).join('')
+      + `<circle r="7" class="fd fd-out"><animateMotion dur="2.4s" begin="1.4s" repeatCount="indefinite" path="M250 408 L250 438" keyPoints="0;1;1" keyTimes="0;.35;1"/><animate attributeName="opacity" values="0;1;0;0" keyTimes="0;.1;.35;1" dur="2.4s" begin="1.4s" repeatCount="indefinite"/></circle>`;
+    el.innerHTML = `<div class="fnl-in"><svg class="fnl-svg" viewBox="0 0 500 560">
+        <path class="fnl-shape" d="M14 84 H486 L392 214 H108 Z"/>
+        ${paths.map((p) => `<path class="fnl-path" d="${p}"/>`).join('')}<path class="fnl-path" d="M250 408 L250 438"/>${dots}</svg>
+      ${f.src.map((n, i) => `<span class="fs" style="${P(X[i], 42)}"><i style="--m:url(logos/${SRC[i]}.svg)"></i>${esc(n)}</span>`).join('')}
+      <div class="fnl-site" style="${P(108, 214)}"><div class="fnl-bar"><i></i><i></i><i></i><span>${esc(f.url)}</span></div>
+        <div class="fnl-pg"><i class="g1"></i><i class="g2"></i><i class="g3"></i><span class="fnl-btn">${esc(f.btn)}<i class="fnl-cur"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z"/></svg></i></span>
+        <span class="fnl-cards"><i></i><i></i><i></i></span></div></div>
+      <div class="fnl-lead" style="${P(50, 438)}"><span class="fnl-ava"><i style="--m:url(logos/telegram.svg)"></i></span><span><b>${esc(f.lead)}</b><small>${esc(f.who)}</small></span><em>${CHK}</em></div>
+      <div class="fnl-out" style="${P(250, 530)}">${f.out.map((o, i) => `<span style="--i:${i}">${CHK}${esc(o)}</span>`).join('')}</div></div>`;
   }
+  const CHK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>';
 
   // ---------- Что получит бизнес ----------
   const GAIN_ICON = ['<path d="M3 12h4l3 8 4-16 3 8h4"/>', '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', '<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/>', '<path d="M4 19V9m6 10V5m6 14v-7m4 7H2"/>'];
 
   // ---------- Интеграции ----------
   const CONN = ['telegram', 'instagram', 'whatsapp', 'google-sheets', 'google', 'yandex', '2gis', 'click', 'payme', 'uzum', 'amocrm', 'bitrix24', '1c', 'moysklad', 'sms'];
-  function buildMarquee() {
-    const set = `<div class="mset">${d().marquee.map((m) => `<span>${esc(m)}${LX.TRI}</span>`).join('')}</div>`;
-    const tr = $('track'); tr.innerHTML = set;
-    const one = tr.firstElementChild.offsetWidth || 1;
-    const n = Math.max(1, Math.ceil($('marquee').offsetWidth / one)); // одна половина ленты должна быть шире экрана
-    tr.innerHTML = set.repeat(n * 2); // две одинаковые половины — бесшовный круг (CSS сдвигает на -50%)
-  }
 
   // ---------- Бонусы ----------
   const ICON = ['<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/>', '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M11 9v12"/>', '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>', '<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1"/><path d="M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>', '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>', '<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2M20 14v6h-6"/>', '<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>', '<path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/>'];
@@ -101,27 +101,31 @@
   const B = (cls, x, y, w, h, html = '') => `<i class="b ${cls}" style="--x:${x};--y:${y};--w:${w};--h:${h}">${html}</i>`;
   const CUR = '<i class="cur" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z"/></svg></i>';
   const TGI = '<svg viewBox="0 0 24 24"><path d="M21 4L3 11l5 2 2 6 3-4 5 4z"/></svg>';
-  const TY_WORK = ['lesya-haircolor', 'aroma-team', 'psshop']; // какая работа показана во вкладке
+  // Свои рисованные примеры (решение Наиля, круг 2): лендинг, каталог, магазин в окне браузера чуть боком; бот — один iPhone
+  const WIN = (url, body) => `<div class="mkw"><div class="mkw-bar"><i></i><i></i><i></i><span>${esc(url)}</span></div><div class="mkw-pg">${body}</div></div>`;
+  const NAV = '<div class="mk-nav"><b></b><i></i><i></i><i></i></div>';
   function demos() {
-    const m = d().dm;
-    const cards1 = [5, 36, 67].map((x) => B('card', x, 57, 28, 16) + B('ci', x + 3, 60, 5, 5) + B('g', x + 3, 67, 20, 1.3) + B('g', x + 3, 70, 14, 1.3)).join('');
-    // Лендинг, каталог и магазин показываем на настоящих работах (works.js), рисованным остаётся только бот
-    const real = TY_WORK.map((id, i) => {
-      const w = (window.WORKS || []).find((x) => x.id === id); if (!w) return '';
-      return `<div class="dm dmr dm${i + 1}"><img class="dmr-s" src="${esc(sm(w.shot))}" srcset="${esc(sm(w.shot))} 900w, ${esc(w.shot)} 2016w" sizes="(max-width:1000px) 95vw, 700px" alt="" loading="lazy"><span class="dmr-p"><img src="${esc(sm(w.phones[i === 1 ? 1 : 0]))}" alt="" loading="lazy"></span><i class="toast">${TGI}<span>${esc(m.sent)}</span></i></div>`;
-    }).join('');
-    const dm4 = `<div class="dm dm4">${B('phn', 33, 1.5, 34, 59.5)}${B('chat', 34, 2.5, 32, 57.5)}${B('hd', 34, 2.5, 32, 6.5)}${B('ava', 36, 3.8, 4, 4, 'L')}${B('tx', 41.5, 3.7, 20, 2.2, esc(m.bot))}${B('g', 41.5, 6.3, 10, 1)}
-      ${B('bb a1', 36, 11, 25, 6, esc(m.bot1))}${B('kb a2', 36, 18, 13, 4, esc(m.cat))}${B('kb a2 fb', 50, 18, 13, 4, esc(m.bot2))}${B('ub a3', 49, 24.5, 15, 4.4, esc(m.bot2))}
-      ${B('bb a4', 36, 30.5, 22, 4.4, esc(m.bot3))}${['10:00', '12:30', '15:00'].map((t, i) => B('kb a5' + (i === 2 ? ' fb2' : ''), 36 + i * 9.2, 36, 8.4, 4, t)).join('')}
-      ${B('ub a6', 55, 42, 9, 4.4, '15:00')}${B('bb ok a7', 36, 48, 26, 5, '✓ ' + esc(m.bot4))}${B('foot', 34, 54.5, 32, 5)}${B('g', 36, 56.6, 16, 1.2)}${CUR}</div>`;
-    return real + dm4;
+    const m = d().dm, k = d().mk;
+    const dm1 = WIN(m.url[0], `${NAV}<div class="mk-hero"><div><small>${esc(k.land[0])}</small><h4>${esc(k.land[1])}</h4><i class="ln"></i><i class="ln s"></i><span class="mk-btn">${esc(k.land[2])}</span></div><span class="mk-img"><i></i></span></div>
+      <div class="mk-row">${[0, 1, 2].map((i) => `<span class="mk-c" style="--i:${i}"><i class="ic"></i><i class="ln"></i><i class="ln s"></i></span>`).join('')}</div>`);
+    const dm2 = WIN(m.url[1], `${NAV}<h4 class="mk-t">${esc(k.cat[1])} · ${esc(k.cat[0])}</h4><div class="mk-chips">${k.cat.slice(2).map((c, i) => `<span${i === 0 ? ' class="on"' : ''}>${esc(c)}</span>`).join('')}</div>
+      <div class="mk-grid">${[0, 1, 2, 3, 4, 5].map((i) => `<span class="mk-p" style="--i:${i}"><i class="ph"></i><i class="ln"></i><b>${[290, 450, 380, 520, 240, 610][i]} $</b></span>`).join('')}</div>`);
+    const dm3 = WIN(m.url[2], `<div class="mk-nav"><b></b><i></i><i></i><span class="mk-cart"><svg viewBox="0 0 24 24"><path d="M4 5h2l2 11h10l2-8H7"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><em>3</em></span></div>
+      <div class="mk-shop"><div class="mk-grid g3">${[0, 1, 2].map((i) => `<span class="mk-p" style="--i:${i}"><i class="ph"></i><i class="ln"></i><span class="mk-add">${esc(k.shop[1])}</span></span>`).join('')}</div>
+      <div class="mk-pay"><i class="ln"></i><i class="ln s"></i><b>1 140 $</b><span class="mk-btn">${esc(k.shop[2])}</span><span class="mk-logos"><img src="logos/click.svg" alt=""><img src="logos/payme.svg" alt=""><img src="logos/uzum.svg" alt=""></span></div></div>`);
+    const dm4 = `<div class="iph18"><i class="iph-btn a"></i><i class="iph-btn b"></i><i class="iph-btn c"></i><div class="iph-scr"><i class="iph-isl"></i>
+      <div class="ch-hd"><span class="ch-ava">L</span><span><b>${esc(m.bot)}</b><small>bot</small></span></div>
+      <div class="ch"><p class="bb" style="--i:0">${esc(m.bot1)}</p><p class="kb" style="--i:1"><span>${esc(m.cat)}</span><span class="on">${esc(m.bot2)}</span></p><p class="ub" style="--i:2">${esc(m.bot2)}</p>
+      <p class="bb" style="--i:3">${esc(m.bot3)}</p><p class="kb" style="--i:4"><span>10:00</span><span>12:30</span><span class="on">15:00</span></p><p class="ub" style="--i:5">15:00</p><p class="bb ok" style="--i:6">✓ ${esc(m.bot4)}</p></div>
+      <div class="ch-in"><i></i></div></div></div>`;
+    return [dm1, dm2, dm3, dm4].map((h, i) => `<div class="mk mk${i + 1}">${h}</div>`).join('');
   }
   let tyK = 0, tyAuto = true;
   function buildTypes() {
     const t = d();
     $('ty').innerHTML = `<div class="ty-side"><div class="ty-tabs" role="tablist">${t.types.map(([h, m], i) => `<button type="button" role="tab" data-ty="${i}" aria-selected="false"><b>${esc(h)}</b><small>${esc(m)}</small><u><i></i></u></button>`).join('')}</div>
       <div class="ty-info" role="tabpanel" aria-live="polite"></div></div>
-      <div class="bw" aria-hidden="true"><div class="bw-bar"><i></i><i></i><i></i><span class="bw-url"></span></div><div class="scr" id="ty-scr">${demos()}</div></div>`;
+      <div class="mks" aria-hidden="true"><div class="mks-in" id="ty-scr">${demos()}</div></div>`;
     showType(tyK);
   }
   function showType(i) {
@@ -133,9 +137,8 @@
     $('ty').querySelector(`[data-ty="${i}"]`).setAttribute('aria-selected', 'true');
     const tb = $('ty').querySelector(`[data-ty="${i}"]`), row = tb.parentNode; // на телефоне вкладки в ленте — подвинуть активную в видимую часть
     if (row.scrollWidth > row.clientWidth) row.scrollTo({ left: tb.offsetLeft - row.offsetLeft - 18, behavior: 'smooth' });
-    $('ty').querySelector('.bw-url').textContent = t.dm.url[i];
     $('ty').querySelector('.ty-info').innerHTML = `<p>${esc(x[2])}</p><ul>${x[3].map((li) => `<li>${LX.CHECK}<span>${esc(li)}</span></li>`).join('')}</ul>
-      <button type="button" class="btn btn-acc" data-quiz>${esc(t.types_btn)} <span aria-hidden="true">→</span></button>${TY_WORK[i] ? `<a class="ty-case" href="case.html?id=${TY_WORK[i]}">${esc(t.types_case)} ↗</a>` : ''}`;
+      <button type="button" class="btn btn-acc" data-quiz>${esc(t.types_btn)} <span aria-hidden="true">→</span></button>`;
   }
   $('ty').addEventListener('click', (e) => { const b = e.target.closest('[data-ty]'); if (b) { tyAuto = false; showType(+b.dataset.ty); } });
   $('ty').addEventListener('animationend', (e) => { if (e.animationName === 'ty-prog') showType(tyAuto ? (tyK + 1) % d().types.length : tyK); });
@@ -162,7 +165,15 @@
     const c = stgL.firstElementChild; if (!c) return;
     stgL.scrollBy({ left: +b.dataset.stg * (c.offsetWidth + 16), behavior: reduce ? 'auto' : 'smooth' });
   });
-  stgL.addEventListener('scroll', stgArr, { passive: true });
+  const stgDots = () => { const c = stgL.firstElementChild, n = stgL.children.length; if (!c) return;
+    const k = Math.round(stgL.scrollLeft / (c.offsetWidth + 16));
+    $('stg-dots').innerHTML = Array.from({ length: n }, (_, i) => `<i${i === Math.min(k, n - 1) ? ' class="on"' : ''}></i>`).join(''); };
+  stgL.addEventListener('scroll', () => { stgArr(); stgDots(); }, { passive: true });
+  // Колесо и тачпад: вбок листаем ленту сами, вверх-вниз — всегда страница (раньше блок держал прокрутку на MacBook)
+  stgL.addEventListener('wheel', (e) => {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    e.preventDefault(); e.stopPropagation(); stgL.scrollLeft += e.deltaX;
+  }, { passive: false });
   addEventListener('resize', stgArr);
 
   // ---------- Анимации, когда блок появился на экране ----------
@@ -192,15 +203,13 @@
     $('trust').innerHTML = t.trust.map(([n, a, p]) => `<div><b>${esc(n)}${a ? `<em>${esc(a)}</em>` : ''}</b>${esc(p)}</div>`).join('');
     $('gains').innerHTML = t.gains.map(([h, p], i) => `<div class="gain reveal"><svg viewBox="0 0 24 24" aria-hidden="true">${GAIN_ICON[i % GAIN_ICON.length]}</svg><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
     $('conn').innerHTML = CONN.map((f, i) => `<span><b><i style="--m:url(logos/${f}.svg)"></i></b>${esc(t.conn[i])}</span>`).join('');
-    buildMarquee();
     $('bn-grid').innerHTML = t.bn.map(([h, p], i) => `<div class="bn-c reveal"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[i % ICON.length]}</svg><b>${esc(h)}</b><small>${esc(p)}</small></div>`).join('');
     buildLf();
     buildTypes();
     buildInd();
-    $('ab-cards').innerHTML = t.ab.map(([h, p]) => `<div class="ab-c reveal"><b>${esc(h)}</b>${esc(p)}</div>`).join('');
     seen.forEach((fn) => fn());
     document.querySelectorAll('[data-stg]').forEach((b) => b.setAttribute('aria-label', +b.dataset.stg < 0 ? t.steps_prev : t.steps_next));
-    stgArr();
+    stgArr(); stgDots();
     buildForm();
     LX.reveal();
   }
@@ -261,7 +270,4 @@
 
   LX.onLang(render);
   render();
-  let lw = innerWidth;
-  addEventListener('resize', () => { if (innerWidth !== lw) { lw = innerWidth; buildMarquee(); } });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(buildMarquee);
 })();

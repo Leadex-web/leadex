@@ -917,3 +917,64 @@ I.ru.trust[1] = ['до 3', '', 'языков на сайте']; I.uz.trust[1] = 
     d.dm.url = ['lesyacolor.me', 'Aroma-Team', 'psshop.uz', d.dm.url[3]];
   }
 })();
+
+// ===== Правки, круг 2 (21.12.2026, задача №143): накладываются поверх текстов выше =====
+(function () {
+  const I = window.I18N;
+  const put = (l, o) => Object.assign(I[l], o);
+  put('ru', {
+    types_p: 'Выберите тип сайта и посмотрите, как он выглядит.', nm_lead: 'лиды', nm_ex: 'эксперты',
+    fn: { src: ['Instagram', 'Google', 'Telegram'], url: 'ваш-сайт.uz', site: 'Ваш сайт', btn: 'Оставить заявку', lead: 'Новая заявка', who: 'Азиз, +998 90 *** ** 12', out: ['Telegram', 'Таблица', 'CRM'], cap: 'Сайт + автоматизация заявок' },
+    works_h: 'Наши <span class="o">последние</span> <i>проекты</i>',
+    gains_chip: 'Что получит ваш бизнес', gains_h: 'Зачем бизнесу <i>сайт?</i>',
+    ind_h: 'Делаем сайты для любого <i>бизнеса.</i>',
+    v_glue: '8 бонусов от <i>LEADEX</i>',
+    af_h: '<i>Авто</i>воронка', af_p: 'Заявки не нужно обрабатывать вручную. Сайт сам отправляет каждую в Telegram и записывает в Google Таблицу.',
+    prices_title: 'Тарифы', prices_lead: 'Два пути: готовый тариф или сайт по частям.',
+    path1_t: 'Готовый тариф', path1_p: 'Всё включено, дешевле, чем по частям', path1_b: 'Тарифы ниже ↓',
+    path2_t: 'Собрать по частям', path2_p: 'В конструкторе, только то, что нужно', path2_b: 'Открыть конструктор →',
+    pay_q: 'Как будете платить?', pay_full: 'Сразу 100%', pay_full_s: 'скидка 5%', pay_split: 'Частями 50 / 50', pay_split_s: 'без скидки',
+    plan_more: 'Что входит', prices_note: 'Цены в долларах · оплата в сумах по курсу ЦБ',
+    steps_title: 'Этапы нашей <i>совместной работы</i>',
+    steps: [['Знакомство', 'Рассказываете о бизнесе, подбираем тариф.', 'Цену и срок'], ['Бриф', 'Вместе решаем, что будет на сайте.', 'План сайта'], ['Договор и оплата', '100% со скидкой 5% или 50 / 50.', 'Фиксированную цену'], ['Разработка', 'Делаем сайт за 7, 14 или 30 дней.', 'Готовый сайт'], ['Правки', 'Дорабатываем по вашим замечаниям.', 'Сайт, как вы хотели'], ['Запуск', 'Подключаем домен и заявки в Telegram.', '30 дней гарантии']],
+    cs_h: 'Оставьте заявку, <i>обсудим ваш сайт</i>',
+    mk: { land: ['Студия красоты', 'Запишитесь онлайн', 'Записаться'], cat: ['Мебель на заказ', 'Каталог', 'Кухни', 'Шкафы', 'Диваны'], shop: ['Магазин', 'В корзину', 'Оплатить'] }
+  });
+  put('uz', {
+    types_p: 'Sayt turini tanlang va qanday ko‘rinishini ko‘ring.', nm_lead: 'lidlar', nm_ex: 'ekspertlar',
+    fn: { src: ['Instagram', 'Google', 'Telegram'], url: 'saytingiz.uz', site: 'Saytingiz', btn: 'Ariza qoldirish', lead: 'Yangi ariza', who: 'Aziz, +998 90 *** ** 12', out: ['Telegram', 'Jadval', 'CRM'], cap: 'Sayt + arizalarni avtomatlashtirish' },
+    works_h: '<span class="o">So‘nggi</span> <i>loyihalarimiz</i>',
+    gains_chip: 'Biznesingiz nimaga ega bo‘ladi', gains_h: 'Biznesga sayt <i>nega kerak?</i>',
+    ind_h: 'Har qanday <i>biznes</i> uchun sayt qilamiz.',
+    v_glue: '<i>LEADEX</i>dan 8 ta bonus',
+    af_h: '<i>Avto</i>voronka', af_p: 'Arizalarni qo‘lda ishlash shart emas. Sayt har birini o‘zi Telegramga yuboradi va Google Jadvalga yozadi.',
+    prices_title: 'Tariflar', prices_lead: 'Ikki yo‘l: tayyor tarif yoki saytni qismlab yig‘ish.',
+    path1_t: 'Tayyor tarif', path1_p: 'Hammasi ichida, qismlab olgandan arzon', path1_b: 'Tariflar pastda ↓',
+    path2_t: 'Qismlab yig‘ish', path2_p: 'Konstruktorda, faqat keraklisi', path2_b: 'Konstruktorni ochish →',
+    pay_q: 'Qanday to‘laysiz?', pay_full: 'Birdaniga 100%', pay_full_s: '5% chegirma', pay_split: 'Bo‘lib 50 / 50', pay_split_s: 'chegirmasiz',
+    plan_more: 'Nimalar kiradi', prices_note: 'Narxlar dollarda · to‘lov so‘mda, MB kursi bo‘yicha',
+    steps_title: 'Birgalikdagi <i>ishimiz bosqichlari</i>',
+    steps: [['Tanishuv', 'Biznesingiz haqida aytasiz, tarif tanlaymiz.', 'Narx va muddat'], ['Brif', 'Saytda nima bo‘lishini birga hal qilamiz.', 'Sayt rejasi'], ['Shartnoma va to‘lov', '100% 5% chegirma bilan yoki 50 / 50.', 'Qat’iy narx'], ['Ishlab chiqish', 'Saytni 7, 14 yoki 30 kunda qilamiz.', 'Tayyor sayt'], ['Tuzatishlar', 'Izohlaringiz bo‘yicha qayta ishlaymiz.', 'Siz xohlagan sayt'], ['Ishga tushirish', 'Domen va Telegramga arizalarni ulaymiz.', '30 kun kafolat']],
+    cs_h: 'Ariza qoldiring, <i>saytingizni muhokama qilamiz</i>',
+    mk: { land: ['Go‘zallik studiyasi', 'Onlayn yoziling', 'Yozilish'], cat: ['Buyurtma mebel', 'Katalog', 'Oshxona', 'Shkaf', 'Divan'], shop: ['Do‘kon', 'Savatga', 'To‘lash'] }
+  });
+  put('en', {
+    types_p: 'Pick a type of site and see what it looks like.', nm_lead: 'leads', nm_ex: 'experts',
+    fn: { src: ['Instagram', 'Google', 'Telegram'], url: 'your-site.uz', site: 'Your website', btn: 'Leave a request', lead: 'New lead', who: 'Aziz, +998 90 *** ** 12', out: ['Telegram', 'Sheet', 'CRM'], cap: 'Website + automated leads' },
+    works_h: 'Our <span class="o">latest</span> <i>projects</i>',
+    gains_chip: 'What your business gets', gains_h: 'Why does a business need <i>a website?</i>',
+    ind_h: 'We build websites for any <i>business.</i>',
+    v_glue: '8 bonuses from <i>LEADEX</i>',
+    af_h: '<i>Auto</i>-funnel', af_p: 'No need to handle leads by hand. The site sends each one to Telegram and logs it in Google Sheets automatically.',
+    prices_title: 'Pricing', prices_lead: 'Two ways: a ready-made plan or a site built piece by piece.',
+    path1_t: 'Ready-made plan', path1_p: 'Everything included, cheaper than piece by piece', path1_b: 'Plans below ↓',
+    path2_t: 'Build it piece by piece', path2_p: 'In the builder, only what you need', path2_b: 'Open the builder →',
+    pay_q: 'How will you pay?', pay_full: 'Pay 100% upfront', pay_full_s: '5% off', pay_split: 'Split 50 / 50', pay_split_s: 'no discount',
+    plan_more: 'What’s included', prices_note: 'Prices in US dollars · paid in UZS at the Central Bank rate',
+    steps_title: 'How we <i>work together</i>',
+    steps: [['Intro', 'You tell us about your business, we pick a plan.', 'A price and timeline'], ['Brief', 'We decide together what goes on the site.', 'A site plan'], ['Contract and payment', '100% with 5% off, or 50 / 50.', 'A fixed price'], ['Development', 'We build the site in 7, 14 or 30 days.', 'A finished site'], ['Revisions', 'We refine it based on your feedback.', 'The site you wanted'], ['Launch', 'We connect the domain and leads to Telegram.', 'A 30-day guarantee']],
+    cs_h: 'Leave a request, <i>let’s talk about your site</i>',
+    mk: { land: ['Beauty studio', 'Book online', 'Book now'], cat: ['Custom furniture', 'Catalog', 'Kitchens', 'Wardrobes', 'Sofas'], shop: ['Store', 'Add to cart', 'Pay'] }
+  });
+  for (const l of ['ru', 'uz', 'en']) I[l].dm.url = ['vash-salon.uz', 'vash-katalog.uz', 'vash-magazin.uz', I[l].dm.url[3]];
+})();

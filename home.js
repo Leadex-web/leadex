@@ -24,15 +24,14 @@
         <p class="term">${esc(p.term)}</p>
         <p class="who">${esc(p.who)}</p>
         <p class="note" data-note="${i}"></p>
-        <hr>
+        <details class="plan-more"><summary>${esc(d.plan_more)}</summary>
         <p class="lead-in">${esc(p.lead)}</p>
         <ul class="checks">${p.items.map((x) => `<li>${CHECK}<span>${esc(x)}</span></li>`).join('')}</ul>
         <p class="gift">${esc(d.gifts_title)}</p>
-        <ul class="checks">${p.gifts.map((x) => `<li>${CHECK}<span>${esc(x)}</span></li>`).join('')}</ul>
+        <ul class="checks">${p.gifts.map((x) => `<li>${CHECK}<span>${esc(x)}</span></li>`).join('')}</ul></details>
         <button type="button" class="btn" data-quiz>${esc(d.choose(p.name))}</button>
       </div>`;
     }).join('');
-    $('free-all').textContent = d.free_all;
     $('prices-note').textContent = d.prices_note;
 
     // Интеграции отдельно
@@ -135,8 +134,6 @@
     if (card) { // запомнить место, чтобы кнопка «Назад» вернула сюда же
       try { sessionStorage.setItem('lx-home-y', String(Math.round(scrollY - $('works').offsetTop))); } catch (_) {}
     }
-    const inf = e.target.closest('#pay-i');
-    $('pay-i').setAttribute('aria-expanded', String(!!inf && $('pay-i').getAttribute('aria-expanded') !== 'true'));
     const pay = e.target.closest('[data-pay]');
     if (pay) { S.pay = pay.dataset.pay; updatePay(true); return; }
     if (e.target.closest('#table-btn')) { S.table = !S.table; renderTable(); updatePay(false); return; }
