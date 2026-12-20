@@ -22,7 +22,7 @@
     const num = (s) => s.replace(/^\d+/, () => String(++no).padStart(2, '0')); // номера разделов по порядку
     const lab = (s) => `<p class="chip" style="margin:0"><i></i><span>${esc(num(s))}</span></p>`;
     const accent = (s) => esc(s).replace(/(\S+)$/, '<i>$1</i>'); // последнее слово — курсивом, как на главной
-    const host = w.url ? w.url.replace(/^https?:\/\//, '').replace(/\/$/, '') : x.name.toLowerCase().replace(/\s+/g, '') + '.uz';
+    const host = /github\.io/.test(w.url) ? x.name : w.url ? w.url.replace(/^https?:\/\//, '').replace(/\/$/, '') : x.name.toLowerCase().replace(/\s+/g, '') + '.uz';
 
     document.getElementById('case').innerHTML = `
     <section class="wrap case-top">

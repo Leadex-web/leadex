@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Страница не найдена — Leadex</title>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;background:#fff;color:#0E0E0E;font-family:Inter,sans-serif}
+.l{position:absolute;top:0;bottom:0;right:6%;aspect-ratio:.6;background:#0E0E0E;clip-path:polygon(66.67% 0,100% 0,33.33% 100%,0 100%)}
+main{position:relative;padding:40px max(24px,6vw)}
+h1{margin:0 0 18px;max-width:8em;font:800 clamp(40px,6vw,84px)/1.02 Manrope,sans-serif;letter-spacing:-.035em}
+h1 i{font:italic 400 1.04em 'Instrument Serif',Georgia,serif;color:#E01628}
+p{margin:0 0 30px;font-size:17px;line-height:1.6;color:#55565A}
+a{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:999px;background:#E01628;color:#fff;font-weight:600;text-decoration:none}a:hover{background:#B3001B}
+@media(max-width:700px){body{justify-content:flex-start}main{padding-top:88px}.l{top:auto;height:46vh;right:0}}
+</style>
+</head>
+<body>
+<i class="l" aria-hidden="true"></i>
+<main><h1 id="h">Такой страницы <i>нет.</i></h1><p id="p">Возможно, ссылка устарела.</p><a id="a" href="/">На главную →</a></main>
+<script>
+var T={uz:['Bunday sahifa <i>yo‘q.</i>','Havola eskirgan bo‘lishi mumkin.','Bosh sahifaga →','/uz/'],en:['This page doesn’t <i>exist.</i>','The link may be outdated.','Go to the homepage →','/en/']},l='';
+try{l=localStorage.getItem('lx-lang')}catch(e){}
+var m=location.pathname.match(/^\/(uz|en)\//);if(m)l=m[1];
+if(T[l]){document.documentElement.lang=l;h.innerHTML=T[l][0];p.textContent=T[l][1];a.textContent=T[l][2];a.href=T[l][3]}
+</script>
+</body>
+</html>

@@ -427,15 +427,7 @@ section{scroll-margin-top:84px}
 .fm-done p{margin:0 0 12px;color:var(--soft)}
 
 /* ===== Подвал с огромным LEADEX ===== */
-.footer{position:relative;overflow:hidden;margin-top:40px;padding-top:56px;background:var(--bg2);border-top:1px solid var(--line)}
-.f-row{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;font-size:15px;color:var(--soft)}
-.f-row b{display:block;margin-bottom:8px;font:800 22px var(--head);color:var(--ink)}
-.f-links{display:flex;flex-wrap:wrap;gap:10px 24px}
-.f-links a{color:var(--ink)}.f-links a:hover{color:var(--acc)}
-.f-copy{margin-top:8px;color:var(--mute);font-size:14px}
-.giant{display:block;margin-top:36px;font:800 clamp(80px,23.5vw,330px)/.78 var(--head);letter-spacing:-.06em;text-align:center;white-space:nowrap;color:transparent;
-  -webkit-text-stroke:1.5px rgba(14,14,14,.1);background:linear-gradient(180deg,rgba(14,14,14,.07),transparent 92%);-webkit-background-clip:text;background-clip:text;user-select:none;transform:translateY(8%)}
-.giant span{-webkit-text-stroke-color:rgba(224,22,40,.35);background:linear-gradient(180deg,rgba(224,22,40,.22),transparent 92%);-webkit-background-clip:text;background-clip:text}
+
 
 /* ===== Квиз ===== */
 .modal{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(14,14,14,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
@@ -722,7 +714,6 @@ a.it:hover{border-color:var(--acc);transform:translateY(-3px);color:var(--ink)}
   .contacts{grid-template-columns:1fr}
   .opts{grid-template-columns:1fr}
   .quiz{padding:24px}
-  .giant{margin-top:28px}
   .ind{grid-template-columns:1fr 1fr;gap:10px}
   .stg-sec{padding:72px 0;margin:24px 0}
   .stg-list{--bleed:18px;margin-left:-18px;padding-left:18px;scroll-padding-left:18px;gap:10px;-webkit-mask:none;mask:none}
@@ -736,3 +727,60 @@ a.it:hover{border-color:var(--acc);transform:translateY(-3px);color:var(--ink)}
   .ty-tabs b{font-size:15px}
   .bw-bar{height:30px}
 }
+
+/* ===== Правки 21.12.2026: черта из брендбука =====
+   Геометрия из знака: толщина = 1/5 высоты, сдвиг = 2/5 высоты, наклон не менять. */
+.hero{position:relative}
+.hero-g{position:relative;z-index:1}
+.hero-line{position:absolute;top:0;bottom:0;right:7%;aspect-ratio:.6;background:var(--ink);clip-path:polygon(66.67% 0,100% 0,33.33% 100%,0 100%)}
+.ab-box{position:relative;overflow:hidden;text-align:left}
+.ab-line{position:absolute;top:0;bottom:0;right:6%;aspect-ratio:.6;background:var(--ink);clip-path:polygon(66.67% 0,100% 0,33.33% 100%,0 100%)}
+.ab-box>:not(.ab-line){position:relative}
+.ab-logo{margin:0}
+.duo-t{display:grid;gap:44px}
+.lf-ex{padding:3px 9px;border-radius:99px;background:var(--bg2);color:var(--mute);font:500 11px var(--mono)}
+.dmr{background:var(--bg3);overflow:hidden}
+.dmr-s{display:block;width:100%;height:100%;object-fit:cover;object-position:left top}
+.dmr-p{position:absolute;right:4cqw;bottom:-5cqw;width:19cqw;padding:.7cqw;border-radius:3cqw;background:#111;box-shadow:0 2cqw 5cqw rgba(0,0,0,.35)}
+.dmr-p img{display:block;width:100%;aspect-ratio:9/19;object-fit:cover;object-position:top;border-radius:2.4cqw}
+.dmr .toast{left:3cqw;right:auto;top:auto;bottom:3cqw;opacity:1;transform:none;animation:dmr-in .6s var(--ease) .9s both}
+@keyframes dmr-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.dmr .toast{animation:none}}
+.ty-case{display:inline-block;margin:0 0 0 20px;padding:12px 0;font-weight:600;color:var(--ink)}
+.ty-case:hover{color:var(--acc)}
+.bm{grid-template-columns:1fr}
+.extras>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;font:800 24px var(--head);letter-spacing:-.02em}
+.extras>summary::-webkit-details-marker{display:none}
+.extras>summary::after{content:'+';font:400 30px/1 var(--head);color:var(--acc)}
+.extras[open]>summary::after{content:'−'}
+.extras[open]>summary{margin-bottom:8px}
+.cbtn-w{grid-column:1/-1;background:var(--acc);border-color:var(--acc)}
+.cbtn-w:hover{background:var(--acc-d)}
+.cbtn-w small{color:rgba(255,255,255,.8)}
+/* Низ страницы: слово LEADEX как на обложке брендбука, внутри черты буквы белые */
+.footer{position:relative;overflow:hidden;container-type:inline-size;margin-top:40px;background:#fff;border-top:1px solid var(--line)}
+.ft-top{position:relative;z-index:2;display:flex;justify-content:space-between;gap:32px;padding-top:80px;padding-bottom:calc(19.5cqw + 72px)}
+.ft-main h2{margin:0;max-width:9em;font:800 clamp(34px,4cqw,56px)/1.04 var(--head);letter-spacing:-.035em}
+.ft-main p{margin:18px 0 28px;max-width:27em;font-size:17px;line-height:1.6;color:var(--soft);text-wrap:balance}
+.ft-links{display:flex;flex-direction:column;align-items:flex-start;min-width:210px}
+.ft-links a{display:flex;align-items:center;min-height:44px;font-weight:600;font-size:17px;color:var(--ink)}
+.ft-links a:hover{color:var(--acc)}
+.ft-links small{margin-top:14px;font-size:14px;color:var(--mute)}
+.ft-word{position:absolute;left:0;right:0;bottom:36px;display:block;font:800 24cqw/.74 var(--head);letter-spacing:-.045em;text-align:center;white-space:nowrap;color:var(--ink);user-select:none}
+.ft-line{position:absolute;inset:0;z-index:1;container-type:size}
+.ft-cut{position:absolute;inset:0;background:var(--ink);clip-path:polygon(calc(38cqw + 40cqh) 0,calc(38cqw + 60cqh) 0,calc(38cqw + 20cqh) 100%,38cqw 100%)}
+.ft-cut .ft-word{color:#fff}
+@media (max-width:1000px){
+  .hero-t{display:contents}
+  .hero-g{display:flex;flex-direction:column;align-items:flex-start;gap:0}
+  .hero-g .devices{order:1;margin:20px auto 34px}
+  .hero-g .lead{order:2;margin-top:0}.hero-g .actions{order:3}.hero-g .trust{order:4;width:100%}
+  .hero h1{margin-bottom:0}
+  .hero-line{display:none}
+  .devices::before{content:'';position:absolute;top:-4%;bottom:-8%;left:34%;aspect-ratio:.6;background:var(--ink);clip-path:polygon(66.67% 0,100% 0,33.33% 100%,0 100%)}
+  .duo-t{order:0}.duo>.lf{order:1}
+  .ft-top{flex-direction:column;padding-top:56px;padding-bottom:calc(52cqw + 24px)}
+  .ft-line{top:auto;height:50cqw}
+  .ft-word{bottom:13cqw}
+}
+@media (max-width:700px){.ab-line{bottom:auto;height:210px;right:-46px}.extras>summary{font-size:20px}}

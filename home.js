@@ -40,7 +40,6 @@
       `<div class="xrow"><div><b>${esc(n)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}<small class="xinc">✓ ${esc(d.inc(inc))}</small></div><i>${esc(pr)}</i></div>`).join('')}</div>`).join('');
 
     // Бонусы, ежемесячные услуги, выгоды
-    $('bonus').innerHTML = `<h4>${esc(d.bonus_title)}</h4><p class="bonus-sub">${esc(d.bonus_sub)}</p><ul>${d.bonus.map((b) => `<li>${CHECK}<span>${esc(b)}</span></li>`).join('')}</ul>`;
     $('monthly').innerHTML = `<h4>${esc(d.monthly_title)}</h4>${d.monthly.map(([n, pr, sub, acc]) =>
       `<div class="xrow${acc ? ' acc' : ''}"><div><b>${esc(n)}</b><small>${esc(sub)}</small></div><i>${esc(pr)}</i></div>`).join('')}`;
     $('perks').innerHTML = d.perks.map(([b, t2]) => `<p><b>${esc(b)}</b> — ${esc(t2)}</p>`).join('');
@@ -56,8 +55,8 @@
     // Контакты в финальном блоке
     const L = window.LEADEX, handle = (u) => '@' + u.replace(/\/+$/, '').split('/').pop();
     const tile = (n, label, value) => `<i aria-hidden="true"><img src="logos/${n}.svg" alt="" width="20" height="20"></i><span><small>${esc(label)}</small>${esc(value)}</span>`;
-    $('contacts').innerHTML = LX.link(L.telegram, tile('telegram', 'Telegram', handle(L.telegram)), 'cbtn') + LX.link(L.instagram, tile('instagram', 'Instagram', handle(L.instagram)), 'cbtn') +
-      LX.link(L.whatsapp, tile('whatsapp', 'WhatsApp', d.cs_write), 'cbtn') + `<a class="cbtn" href="${LX.TEL}">${tile('phone', d.cs_phone, L.phone)}</a>`;
+    $('contacts').innerHTML = LX.link(L.manager, tile('telegram', 'Telegram', handle(L.manager)), 'cbtn cbtn-w') + LX.link(L.instagram, tile('instagram', 'Instagram', handle(L.instagram)), 'cbtn') +
+      (L.whatsapp && L.whatsapp !== '#' ? LX.link(L.whatsapp, tile('whatsapp', 'WhatsApp', d.cs_write), 'cbtn') : '') + `<a class="cbtn" href="${LX.TEL}">${tile('phone', d.cs_phone, L.phone)}</a>`;
 
     LX.reveal();
     first = false;
@@ -72,14 +71,14 @@
       const x = w[lang], href = `case.html?id=${encodeURIComponent(w.id)}`;
       return `<li class="pj-i ${rv}">
         <a class="pj-shot" href="${href}" aria-label="${esc(d.sc_case)}: ${esc(x.name)}" tabindex="-1">
-          <span class="pj-bar" aria-hidden="true"><i></i><i></i><i></i><em>${esc(host(w.url) || x.name)}</em></span>
+          <span class="pj-bar" aria-hidden="true"><i></i><i></i><i></i><em>${esc(/github\.io/.test(w.url) ? x.name : host(w.url) || x.name)}</em></span>
           <img src="${esc(w.shot || w.cover || '')}" alt="" loading="lazy" width="2016" height="1134">
         </a>
         <div class="pj-info">
           <p class="pj-meta"><b>0${i + 1}</b><span aria-hidden="true"></span>${esc(x.niche)}</p>
           <h3>${esc(x.name)}</h3>
           <p class="pj-about">${esc(x.about || '')}</p>
-          <div class="pj-btns"><a class="btn btn-acc" href="${href}">${esc(d.sc_case)} <span aria-hidden="true">→</span></a>${w.url ? LX.link(w.url, `${esc(host(w.url))} <span aria-hidden="true">↗</span>`, 'pj-url') : ''}</div>
+          <div class="pj-btns"><a class="btn btn-acc" href="${href}">${esc(d.sc_case)} <span aria-hidden="true">→</span></a>${w.url ? LX.link(w.url, `${esc(/github\.io/.test(w.url) ? d.pj_open : host(w.url))} <span aria-hidden="true">↗</span>`, 'pj-url') : ''}</div>
         </div>
       </li>`;
     }).join('');

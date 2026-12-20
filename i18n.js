@@ -1,9 +1,10 @@
 // ===== ССЫЛКИ И ТЕЛЕФОН СТУДИИ — впишите свои вместо '#' =====
 const TELEGRAM_URL = 'https://t.me/leadex_uz';   // канал студии
 const INSTAGRAM_URL = 'https://www.instagram.com/leadex_uz/';
+const MANAGER_URL = 'https://t.me/ceo_leadex';   // личка менеджера: сюда ведут все кнопки «Написать»
 const WHATSAPP_URL = '#';   // например 'https://wa.me/998500672331'
 const PHONE = '+998 50 067 23 31';
-window.LEADEX = { telegram: TELEGRAM_URL, instagram: INSTAGRAM_URL, whatsapp: WHATSAPP_URL, phone: PHONE };
+window.LEADEX = { telegram: TELEGRAM_URL, manager: MANAGER_URL, instagram: INSTAGRAM_URL, whatsapp: WHATSAPP_URL, phone: PHONE };
 
 // Все тексты сайта на трёх языках (RU, UZ, EN). Чтобы поменять текст — правьте его здесь.
 window.I18N = {
@@ -110,7 +111,7 @@ window.I18N = {
       ['Что считается правкой?', 'Мелкая правка — текст, фото, цена, цвет кнопки — входит в число правок тарифа. Крупная — новый блок, новая функция, другой дизайн — оплачивается отдельно по договорённости.'],
       ['Что оплачивается отдельно?', 'Сторонние сервисы клиент оплачивает напрямую: SMS (Eskiz), подписка на ИИ, лицензии CRM и 1С, комиссии платёжных систем. Договор с Click, Payme или Uzum заключает владелец бизнеса — мы помогаем с подключением. ИИ-консультант и 1С / МойСклад не входят в Silver, Gold и Platinum — их можно докупить. В VIP входит всё.'],
       ['Есть ли гарантия?', 'Гарантия 30 дней на все тарифы: если что-то перестало работать по нашей вине — исправим бесплатно. В VIP дополнительно: нет заявок за первый месяц — бесплатно доработаем первый экран и тексты.'],
-      ['Цены могут вырасти?', 'Цены действуют весь 2027 год для договоров, заключённых по этому прайсу. В ближайшее время цены могут вырасти — фиксируйте условия сейчас.'],
+      ['Цены могут вырасти?', 'Цены действуют весь 2027 год для договоров, заключённых по этому прайсу.'],
       ['Не знаю, какой тариф выбрать', 'Начните с Silver или Gold — перейти на тариф выше можно в течение 3 месяцев, доплатив только разницу. Или расскажите о бизнесе — подберём тариф и посчитаем сайт бесплатно.']
     ],
     steps_title: 'Как мы работаем',
@@ -855,3 +856,64 @@ Object.assign(window.I18N.en, {
   bd_send_h: 'Almost done', bd_send_p: 'Leave your contacts and we’ll send an exact quote and similar projects within a day.',
   bd_mk: { brand: 'Your brand', hero: 'Your business, online', sub: 'A short line on how you help your clients', btn: 'Leave a request', more: 'Learn more', order: 'Order', cart: 'Add to cart', send: 'Send', promo: '−20% on your first order', site: 'yoursite.uz', calc: 'Calculate', insta: 'Follow us on Instagram' }
 });
+
+// ===== Правки 21.12.2026 (задача №142): накладываются поверх текстов выше =====
+(function () {
+  const I = window.I18N;
+  const put = (l, o) => Object.assign(I[l], o);
+  put('ru', {
+    v_lead: 'Делаем сайты, которые приводят заявки: от лендинга до интернет-магазина. Каждая заявка сразу приходит в ваш Telegram.',
+    works_hint: 'Сайты, которые мы запустили недавно. Откройте кейс, покажем, что сделали.',
+    pj_open: 'Открыть сайт',
+    types_p: 'Выберите тип сайта и посмотрите пример из наших работ.', types_case: 'Смотреть кейс',
+    marquee: ['Сайты', 'Telegram-боты', 'CRM', 'ИИ-помощники', 'Онлайн-оплата', 'Каталоги', 'Заявки в Telegram', 'Карты и отзывы'],
+    v_glue_chip: 'Бонусы', v_glue: '8 бонусов <i>бесплатно.</i>', v_glue_p: 'Входят в любой тариф, без доплат и скрытых условий.',
+    lf_ex: 'Пример',
+    save: (s) => `На ${s} $ дешевле, чем по частям`, recommend: 'Оптимальный',
+    cta_btn: 'Узнать цену', c_cta_sub: 'Ответьте на 4 вопроса, пришлём цену в Telegram',
+    foot_h: 'Обсудим ваш <i>сайт?</i>', foot_p: 'Напишите нам в Telegram, ответим в течение дня.', foot_btn: 'Написать в Telegram',
+    foot_ch: 'Telegram-канал', foot_city: 'Ташкент'
+  });
+  put('uz', {
+    v_lead: 'Ariza olib keladigan saytlar qilamiz: lendingdan internet-do‘kongacha. Har bir ariza darhol Telegramingizga keladi.',
+    works_hint: 'Yaqinda ishga tushirgan saytlarimiz. Keysni oching, nima qilganimizni ko‘rsatamiz.',
+    pj_open: 'Saytni ochish',
+    types_p: 'Sayt turini tanlang va ishlarimizdan namuna ko‘ring.', types_case: 'Keysni ko‘rish',
+    marquee: ['Saytlar', 'Telegram-botlar', 'CRM', 'AI-yordamchilar', 'Onlayn-to‘lov', 'Kataloglar', 'Arizalar Telegramda', 'Xaritalar va sharhlar'],
+    v_glue_chip: 'Bonuslar', v_glue: '8 ta bonus <i>bepul.</i>', v_glue_p: 'Har qanday tarifga kiradi, qo‘shimcha to‘lov va yashirin shartlarsiz.',
+    lf_ex: 'Namuna',
+    save: (s) => `Alohida olgandan ${s} $ arzon`, recommend: 'Optimal',
+    cta_btn: 'Narxni bilish', c_cta_sub: '4 savolga javob bering, narxni Telegramga yuboramiz',
+    foot_h: 'Saytingizni <i>muhokama qilamizmi?</i>', foot_p: 'Telegramga yozing, bir kun ichida javob beramiz.', foot_btn: 'Telegramga yozish',
+    foot_ch: 'Telegram-kanal', foot_city: 'Toshkent'
+  });
+  put('en', {
+    v_lead: 'We build websites that bring in leads, from landing pages to online stores. Every lead goes straight to your Telegram.',
+    works_hint: 'Websites we launched recently. Open a case to see what we did.',
+    pj_open: 'Open the site',
+    types_p: 'Pick a type of site and see an example from our work.', types_case: 'View the case',
+    marquee: ['Websites', 'Telegram bots', 'CRM', 'AI assistants', 'Online payments', 'Catalogs', 'Leads in Telegram', 'Maps and reviews'],
+    v_glue_chip: 'Bonuses', v_glue: '8 bonuses for <i>free.</i>', v_glue_p: 'Included in every plan, no extra fees or hidden terms.',
+    lf_ex: 'Example',
+    save: (s) => `$${s} less than buying separately`, recommend: 'Best fit',
+    cta_btn: 'Get a price', c_cta_sub: 'Answer 4 questions and we’ll send a price in Telegram',
+    foot_h: 'Let’s talk about <i>your website.</i>', foot_p: 'Message us on Telegram, we reply within a day.', foot_btn: 'Message on Telegram',
+    foot_ch: 'Telegram channel', foot_city: 'Tashkent'
+  });
+I.ru.trust[1] = ['до 3', '', 'языков на сайте']; I.uz.trust[1] = ['3 tagacha', '', 'til bitta saytda']; I.en.trust[1] = ['up to 3', '', 'languages per site'];
+  I.ru.ab[3][1] = 'Русский, узбекский и английский, если они вам нужны.';
+  I.uz.ab[3][1] = 'Rus, o‘zbek va ingliz tillari, agar sizga kerak bo‘lsa.';
+  I.en.ab[3][1] = 'Russian, Uzbek and English, if you need them.';
+  I.ru.gains[0][1] = 'Клиент видит услуги и цены и сразу пишет вам, без звонков и ожидания.';
+  I.uz.gains[0][1] = 'Mijoz xizmat va narxlarni ko‘radi va qo‘ng‘iroqsiz, kutmasdan darhol yozadi.';
+  I.en.gains[0][1] = 'Clients see your services and prices and message you right away, no calls or waiting.';
+  const vip = { ru: 'доработка, если нет заявок', uz: 'ariza bo‘lmasa, bepul yaxshilaymiz', en: 'free rework if no leads come' };
+  const row = { ru: 'Доработаем бесплатно, если нет заявок', uz: 'Ariza bo‘lmasa, bepul yaxshilaymiz', en: 'Free rework if no leads come' };
+  for (const l of ['ru', 'uz', 'en']) {
+    const d = I[l];
+    d.plans.forEach((p) => { p.hot = p.name === 'Gold'; if (p.name === 'VIP') p.badge = vip[l]; });
+    const g = d.cmp[2].rows; g[g.length - 1][0] = row[l];
+    d.conn = d.conn.filter((x) => x !== 'iiko');
+    d.dm.url = ['lesyacolor.me', 'Aroma-Team', 'psshop.uz', d.dm.url[3]];
+  }
+})();

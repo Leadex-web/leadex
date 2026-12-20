@@ -29,7 +29,7 @@
   const GAIN_ICON = ['<path d="M3 12h4l3 8 4-16 3 8h4"/>', '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', '<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/>', '<path d="M4 19V9m6 10V5m6 14v-7m4 7H2"/>'];
 
   // ---------- Интеграции ----------
-  const CONN = ['telegram', 'instagram', 'whatsapp', 'google-sheets', 'google', 'yandex', '2gis', 'click', 'payme', 'uzum', 'amocrm', 'bitrix24', '1c', 'moysklad', 'iiko', 'sms'];
+  const CONN = ['telegram', 'instagram', 'whatsapp', 'google-sheets', 'google', 'yandex', '2gis', 'click', 'payme', 'uzum', 'amocrm', 'bitrix24', '1c', 'moysklad', 'sms'];
   function buildMarquee() {
     const set = `<div class="mset">${d().marquee.map((m) => `<span>${esc(m)}${LX.TRI}</span>`).join('')}</div>`;
     const tr = $('track'); tr.innerHTML = set;
@@ -52,7 +52,7 @@
   }
   function buildLf() {
     const t = d(), L = t.sh_leads, n = L.length, at = (i) => L[((i % n) + n) % n];
-    lf.innerHTML = `<div class="lf-card glass tg-msg"><div class="tg-top"><span class="tg-ava">${LOGO}</span><b>${esc(t.v_tg_from)}</b><small class="mono">${esc(t.v_tg_now)}</small></div><div class="lf-msg"></div></div>
+    lf.innerHTML = `<div class="lf-card glass tg-msg"><div class="tg-top"><span class="tg-ava">${LOGO}</span><b>${esc(t.v_tg_from)}</b><small class="lf-ex">${esc(t.lf_ex)}</small></div><div class="lf-msg"></div></div>
       <svg class="lf-line" viewBox="0 0 300 90" preserveAspectRatio="none"><path d="M70 0 C70 60 230 30 230 90"/><path class="hot" d="M70 0 C70 60 230 30 230 90" pathLength="100"/></svg><i class="lf-dot"></i>
       <div class="lf-sheet glass"><p><img src="logos/google-sheets.svg" alt="" width="16" height="16">${esc(t.sh_title)}</p>
       <div class="lf-row lf-h">${t.sh_cols.map((c) => `<span>${esc(c)}</span>`).join('')}</div><div class="lf-rows">${[1, 2, 3].map((k) => lfRow(at(lfI - k), false)).join('')}</div></div>`;
@@ -101,31 +101,20 @@
   const B = (cls, x, y, w, h, html = '') => `<i class="b ${cls}" style="--x:${x};--y:${y};--w:${w};--h:${h}">${html}</i>`;
   const CUR = '<i class="cur" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z"/></svg></i>';
   const TGI = '<svg viewBox="0 0 24 24"><path d="M21 4L3 11l5 2 2 6 3-4 5 4z"/></svg>';
+  const TY_WORK = ['lesya-haircolor', 'aroma-team', 'psshop']; // какая работа показана во вкладке
   function demos() {
     const m = d().dm;
     const cards1 = [5, 36, 67].map((x) => B('card', x, 57, 28, 16) + B('ci', x + 3, 60, 5, 5) + B('g', x + 3, 67, 20, 1.3) + B('g', x + 3, 70, 14, 1.3)).join('');
-    const dm1 = `<div class="dm dm1"><div class="pg">${B('k', 5, 2.6, 10, 2)}${[58, 69, 80].map((x) => B('g', x, 3, 8, 1.2)).join('')}
-      ${B('k2', 5, 13, 40, 3.6)}${B('k2', 5, 18.4, 30, 3.6)}${B('g', 5, 25, 36, 1.3)}${B('g', 5, 27.6, 28, 1.3)}${B('btn', 5, 32, 18, 5, esc(m.order))}
-      ${B('ph', 52, 10, 43, 34)}${B('k2', 5, 51, 26, 2.6)}${cards1}
-      ${B('fm', 5, 78, 90, 30)}${B('k2', 10, 83, 34, 3)}${B('g', 10, 88, 26, 1.3)}${B('in', 10, 93, 26, 5)}${B('in', 38, 93, 26, 5)}${B('btn fb', 66, 93, 24, 5, esc(m.order))}</div>
-      <i class="toast">${TGI}<span>${esc(m.sent)}</span></i>${CUR}</div>`;
-    const cards2 = [[5, 23], [36, 23], [67, 23], [5, 42], [36, 42], [67, 42]].map(([x, y], i) => `<i class="b cd cd${i}" style="--x:${x};--y:${y};--w:28;--h:17.5">${B('ph p' + i, 1.2, 1.2, 9, 15.1)}${B('k2', 12, 2, 14, 1.5)}${B('g', 12, 5, 10, 1.2)}${B('k', 12, 9, 8, 1.6)}${B('btn sm' + (i ? '' : ' fb'), 15.5, 12.5, 11, 3.6, esc(m.buy))}</i>`).join('');
-    const dm2 = `<div class="dm dm2">${B('k', 5, 2.6, 10, 2)}${[58, 69, 80].map((x) => B('g', x, 3, 8, 1.2)).join('')}${B('k2', 5, 10, 30, 3.2)}
-      ${B('fl c1', 5, 16, 9, 4.4, esc(m.all))}${B('fl c2', 15.5, 16, 13, 4.4, esc(m.f1))}${B('fl', 30, 16, 11, 4.4, esc(m.f2))}${cards2}
-      <i class="toast">${TGI}<span>${esc(m.sent)}</span></i>${CUR}</div>`;
-    const bag = '<svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>';
-    const dm3 = `<div class="dm dm3">${B('k', 5, 2.6, 12, 2)}${B('in', 35, 2, 30, 3.4)}${B('cart', 88, 1.6, 4, 4, bag)}${B('bd', 91, .8, 2.6, 2.6, '1')}
-      ${B('g', 5, 9, 22, 1.2)}${B('ph', 5, 13, 40, 46)}${B('k2', 50, 14, 38, 3.4)}${B('k2', 50, 19, 26, 3.4)}${B('g', 50, 25, 16, 1.3)}
-      ${B('pr', 50, 29, 40, 4, `299 000 <small>${esc(m.sum)}</small>`)}${B('g', 50, 35, 40, 1.3)}${B('g', 50, 37.6, 34, 1.3)}${B('btn fb', 50, 42, 24, 5.4, esc(m.cart))}
-      <i class="b dr" style="--x:58;--y:0;--w:42;--h:62.5">${B('k2', 4, 4, 20, 2.6)}${B('ph', 4, 10, 8, 8)}${B('k2', 14, 11, 20, 1.4)}${B('g', 14, 14.5, 12, 1.3)}${B('ln', 4, 22, 34, .2)}
-        ${B('tx', 4, 25, 16, 2.4, esc(m.total))}${B('tx r', 20, 25, 18, 2.4, '299 000')}${B('tx mu', 4, 31, 20, 2, esc(m.pay))}
-        ${B('py click', 4, 35, 34, 5, 'Click')}${B('py payme', 4, 41.5, 34, 5, 'Payme')}${B('py uzum', 4, 48, 34, 5, 'Uzum')}
-        <i class="b paid" style="--x:0;--y:0;--w:42;--h:62.5"><b>✓</b><span>${esc(m.paid)}</span></i></i>${CUR}</div>`;
+    // Лендинг, каталог и магазин показываем на настоящих работах (works.js), рисованным остаётся только бот
+    const real = TY_WORK.map((id, i) => {
+      const w = (window.WORKS || []).find((x) => x.id === id); if (!w) return '';
+      return `<div class="dm dmr dm${i + 1}"><img class="dmr-s" src="${esc(sm(w.shot))}" srcset="${esc(sm(w.shot))} 900w, ${esc(w.shot)} 2016w" sizes="(max-width:1000px) 95vw, 700px" alt="" loading="lazy"><span class="dmr-p"><img src="${esc(sm(w.phones[i === 1 ? 1 : 0]))}" alt="" loading="lazy"></span><i class="toast">${TGI}<span>${esc(m.sent)}</span></i></div>`;
+    }).join('');
     const dm4 = `<div class="dm dm4">${B('phn', 33, 1.5, 34, 59.5)}${B('chat', 34, 2.5, 32, 57.5)}${B('hd', 34, 2.5, 32, 6.5)}${B('ava', 36, 3.8, 4, 4, 'L')}${B('tx', 41.5, 3.7, 20, 2.2, esc(m.bot))}${B('g', 41.5, 6.3, 10, 1)}
       ${B('bb a1', 36, 11, 25, 6, esc(m.bot1))}${B('kb a2', 36, 18, 13, 4, esc(m.cat))}${B('kb a2 fb', 50, 18, 13, 4, esc(m.bot2))}${B('ub a3', 49, 24.5, 15, 4.4, esc(m.bot2))}
       ${B('bb a4', 36, 30.5, 22, 4.4, esc(m.bot3))}${['10:00', '12:30', '15:00'].map((t, i) => B('kb a5' + (i === 2 ? ' fb2' : ''), 36 + i * 9.2, 36, 8.4, 4, t)).join('')}
       ${B('ub a6', 55, 42, 9, 4.4, '15:00')}${B('bb ok a7', 36, 48, 26, 5, '✓ ' + esc(m.bot4))}${B('foot', 34, 54.5, 32, 5)}${B('g', 36, 56.6, 16, 1.2)}${CUR}</div>`;
-    return dm1 + dm2 + dm3 + dm4;
+    return real + dm4;
   }
   let tyK = 0, tyAuto = true;
   function buildTypes() {
@@ -146,7 +135,7 @@
     if (row.scrollWidth > row.clientWidth) row.scrollTo({ left: tb.offsetLeft - row.offsetLeft - 18, behavior: 'smooth' });
     $('ty').querySelector('.bw-url').textContent = t.dm.url[i];
     $('ty').querySelector('.ty-info').innerHTML = `<p>${esc(x[2])}</p><ul>${x[3].map((li) => `<li>${LX.CHECK}<span>${esc(li)}</span></li>`).join('')}</ul>
-      <button type="button" class="btn btn-acc" data-quiz>${esc(t.types_btn)} <span aria-hidden="true">→</span></button>`;
+      <button type="button" class="btn btn-acc" data-quiz>${esc(t.types_btn)} <span aria-hidden="true">→</span></button>${TY_WORK[i] ? `<a class="ty-case" href="case.html?id=${TY_WORK[i]}">${esc(t.types_case)} ↗</a>` : ''}`;
   }
   $('ty').addEventListener('click', (e) => { const b = e.target.closest('[data-ty]'); if (b) { tyAuto = false; showType(+b.dataset.ty); } });
   $('ty').addEventListener('animationend', (e) => { if (e.animationName === 'ty-prog') showType(tyAuto ? (tyK + 1) % d().types.length : tyK); });
@@ -195,16 +184,6 @@
     })(t0);
     setTimeout(() => { el.textContent = text; }, ms + 300);
   }
-  onView($('speed'), () => grow('#speed i'));
-  onView($('stats'), () => {
-    grow('#stats .line i');
-    document.querySelectorAll('#stats [data-n]').forEach((s) => count(s, s.dataset.n, 1400));
-  });
-  if (!reduce) {
-    let tick = 0;
-    setInterval(() => { tick++; $('langdemo').dataset.i = tick % 3; $('dev').dataset.i = tick % 3; }, 2200);
-  }
-
   // ---------- Тексты, которые зависят от языка ----------
   function render() {
     const t = d();
@@ -219,8 +198,6 @@
     buildTypes();
     buildInd();
     $('ab-cards').innerHTML = t.ab.map(([h, p]) => `<div class="ab-c reveal"><b>${esc(h)}</b>${esc(p)}</div>`).join('');
-    $('speed').innerHTML = t.v_speed.map((s, i) => `<div><span>${esc(s)}</span><span class="tr"><i data-w="${[96, 100, 98][i]}"></i></span><b>${[96, 100, 98][i]}</b></div>`).join('');
-    $('stats').innerHTML = t.v_stats.map(([n, u, p], i) => `<div class="reveal"><b><span data-n="${esc(n)}">${esc(n)}</span><small>${esc(u)}</small></b><p>${esc(p)}</p><div class="line"><i data-w="${[45, 60, 100, 80, 70][i]}"></i></div></div>`).join('');
     seen.forEach((fn) => fn());
     document.querySelectorAll('[data-stg]').forEach((b) => b.setAttribute('aria-label', +b.dataset.stg < 0 ? t.steps_prev : t.steps_next));
     stgArr();

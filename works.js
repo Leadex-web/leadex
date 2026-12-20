@@ -6,19 +6,6 @@
 // langs — на каких языках сайт клиента (по умолчанию RU · UZ · EN).
 window.WORKS = [
   {
-    id: 'aroma-team', url: 'https://leadex-web.github.io/aroma-team/', langs: 'RU · UZ',
-    logo: { img: 'img/aroma-logo.webp', name: 'AROMA-TEAM', sub: 'Lovely fragrance', round: true, glow: '#b03cc8' },
-    cover: 'img/aroma-cover.webp', shot: 'img/aroma-main.webp', phones: ['img/aroma-phone-1.webp', 'img/aroma-phone-2.webp', 'img/aroma-phone-3.webp'],
-    ru: { name: 'Aroma-Team', niche: 'Ароматизация помещений', about: 'Компания из Ташкента: подбирает ароматы и устанавливает аромадиффузоры для магазинов, отелей, ресторанов и офисов в пяти городах Узбекистана.' },
-    uz: { name: 'Aroma-Team', niche: 'Xonalarni xushbo‘ylash', about: 'Toshkentdagi kompaniya: O‘zbekistonning beshta shahrida do‘konlar, mehmonxonalar, restoranlar va ofislar uchun xushbo‘y hidlar tanlaydi hamda aromadiffuzorlar o‘rnatadi.' },
-    en: { name: 'Aroma-Team', niche: 'Ambient scenting', about: 'A Tashkent company that selects fragrances and installs scent diffusers for shops, hotels, restaurants and offices in five cities of Uzbekistan.' },
-    done: {
-      ru: [['Каталог диффузоров', 'Фильтр по площади и сортировка по цене'], ['Каталог ароматов', 'Фильтр по типу, ноты каждого аромата'], ['Заявки в Telegram', 'Форма сразу открывает чат с компанией'], ['Два языка: RU и UZ', 'Переключение одной кнопкой'], ['Цены и условия', 'Аппараты, обслуживание, скидка новым клиентам'], ['Версия для телефона', 'Удобно выбирать и заказывать с мобильного']],
-      uz: [['Diffuzorlar katalogi', 'Maydon bo‘yicha filtr, narx bo‘yicha saralash'], ['Hidlar katalogi', 'Turi bo‘yicha filtr, har bir hidning notalari'], ['Arizalar Telegramda', 'Forma kompaniya bilan chatni darhol ochadi'], ['Ikki til: RU va UZ', 'Bir tugma bilan almashtirish'], ['Narxlar va shartlar', 'Qurilmalar, xizmat, yangi mijozlarga chegirma'], ['Telefon uchun versiya', 'Mobil qurilmadan tanlash va buyurtma berish qulay']],
-      en: [['Diffuser catalog', 'Filter by room size, sort by price'], ['Fragrance catalog', 'Filter by type, notes for every scent'], ['Leads in Telegram', 'The form opens a chat with the company'], ['Two languages: RU and UZ', 'Switch with one button'], ['Prices and terms', 'Devices, service, new-client discount'], ['Mobile version', 'Easy to choose and order from a phone']]
-    }
-  },
-  {
     id: 'lesya-haircolor', url: 'https://lesyacolor.me',
     logo: { img: 'img/lesya-logo.webp', wide: true, glow: '#c9a46a' },
     cover: 'img/lesya-cover.webp', shot: 'img/lesya-main.webp', phones: ['img/lesya-phone-1.webp', 'img/lesya-phone-2.webp', 'img/lesya-phone-3.webp'],
@@ -35,13 +22,26 @@ window.WORKS = [
     id: 'psshop', url: 'https://psshop.uz', langs: 'RU · UZ',
     logo: { img: 'img/psshop-logo.webp', name: 'PS SHOP', glow: '#5b3cff' },
     cover: 'img/psshop-cover.webp', shot: 'img/psshop-main.webp', phones: ['img/psshop-phone-1.webp', 'img/psshop-phone-2.webp', 'img/psshop-phone-3.webp'],
-    ru: { name: 'PS SHOP', niche: 'Магазин игр для PlayStation', about: 'Магазин из Ташкента: 311 цифровых игр для PS4 и PS5, подписки PS Plus и аренда PS5. Подключают удалённо, дают гарантию и на связи 24/7.' },
-    uz: { name: 'PS SHOP', niche: 'PlayStation o‘yinlari do‘koni', about: 'Toshkentdagi do‘kon: PS4 va PS5 uchun 311 ta raqamli o‘yin, PS Plus obunalari va PS5 ijarasi. Masofadan ulab beradi, kafolat beradi va 24/7 aloqada.' },
-    en: { name: 'PS SHOP', niche: 'PlayStation game store', about: 'A Tashkent store with 311 digital games for PS4 and PS5, PS Plus subscriptions and PS5 rental. Remote setup, warranty and 24/7 support.' },
+    ru: { name: 'PS SHOP', niche: 'Магазин игр для PlayStation', about: 'Магазин из Ташкента: более 300 цифровых игр для PS4 и PS5, подписки PS Plus и аренда PS5. Подключают удалённо, дают гарантию и на связи 24/7.' },
+    uz: { name: 'PS SHOP', niche: 'PlayStation o‘yinlari do‘koni', about: 'Toshkentdagi do‘kon: PS4 va PS5 uchun 300 dan ortiq raqamli o‘yin, PS Plus obunalari va PS5 ijarasi. Masofadan ulab beradi, kafolat beradi va 24/7 aloqada.' },
+    en: { name: 'PS SHOP', niche: 'PlayStation game store', about: 'A Tashkent store with over 300 digital games for PS4 and PS5, PS Plus subscriptions and PS5 rental. Remote setup, warranty and 24/7 support.' },
     done: {
-      ru: [['Каталог на 311 игр', 'Фильтры: PS4/PS5, хиты, новинки, VR, русская озвучка'], ['Страница каждой игры', 'Обложка, версии и цены для PS4 и PS5'], ['Корзина и поиск', 'Найти игру и оформить заказ за минуту'], ['Подписки и аренда PS5', 'Отдельные разделы с ценами и условиями'], ['Чат-помощник', 'Отвечает на вопросы и помогает выбрать игру'], ['Два языка: RU и UZ', 'Переключение одной кнопкой']],
-      uz: [['311 ta o‘yinli katalog', 'Filtrlar: PS4/PS5, xitlar, yangiliklar, VR, rus tilida ovoz'], ['Har bir o‘yin sahifasi', 'Muqova, PS4 va PS5 uchun versiyalar va narxlar'], ['Savat va qidiruv', 'O‘yinni topish va bir daqiqada buyurtma berish'], ['Obunalar va PS5 ijarasi', 'Narxlar va shartlar bilan alohida bo‘limlar'], ['Chat-yordamchi', 'Savollarga javob beradi va o‘yin tanlashga yordam beradi'], ['Ikki til: RU va UZ', 'Bir tugma bilan almashtirish']],
-      en: [['Catalog of 311 games', 'Filters: PS4/PS5, hits, new, VR, Russian voice-over'], ['A page for every game', 'Cover, PS4 and PS5 editions and prices'], ['Cart and search', 'Find a game and order in a minute'], ['Subscriptions and PS5 rental', 'Separate sections with prices and terms'], ['Chat assistant', 'Answers questions and helps pick a game'], ['Two languages: RU and UZ', 'Switch with one button']]
+      ru: [['Каталог: более 300 игр', 'Фильтры: PS4/PS5, хиты, новинки, VR, русская озвучка'], ['Страница каждой игры', 'Обложка, версии и цены для PS4 и PS5'], ['Корзина и поиск', 'Найти игру и оформить заказ за минуту'], ['Подписки и аренда PS5', 'Отдельные разделы с ценами и условиями'], ['Чат-помощник', 'Отвечает на вопросы и помогает выбрать игру'], ['Два языка: RU и UZ', 'Переключение одной кнопкой']],
+      uz: [['300 dan ortiq o‘yinli katalog', 'Filtrlar: PS4/PS5, xitlar, yangiliklar, VR, rus tilida ovoz'], ['Har bir o‘yin sahifasi', 'Muqova, PS4 va PS5 uchun versiyalar va narxlar'], ['Savat va qidiruv', 'O‘yinni topish va bir daqiqada buyurtma berish'], ['Obunalar va PS5 ijarasi', 'Narxlar va shartlar bilan alohida bo‘limlar'], ['Chat-yordamchi', 'Savollarga javob beradi va o‘yin tanlashga yordam beradi'], ['Ikki til: RU va UZ', 'Bir tugma bilan almashtirish']],
+      en: [['Catalog of 300+ games', 'Filters: PS4/PS5, hits, new, VR, Russian voice-over'], ['A page for every game', 'Cover, PS4 and PS5 editions and prices'], ['Cart and search', 'Find a game and order in a minute'], ['Subscriptions and PS5 rental', 'Separate sections with prices and terms'], ['Chat assistant', 'Answers questions and helps pick a game'], ['Two languages: RU and UZ', 'Switch with one button']]
+    }
+  },
+  {
+    id: 'aroma-team', url: 'https://leadex-web.github.io/aroma-team/', langs: 'RU · UZ',
+    logo: { img: 'img/aroma-logo.webp', name: 'AROMA-TEAM', sub: 'Lovely fragrance', round: true, glow: '#b03cc8' },
+    cover: 'img/aroma-cover.webp', shot: 'img/aroma-main.webp', phones: ['img/aroma-phone-1.webp', 'img/aroma-phone-2.webp', 'img/aroma-phone-3.webp'],
+    ru: { name: 'Aroma-Team', niche: 'Ароматизация помещений', about: 'Компания из Ташкента: подбирает ароматы и устанавливает аромадиффузоры для магазинов, отелей, ресторанов и офисов в пяти городах Узбекистана.' },
+    uz: { name: 'Aroma-Team', niche: 'Xonalarni xushbo‘ylash', about: 'Toshkentdagi kompaniya: O‘zbekistonning beshta shahrida do‘konlar, mehmonxonalar, restoranlar va ofislar uchun xushbo‘y hidlar tanlaydi hamda aromadiffuzorlar o‘rnatadi.' },
+    en: { name: 'Aroma-Team', niche: 'Ambient scenting', about: 'A Tashkent company that selects fragrances and installs scent diffusers for shops, hotels, restaurants and offices in five cities of Uzbekistan.' },
+    done: {
+      ru: [['Каталог диффузоров', 'Фильтр по площади и сортировка по цене'], ['Каталог ароматов', 'Фильтр по типу, ноты каждого аромата'], ['Заявки в Telegram', 'Форма сразу открывает чат с компанией'], ['Два языка: RU и UZ', 'Переключение одной кнопкой'], ['Цены и условия', 'Аппараты, обслуживание, скидка новым клиентам'], ['Версия для телефона', 'Удобно выбирать и заказывать с мобильного']],
+      uz: [['Diffuzorlar katalogi', 'Maydon bo‘yicha filtr, narx bo‘yicha saralash'], ['Hidlar katalogi', 'Turi bo‘yicha filtr, har bir hidning notalari'], ['Arizalar Telegramda', 'Forma kompaniya bilan chatni darhol ochadi'], ['Ikki til: RU va UZ', 'Bir tugma bilan almashtirish'], ['Narxlar va shartlar', 'Qurilmalar, xizmat, yangi mijozlarga chegirma'], ['Telefon uchun versiya', 'Mobil qurilmadan tanlash va buyurtma berish qulay']],
+      en: [['Diffuser catalog', 'Filter by room size, sort by price'], ['Fragrance catalog', 'Filter by type, notes for every scent'], ['Leads in Telegram', 'The form opens a chat with the company'], ['Two languages: RU and UZ', 'Switch with one button'], ['Prices and terms', 'Devices, service, new-client discount'], ['Mobile version', 'Easy to choose and order from a phone']]
     }
   }
 ];

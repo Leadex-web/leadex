@@ -64,7 +64,7 @@
         <a ${sec('works')} data-i18n="nav_works"></a>
         <a ${sec('prices')} data-i18n="nav_prices"></a>
         <a ${sec('steps')} data-i18n="nav_steps"></a>
-        <a class="btn btn-acc nav-call" href="${TEL}" data-call data-i18n="discuss"></a>
+        <a class="btn btn-acc nav-call" href="${esc(window.LEADEX.manager)}" target="_blank" rel="noopener" data-i18n="discuss"></a>
       </nav>
       <div class="head-right">
         <div class="lang" role="group" aria-label="Language">
@@ -72,7 +72,7 @@
           <button type="button" data-lang="uz">UZ</button>
           <button type="button" data-lang="en">EN</button>
         </div>
-        <a class="btn btn-acc btn-sm head-cta" href="${TEL}" data-call data-i18n="discuss"></a>
+        <a class="btn btn-acc btn-sm head-cta" href="${esc(window.LEADEX.manager)}" target="_blank" rel="noopener" data-i18n="discuss"></a>
         <button type="button" class="burger" aria-expanded="false" aria-controls="nav">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
@@ -107,13 +107,15 @@
 
   function footer() {
     const L = window.LEADEX;
+    // Черта из знака режет слово LEADEX: второй слой .ft-cut повторяет слово белым внутри чёрной черты
     return `
     <footer class="footer">
-      <div class="wrap f-row">
-        <div><b data-i18n="foot_h"></b><span data-i18n="foot_p"></span></div>
-        <div><div class="f-links">${link(L.telegram, 'Telegram')}${link(L.instagram, 'Instagram')}<a href="${TEL}">${esc(L.phone)}</a></div><p class="f-copy" data-i18n="copy"></p></div>
+      <div class="ft-line" aria-hidden="true"><div class="ft-cut"><span class="ft-word">LEADEX</span></div></div>
+      <div class="wrap ft-top">
+        <div class="ft-main"><h2 data-i18n-html="foot_h"></h2><p data-i18n="foot_p"></p>${link(L.manager, '<span data-i18n="foot_btn"></span> <span aria-hidden="true">→</span>', 'btn btn-acc')}</div>
+        <div class="ft-links"><a href="${TEL}">${esc(L.phone)}</a>${link(L.manager, '@' + esc(L.manager.split('/').pop()))}${link(L.telegram, '<span data-i18n="foot_ch"></span>')}${link(L.instagram, 'Instagram')}<small>© ${new Date().getFullYear()} Leadex, <span data-i18n="foot_city"></span></small></div>
       </div>
-      <span class="giant" aria-hidden="true">LEADE<span>X</span></span>
+      <span class="ft-word" aria-hidden="true">LEADEX</span>
     </footer>`;
   }
 

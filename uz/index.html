@@ -37,18 +37,19 @@
 <link rel="preload" href="fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css?v=2029a">
 <link rel="stylesheet" href="vendor/lenis.css?v=1331">
-<link rel="stylesheet" href="site.css?v=3017a">
+<link rel="stylesheet" href="site.css?v=3142a">
 </head>
 <body class="home">
 <script src="preloader.js?v=3001a"></script>
 <main>
   <!-- Первый экран -->
   <section id="top" class="wrap hero">
+    <i class="hero-line" aria-hidden="true"></i>
     <div class="hero-g">
-      <div>
+      <div class="hero-t">
         <p class="chip in"><i></i><span data-i18n="hero_chip">Saytlar studiyasi · Toshkent</span></p>
         <h1 class="in" style="animation-delay:.08s" data-i18n-html="v_h1">Lidlar va <i>voronkalar</i> ekspertlari.</h1>
-        <p class="lead in" style="animation-delay:.16s" data-i18n="v_lead">Nima bilan shug‘ullanishingizdan qat’i nazar, biznesingizga mos har qanday murakkablikdagi saytni yig‘ib beramiz: oddiy vizitkadan internet-do‘kongacha.</p>
+        <p class="lead in" style="animation-delay:.16s" data-i18n="v_lead">Ariza olib keladigan saytlar qilamiz: lendingdan internet-do‘kongacha. Har bir ariza darhol Telegramingizga keladi.</p>
         <div class="actions in" style="animation-delay:.24s">
           <button type="button" class="btn btn-acc" data-quiz><span data-i18n="v_btn1">Loyihani muhokama qilish</span> <span aria-hidden="true">→</span></button>
           <a class="btn btn-line" href="builder.html" data-i18n="bd_cta">O‘z saytingizni yig‘ing</a>
@@ -64,7 +65,7 @@
   <section id="works" class="wrap works-sec">
     <div class="sec-row">
       <div><p class="chip"><i></i><span data-i18n="works_chip">Portfolio</span></p><h2 class="v-h reveal" data-i18n="works_title">So‘nggi loyihalarimiz</h2></div>
-      <p class="v-p" data-i18n="works_hint">Yaqinda ishga tushirgan saytlarimiz. Keysni oching — nima qilganimiz va qanday natija berganini aytib beramiz.</p>
+      <p class="v-p" data-i18n="works_hint">Yaqinda ishga tushirgan saytlarimiz. Keysni oching, nima qilganimizni ko‘rsatamiz.</p>
     </div>
     <!-- Последние проекты лесенкой: скриншот в рамке браузера + описание (home.js) -->
     <ol class="pj" id="sc"></ol>
@@ -74,7 +75,7 @@
   <section id="types" class="wrap v-sec">
     <div class="sec-row">
       <div><p class="chip"><i></i><span data-i18n="types_chip">Nima qilamiz</span></p><h2 class="v-h reveal" data-i18n-html="types_h">Qanday saytlar <i>qilamiz.</i></h2></div>
-      <p class="v-p" data-i18n="types_p">Sayt turini tanlang — qanday ishlashini ko‘rsatamiz.</p>
+      <p class="v-p" data-i18n="types_p">Sayt turini tanlang va ishlarimizdan namuna ko‘ring.</p>
     </div>
     <div class="ty reveal" id="ty"></div>
   </section>
@@ -110,25 +111,17 @@
   <section class="wrap v-sec" id="bn">
     <div class="bn-head">
       <div>
-        <p class="chip"><i></i><span data-i18n="v_glue_chip">sayt nima uchun</span></p>
-        <h2 class="v-h reveal" data-i18n-html="v_glue">Biz vizitka sotmaymiz. Biz biznesni <i>ishga tushiramiz.</i></h2>
+        <p class="chip"><i></i><span data-i18n="v_glue_chip">Bonuslar</span></p>
+        <h2 class="v-h reveal" data-i18n-html="v_glue">8 ta bonus <i>bepul.</i></h2>
       </div>
-      <p class="v-p" data-i18n="v_glue_p">Leadex’ning har bir mijozi bonuslar to‘plamini bepul oladi — qo‘shimcha to‘lov va yashirin shartlarsiz.</p>
+      <p class="v-p" data-i18n="v_glue_p">Har qanday tarifga kiradi, qo‘shimcha to‘lov va yashirin shartlarsiz.</p>
     </div>
     <div class="bn-grid stagger" id="bn-grid"></div>
   </section>
 
   <!-- Telegram + таблица -->
   <section class="wrap v-sec duo">
-    <div class="glass tg reveal">
-      <div class="tg-top"><span class="tg-ava">L</span><b data-i18n="v_tg_from">Leadex · bot</b><small class="mono" data-i18n="v_tg_now">hozir</small></div>
-      <div class="tg-msg">
-        <p class="tg-title" data-i18n="v_tg_msg">Saytdan yangi ariza</p>
-        <dl><dt data-i18n="v_tg_lwho">Mijoz:</dt><dd data-i18n="v_tg_who">Madina, +998 90 *** ** 12</dd><dt data-i18n="v_tg_lwhat">Xizmat:</dt><dd data-i18n="v_tg_what">Manikyur, ertaga 15:00 da</dd></dl>
-        <div class="tg-btns"><span class="b-acc">✓ <span data-i18n="v_tg_b1">Qo‘ng‘iroq</span></span><span>⏸ <span data-i18n="v_tg_b2">Keyinroq</span></span></div>
-      </div>
-    </div>
-    <div>
+    <div class="duo-t"><div>
       <h3 class="v-h3 reveal" data-i18n-html="v_tg_h">Arizalar siz <i>allaqachon</i> bor joyda</h3>
       <p class="v-p" data-i18n="v_tg_p">Admin panelga kirish shart emas. Ariza Telegramga keladi — mijozga bir bosishda javob berasiz.</p>
     </div>
@@ -136,40 +129,20 @@
       <h3 class="v-h3 reveal" data-i18n-html="v_bars_h">Har bir ariza <i>hisobda</i></h3>
       <p class="v-p" data-i18n="v_bars_p">Saytdan kelgan har bir ariza mijozning barcha ma’lumotlari bilan avtomatik Google Jadvalga saqlanadi va shu zahoti Telegram-botga ham keladi.</p>
     </div>
+    </div>
     <div class="lf reveal" id="lf" aria-hidden="true"></div>
   </section>
 
   <!-- О нас -->
   <section class="wrap" id="about">
     <div class="ab-box reveal">
+      <i class="ab-line" aria-hidden="true"></i>
       <div class="ab-logo"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 24 L12 4 L16 4 L8 24 Z" fill="#fff"/><path d="M15 24 L22 24 L18.5 15 Z" fill="#E01628"/></svg></div>
       <h2 class="ab-h" data-i18n="ab_h">Nega Leadex.</h2>
       <div class="ab-cards stagger" id="ab-cards"></div>
     </div>
   </section>
 
-  <!-- Надёжность -->
-  <section class="wrap v-sec">
-    <div class="sec-row">
-      <div><p class="chip"><i></i><span data-i18n="v_bento_chip">ishonchlilik</span></p><h2 class="v-h reveal" data-i18n-html="v_bento_h">Har bir <i>pikselni</i> puxta ishlaymiz.</h2></div>
-      <p class="v-p" data-i18n="v_bento_p">Tez yuklanish, uchta til va istalgan qurilmada qulaylik — telefon, kompyuter, planshet. Mijozga saytingizdan foydalanish yoqimli bo‘lishi uchun har bir detalni puxta ishlaymiz.</p>
-    </div>
-    <div class="bento stagger">
-      <div class="bc reveal"><h4 data-i18n="v_b1">Har bir saytda uchta til</h4><p data-i18n="v_b1p">Rus, o‘zbek va ingliz tillari — mijoz bir tugma bilan o‘zi tanlaydi</p>
-        <div class="langdemo" id="langdemo" aria-hidden="true"><span>RU</span><span>UZ</span><span>EN</span><i></i></div></div>
-      <div class="bc reveal"><h4 data-i18n="v_b2">Bir zumda ochiladi</h4><p data-i18n="v_b2p">Ortiqchasiz yengil sahifalar. Sust mobil internetda ham.</p>
-        <div class="speed" id="speed"></div></div>
-      <div class="bc reveal"><h4 data-i18n="v_b3">Istalgan qurilmada qulay</h4><p data-i18n="v_b3p">Telefon, planshet yoki kompyuter — sayt hamma joyda birdek qulay</p>
-        <div class="dev" id="dev" aria-hidden="true"><div class="dev-f"><u></u><b></b><span><i></i><i></i><i></i></span></div></div></div>
-    </div>
-  </section>
-
-  <!-- Цифры -->
-  <section class="wrap v-sec" style="padding-top:0">
-    <p class="chip"><i></i><span data-i18n="v_stats_chip">raqamlarda</span></p>
-    <h2 class="v-h reveal" data-i18n-html="v_stats_h"><i>Raqamlar</i> bilan gapiramiz.</h2>
-    <div class="stats stagger" id="stats"></div>
-  </section>
   <!-- Тарифы -->
   <section id="prices" class="wrap v-sec">
     <div class="center">
@@ -187,14 +160,13 @@
     <p class="parts reveal" data-i18n="parts">Saytni qismlab yig‘ish ham mumkin — tarif olish shart emas. Lekin tarif bilan arzonroq tushadi.</p>
     <p class="parts-link reveal"><a href="builder.html" data-i18n="bd_parts_link">Konstruktorda yig‘ish →</a></p>
     <p class="free-all" id="free-all"></p>
-    <div class="extras reveal">
-      <p data-i18n="extras_title">Integratsiyalar va qo‘shimcha xizmatlar</p>
+    <details class="extras reveal">
+      <summary data-i18n="extras_title">Integratsiyalar va qo‘shimcha xizmatlar</summary>
       <small class="xsub" data-i18n="extras_sub">Istalgan tarifga qo‘shish yoki saytni o‘zingizga moslab yig‘ish mumkin</small>
       <p class="xnote" data-i18n="extras_note">Integratsiyalarning bir qismi tariflarga allaqachon kiritilgan — alohida sotib olish shart emas.</p>
       <div class="xgrid" id="extras"></div>
-    </div>
+    </details>
     <div class="bm">
-      <div class="bonus reveal" id="bonus"></div>
       <div class="glass monthly reveal" id="monthly"></div>
     </div>
     <div class="perks reveal" id="perks"></div>
@@ -237,14 +209,14 @@
   </section>
 </main>
 
-<script src="i18n.js?v=3019a"></script>
+<script src="i18n.js?v=3142a"></script>
 <script src="content.js"></script>
 <script src="supabase.js"></script>
-<script src="works.js?v=2029a"></script>
+<script src="works.js?v=3142a"></script>
 <script src="vendor/lenis.min.js?v=1331"></script>
-<script src="common.js?v=3018a"></script>
-<script src="home.js?v=3013a"></script>
-<script src="site.js?v=3010a"></script>
+<script src="common.js?v=3142a"></script>
+<script src="home.js?v=3142a"></script>
+<script src="site.js?v=3142a"></script>
 <i id="page-end" hidden></i>
 </body>
 </html>
