@@ -5,15 +5,17 @@
 .bd{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:start}
 
 /* Шаги */
-.bd-steps{display:flex;gap:5px;margin-bottom:18px;overflow-x:auto;scrollbar-width:none}
+.bd-side{container-type:inline-size}
+/* Шаги растянуты на всю ширину колонки и одной высоты с переключателем «Компьютер / Телефон» — панель и превью начинаются на одной линии */
+.bd-steps{display:flex;gap:5px;margin-bottom:14px;overflow-x:auto;scrollbar-width:none}
 .bd-steps::-webkit-scrollbar{display:none}
-.bd-steps button{flex:0 0 auto;display:flex;align-items:center;gap:7px;padding:9px 11px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--soft);font:600 13.5px var(--body);cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.bd-steps button{flex:1 1 auto;justify-content:center;display:flex;align-items:center;gap:6px;height:40px;padding:0 8px;white-space:nowrap;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--soft);font:600 13.5px var(--body);cursor:pointer;transition:border-color .2s,background .2s,color .2s}
 .bd-steps button i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--bg2);font:700 12px var(--mono);font-style:normal;color:var(--ink)}
 .bd-steps button:hover{border-color:var(--ink)}
 .bd-steps [aria-current="step"]{background:var(--ink);border-color:var(--ink);color:#fff}
 .bd-steps [aria-current="step"] i{background:var(--acc);color:#fff}
 .bd-steps button:disabled{opacity:.5;cursor:default}
-@media (max-width:1320px){.bd-steps button:not([aria-current="step"]) span{display:none}}
+@container (max-width:519px){.bd-steps button:not([aria-current="step"]) span{display:none}}
 .bd-panel{padding:26px;border:1px solid var(--line);border-radius:24px;background:#fff}
 .bd-nav{display:flex;justify-content:space-between;gap:10px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
 
@@ -92,15 +94,26 @@
 
 /* Превью */
 .bd-prev{position:sticky;top:96px}
-.bd-tools{display:flex;justify-content:flex-end;margin-bottom:12px}
+.bd-tools{display:flex;justify-content:flex-end;margin-bottom:14px}
 .bd-dev{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--bg2)}
 .bd-dev button{padding:8px 16px;border:0;border-radius:999px;background:none;color:var(--soft);font:600 13px var(--body);cursor:pointer}
 .bd-dev [aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.08)}
 .bd-frame{overflow:hidden;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 40px 80px -50px rgba(14,14,14,.45);transition:max-width .4s var(--ease),border-radius .4s}
-.bd-frame.phone{max-width:340px;margin:0 auto;border:8px solid #111;border-radius:40px}
+/* Режим «Телефон»: корпус iPhone Pro Max — тонкие рамки, Dynamic Island, строка статуса, кнопки по бокам */
+.bdi{display:none}
+.bd-frame.phone{position:relative;overflow:visible;width:min(350px,calc((100vh - 250px) * .4615 + 24px));margin:0 auto;padding:12px;border:0;border-radius:64px;background:#1A1A1C;box-shadow:inset 0 0 0 1.5px #9C978F,inset 0 0 0 4px #3A3936,inset 0 0 0 5px #111,0 50px 90px -40px rgba(14,14,14,.6)}
 .bd-frame.phone .pj-bar{display:none}
+.bd-frame.phone .bdi{display:block}
+.bd-frame.phone .bd-view{height:auto;aspect-ratio:9/19.5;padding-top:50px;border-radius:52px;background:#fff;scrollbar-width:none}
+.bd-frame.phone .bd-view::-webkit-scrollbar{display:none}
+.bdi-sb{position:absolute;z-index:2;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;height:50px;padding:0 9% 0 13%;border-radius:52px 52px 0 0;background:#fff;font:600 15px var(--body);letter-spacing:-.01em;color:#000}
+.bdi-sb svg{width:62px;height:12px;fill:currentColor}
+.bdi-isl{position:absolute;z-index:3;top:23px;left:50%;width:33%;height:29px;transform:translateX(-50%);border-radius:20px;background:#000}
+.bdi-home{position:absolute;z-index:3;bottom:20px;left:50%;width:36%;height:5px;transform:translateX(-50%);border-radius:3px;background:#111;opacity:.85}
+.bdi-btn{position:absolute;width:3px;border-radius:2px;background:linear-gradient(90deg,#6E6A64,#A8A39B)}
+.bdi-btn.a{left:-2.5px;top:17%;height:4.5%}.bdi-btn.b{left:-2.5px;top:25%;height:8%}.bdi-btn.c{left:-2.5px;top:35%;height:8%}
+.bdi-btn.d{right:-2.5px;top:28%;height:12%}.bdi-btn.e{right:-2.5px;top:55%;height:7%}
 .bd-view{height:min(62vh,600px);overflow-y:auto;overscroll-behavior:contain;container-type:inline-size;scrollbar-width:thin}
-.bd-frame.phone .bd-view{height:min(64vh,620px)}
 .bd-sum{margin-top:16px;padding:20px 22px;border-radius:20px;background:var(--ink);color:#fff}
 .bd-sum-row{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
 .bd-sum small{display:block;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#8A8A90}
@@ -223,7 +236,7 @@
   .bd-tools{display:none}
   .bd-frame{order:1}.bd-side{order:2}.bd-sum{order:3;margin-top:0}.bd-note{order:4;margin-top:-12px}
   .bd-view{height:min(52vh,460px)}
-  .bd-frame.phone .bd-view{height:min(58vh,520px)}
+  .bd-frame.phone{width:min(300px,calc(62vh * .4615 + 24px))}
   .bd-mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;border-radius:18px;background:var(--ink);color:#fff;box-shadow:0 16px 40px -12px rgba(0,0,0,.5)}
   .bd-mbar b{font:800 22px var(--head)}
   .bd-mbar small{font-size:13px;color:#C4C4C9}
