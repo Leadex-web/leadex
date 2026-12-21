@@ -124,9 +124,19 @@
   function renderFaq() {
     $('faq').innerHTML = t().faq.map(([q, a], i) => {
       const open = S.faq === i;
-      return `<div class="faq-item lg"><button type="button" data-faq="${i}" aria-expanded="${open}" aria-controls="faq-${i}"><span>${esc(q)}</span><span aria-hidden="true">${open ? '−' : '+'}</span></button>
-        <p id="faq-${i}" ${open ? '' : 'hidden'}>${esc(a)}</p></div>`;
+      return `<div class="faq-item lg${open ? ' open' : ''}"><button type="button" data-faq="${i}" aria-expanded="${open}" aria-controls="faq-${i}"><span>${esc(q)}</span><span class="faq-ic" aria-hidden="true"></span></button>
+        <div class="faq-a" id="faq-${i}" role="region" aria-hidden="${!open}"><div><p>${esc(a)}</p></div></div></div>`;
     }).join('');
+  }
+  // Открыть/закрыть ответ без перерисовки — так работает плавная анимация из site.css
+  function setFaq(i) {
+    S.faq = S.faq === i ? -1 : i;
+    document.querySelectorAll('#faq .faq-item').forEach((el, k) => {
+      const open = S.faq === k;
+      el.classList.toggle('open', open);
+      el.querySelector('button').setAttribute('aria-expanded', open);
+      el.querySelector('.faq-a').setAttribute('aria-hidden', !open);
+    });
   }
 
   document.addEventListener('click', (e) => {
@@ -142,7 +152,7 @@
     const pl = e.target.closest('[data-plan]');
     if (pl) { S.plan = +pl.dataset.plan; renderTable(); updatePay(false); document.querySelector(`[data-plan="${S.plan}"]`).focus(); return; }
     const f = e.target.closest('[data-faq]');
-    if (f) { const i = +f.dataset.faq; S.faq = S.faq === i ? -1 : i; renderFaq(); document.querySelector(`[data-faq="${i}"]`).focus(); }
+    if (f) setFaq(+f.dataset.faq);
   });
 
   LX.init(true);
