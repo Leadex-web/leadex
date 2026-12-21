@@ -151,6 +151,27 @@
   }
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.querySelector('#plans .more-open')) setMore(-1); });
 
+  // «Интеграции и доп. услуги»: блок плавно раскрывается и сворачивается по высоте (как ответы в «Условиях работы»)
+  document.querySelectorAll('details.extras').forEach((el) => {
+    const sum = el.querySelector('summary');
+    el.classList.toggle('is-open', el.open);
+    sum.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (el._anim) el._anim.cancel();
+      const opening = !el.classList.contains('is-open');
+      const from = el.offsetHeight;
+      el.classList.toggle('is-open', opening);
+      if (opening) el.open = true;
+      el.open = false; const closedH = el.offsetHeight; el.open = true;
+      const to = opening ? el.offsetHeight : closedH;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.open = opening; return; }
+      el.style.overflow = 'hidden';
+      el._anim = el.animate({ height: [from + 'px', to + 'px'] }, { duration: 450, easing: 'cubic-bezier(.2,.8,.2,1)' });
+      el._anim.onfinish = () => { el._anim = null; el.style.overflow = ''; el.open = opening; };
+      el._anim.oncancel = () => { el._anim = null; el.style.overflow = ''; };
+    });
+  });
+
   document.addEventListener('click', (e) => {
     const more = e.target.closest('[data-more]');
     if (more) { setMore(more.closest('.plan').classList.contains('more-open') ? -1 : +more.dataset.more); return; }

@@ -761,8 +761,11 @@ a.it:hover{border-color:var(--acc);transform:translateY(-3px);color:var(--ink)}
 .bm{grid-template-columns:1fr}
 .extras>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;font:800 24px var(--head);letter-spacing:-.02em}
 .extras>summary::-webkit-details-marker{display:none}
-.extras>summary::after{content:'+';font:400 30px/1 var(--head);color:var(--acc)}
-.extras[open]>summary::after{content:'−'}
+.extras>summary::after{content:'';flex-shrink:0;width:24px;height:24px;background:linear-gradient(var(--acc),var(--acc)) center/18px 2px no-repeat,linear-gradient(var(--acc),var(--acc)) center/2px 18px no-repeat;transition:transform .4s cubic-bezier(.2,.8,.2,1),background-size .4s cubic-bezier(.2,.8,.2,1)}
+.extras.is-open>summary::after{transform:rotate(180deg);background-size:18px 2px,2px 0}
+.extras>:not(summary){transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.extras:not(.is-open)>:not(summary){opacity:0;transform:translateY(-8px)}
+@media (prefers-reduced-motion:reduce){.extras>summary::after,.extras>:not(summary){transition:none}}
 .extras[open]>summary{margin-bottom:8px}
 .cbtn-w{grid-column:1/-1;background:var(--acc);border-color:var(--acc)}
 .cbtn-w:hover{background:var(--acc-d)}
