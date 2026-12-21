@@ -940,12 +940,18 @@ a.it:hover{border-color:var(--acc);transform:translateY(-3px);color:var(--ink)}
 .pay2-b [aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:#fff}
 .pay2-b [data-pay="split"][aria-pressed="true"] em{background:rgba(255,255,255,.14);color:#fff}
 .plan .note{min-height:0}
-.plan-more{margin:14px 0 20px;border-top:1px solid var(--line)}
-.plan-more>summary{display:flex;justify-content:space-between;align-items:center;padding:14px 0 2px;cursor:pointer;list-style:none;font-weight:600;font-size:15px}
-.plan-more>summary::-webkit-details-marker{display:none}
-.plan-more>summary::after{content:"+";font:600 20px var(--body);color:var(--acc)}
-.plan-more[open]>summary::after{content:"−"}
-.plan-more[open]>summary{margin-bottom:12px}
+.plan-more{position:relative;margin:14px 0 20px;border-top:1px solid var(--line)}
+.pm-btn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0 0;border:0;background:none;cursor:pointer;text-align:left;font:600 15px var(--body);color:var(--ink)}
+.pm-btn .faq-ic{position:relative;flex-shrink:0;width:28px;height:28px;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.plan.more-open{position:relative;z-index:6}
+.plan.more-open .pm-btn .faq-ic{transform:rotate(180deg)}
+.plan.more-open .pm-btn .faq-ic::after{transform:rotate(0deg)}
+/* Список выезжает панелью поверх карточки (кнопка «Выбрать» и всё ниже остаются на месте) */
+.pm-pop{position:absolute;top:calc(100% + 10px);left:-14px;right:-14px;z-index:6;display:grid;grid-template-rows:0fr;visibility:hidden;border-radius:18px;background:#fff;box-shadow:0 24px 60px -18px rgba(14,14,16,.28),0 0 0 1px var(--line);opacity:0;transform:translateY(-6px);transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1),opacity .3s,transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}
+.pm-pop>div{overflow:hidden;min-height:0}
+.pm-in{padding:18px 16px 20px}
+.plan.more-open .pm-pop{grid-template-rows:1fr;visibility:visible;opacity:1;transform:none;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1),opacity .25s,transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s}
+@media (prefers-reduced-motion:reduce){.pm-pop{transition:none}}
 @media (max-width:700px){.paths{grid-template-columns:1fr}.path{padding:18px}.path strong{font-size:19px}.pay2-b b{font-size:16px}}
 /* 22–25. Этапы: страница листается свободно, стрелки под карточками, кнопка на стыке */
 .stg-sec{position:relative;overflow-x:clip;overflow-y:visible;margin-bottom:80px;padding-bottom:110px}

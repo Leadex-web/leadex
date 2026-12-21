@@ -24,11 +24,12 @@
         <p class="term">${esc(p.term)}</p>
         <p class="who">${esc(p.who)}</p>
         <p class="note" data-note="${i}"></p>
-        <details class="plan-more"><summary>${esc(d.plan_more)}</summary>
+        <div class="plan-more"><button type="button" class="pm-btn" data-more="${i}" aria-expanded="false" aria-controls="pm-${i}">${esc(d.plan_more)}<span class="faq-ic" aria-hidden="true"></span></button>
+        <div class="pm-pop" id="pm-${i}" aria-hidden="true"><div><div class="pm-in">
         <p class="lead-in">${esc(p.lead)}</p>
         <ul class="checks">${p.items.map((x) => `<li>${CHECK}<span>${esc(x)}</span></li>`).join('')}</ul>
         <p class="gift">${esc(d.gifts_title)}</p>
-        <ul class="checks">${p.gifts.map((x) => `<li>${CHECK}<span>${esc(x)}</span></li>`).join('')}</ul></details>
+        <ul class="checks">${p.gifts.map((x) => `<li>${CHECK}<span>${esc(x)}</span></li>`).join('')}</ul></div></div></div></div>
         <button type="button" class="btn" data-quiz>${esc(d.choose(p.name))}</button>
       </div>`;
     }).join('');
@@ -139,7 +140,21 @@
     });
   }
 
+  // Тарифы: «Что входит» выезжает панелью поверх карточки, карточки не растягиваются. Открыт один список за раз.
+  function setMore(i) {
+    document.querySelectorAll('#plans .plan').forEach((card, k) => {
+      const open = k === i;
+      card.classList.toggle('more-open', open);
+      card.querySelector('[data-more]').setAttribute('aria-expanded', open);
+      card.querySelector('.pm-pop').setAttribute('aria-hidden', !open);
+    });
+  }
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.querySelector('#plans .more-open')) setMore(-1); });
+
   document.addEventListener('click', (e) => {
+    const more = e.target.closest('[data-more]');
+    if (more) { setMore(more.closest('.plan').classList.contains('more-open') ? -1 : +more.dataset.more); return; }
+    if (!e.target.closest('.pm-pop') && document.querySelector('#plans .more-open')) setMore(-1);
     const card = e.target.closest('#sc a[href^="case.html"]');
     if (card) { // запомнить место, чтобы кнопка «Назад» вернула сюда же
       try { sessionStorage.setItem('lx-home-y', String(Math.round(scrollY - $('works').offsetTop))); } catch (_) {}
