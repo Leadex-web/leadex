@@ -604,8 +604,8 @@ Object.assign(window.I18N.ru, {
     ['Telegram-бот (мини-приложение)', '299 $', 'Каталог и запись прямо в Telegram: клиенту ничего не нужно устанавливать.', ['Заявки и запись 24/7', 'Каталог и рассылки', 'Работает вместе с сайтом']]
   ],
   dm: { url: ['vash-sayt.uz', 'vash-sayt.uz/katalog', 'vash-magazin.uz', 't.me/vash_bot'], order: 'Записаться', sent: 'Новая заявка в Telegram', all: 'Все', f1: 'Новинки', f2: 'Хиты', buy: 'Заказать', cart: 'В корзину', sum: 'сум', total: 'Итого', pay: 'Оплата', paid: 'Оплачено', bot: 'Ваш бот', bot1: 'Здравствуйте! Чем помочь?', cat: 'Каталог', bot2: 'Записаться', bot3: 'Выберите время', bot4: 'Вы записаны на 15:00' },
-  sc_case: 'Смотреть кейс', works_hint: 'Выберите проект — покажем его на компьютере и телефоне.',
-  ind_chip: 'Отрасли', ind_h: 'Сайты для любой <i>отрасли.</i>', ind_p: 'Знаем, что важно клиентам в каждой нише. Отмеченные плитки ведут на наши работы.', ind_case: 'Кейс',
+  sc_case: 'Смотреть сайт', works_hint: 'Выберите проект — покажем его на компьютере и телефоне.',
+  ind_chip: 'Отрасли', ind_h: 'Сайты для любой <i>отрасли.</i>', ind_p: 'Знаем, что важно клиентам в каждой нише. Отмеченные плитки ведут на наши работы.', ind_case: 'Сайт',
   ind: ['Салоны красоты', 'Стоматологии', 'Клиники', 'Учебные центры', 'Магазины', 'Кафе и рестораны', 'Отели и туризм', 'Автосервисы', 'Строительство и ремонт', 'Недвижимость', 'Услуги для бизнеса', 'Производство'],
   ab_h: 'Почему Leadex.',
   ab: [['Цена не вырастет.', 'Стоимость фиксируем в договоре до начала работы.'], ['Запуск от 7 дней.', 'Срок прописан в тарифе, этапы понятны заранее.'], ['Заявки сразу в Telegram.', 'И копия каждой заявки в Google Таблице.'], ['Три языка без доплаты.', 'Русский, узбекский и английский в каждом сайте.'], ['Домен — ваш.', 'Покупаете его сами и остаётесь владельцем, мы всё настроим.'], ['Гарантия и поддержка.', '30 дней гарантии, дальше — поддержка по желанию.']]
@@ -619,8 +619,8 @@ Object.assign(window.I18N.uz, {
     ['Telegram-bot (mini-ilova)', '299 $', 'Katalog va yozilish to‘g‘ridan-to‘g‘ri Telegramda: mijoz hech narsa o‘rnatmaydi.', ['Arizalar va yozilish 24/7', 'Katalog va xabar yuborish', 'Sayt bilan birga ishlaydi']]
   ],
   dm: { url: ['sizning-sayt.uz', 'sizning-sayt.uz/katalog', 'sizning-dokon.uz', 't.me/sizning_bot'], order: 'Yozilish', sent: 'Telegramga yangi ariza', all: 'Hammasi', f1: 'Yangilar', f2: 'Xitlar', buy: 'Buyurtma', cart: 'Savatga', sum: 'so‘m', total: 'Jami', pay: 'To‘lov', paid: 'To‘landi', bot: 'Sizning botingiz', bot1: 'Assalomu alaykum! Qanday yordam beray?', cat: 'Katalog', bot2: 'Yozilish', bot3: 'Vaqtni tanlang', bot4: 'Siz 15:00 ga yozildingiz' },
-  sc_case: 'Keysni ko‘rish', works_hint: 'Loyihani tanlang — uni kompyuter va telefonda ko‘rsatamiz.',
-  ind_chip: 'Sohalar', ind_h: 'Har qanday <i>soha</i> uchun saytlar.', ind_p: 'Har bir sohada mijozlar uchun nima muhimligini bilamiz. Belgilangan plitkalar ishlarimizga olib boradi.', ind_case: 'Keys',
+  sc_case: 'Saytni ko‘rish', works_hint: 'Loyihani tanlang — uni kompyuter va telefonda ko‘rsatamiz.',
+  ind_chip: 'Sohalar', ind_h: 'Har qanday <i>soha</i> uchun saytlar.', ind_p: 'Har bir sohada mijozlar uchun nima muhimligini bilamiz. Belgilangan plitkalar ishlarimizga olib boradi.', ind_case: 'Sayt',
   ind: ['Go‘zallik salonlari', 'Stomatologiyalar', 'Klinikalar', 'O‘quv markazlari', 'Do‘konlar', 'Kafe va restoranlar', 'Mehmonxona va turizm', 'Avtoservislar', 'Qurilish va ta’mir', 'Ko‘chmas mulk', 'Biznes uchun xizmatlar', 'Ishlab chiqarish'],
   ab_h: 'Nega Leadex.',
   ab: [['Narx oshmaydi.', 'Narxni ish boshlanishidan oldin shartnomada qotiramiz.'], ['7 kundan ishga tushirish.', 'Muddat tarifda yozilgan, bosqichlar oldindan aniq.'], ['Arizalar darhol Telegramda.', 'Har bir arizaning nusxasi Google Jadvalda.'], ['Uchta til qo‘shimcha to‘lovsiz.', 'Har bir saytda rus, o‘zbek va ingliz tillari.'], ['Domen — sizniki.', 'Uni o‘zingiz sotib olasiz va egasi bo‘lib qolasiz, hammasini sozlab beramiz.'], ['Kafolat va qo‘llab-quvvatlash.', '30 kun kafolat, keyin — xohishingizga ko‘ra qo‘llab-quvvatlash.']]
@@ -634,8 +634,8 @@ Object.assign(window.I18N.en, {
     ['Telegram bot (mini app)', '$299', 'Catalog and booking right inside Telegram: customers install nothing.', ['Leads and booking 24/7', 'Catalog and broadcasts', 'Works together with your site']]
   ],
   dm: { url: ['your-site.uz', 'your-site.uz/catalog', 'your-store.uz', 't.me/your_bot'], order: 'Book now', sent: 'New lead in Telegram', all: 'All', f1: 'New', f2: 'Hits', buy: 'Order', cart: 'Add to cart', sum: 'UZS', total: 'Total', pay: 'Payment', paid: 'Paid', bot: 'Your bot', bot1: 'Hello! How can we help?', cat: 'Catalog', bot2: 'Book', bot3: 'Choose a time', bot4: 'You’re booked for 15:00' },
-  sc_case: 'View the case', works_hint: 'Pick a project to see it on a computer and a phone.',
-  ind_chip: 'Industries', ind_h: 'Websites for any <i>industry.</i>', ind_p: 'We know what matters to customers in each niche. Marked tiles lead to our work.', ind_case: 'Case',
+  sc_case: 'View the site', works_hint: 'Pick a project to see it on a computer and a phone.',
+  ind_chip: 'Industries', ind_h: 'Websites for any <i>industry.</i>', ind_p: 'We know what matters to customers in each niche. Marked tiles lead to our work.', ind_case: 'Site',
   ind: ['Beauty salons', 'Dental clinics', 'Clinics', 'Learning centers', 'Shops', 'Cafés and restaurants', 'Hotels and travel', 'Car services', 'Construction and repair', 'Real estate', 'Business services', 'Manufacturing'],
   ab_h: 'Why Leadex.',
   ab: [['The price won’t grow.', 'We fix the cost in the contract before work starts.'], ['Launch from 7 days.', 'The timeline is set in your plan, every stage is clear upfront.'], ['Leads straight to Telegram.', 'Plus a copy of every lead in Google Sheets.'], ['Three languages, no extra fee.', 'Russian, Uzbek and English on every site.'], ['The domain is yours.', 'You buy it and stay its owner; we set everything up.'], ['Guarantee and support.', '30-day guarantee, then support if you want it.']]

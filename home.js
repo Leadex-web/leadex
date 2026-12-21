@@ -68,9 +68,9 @@
     if (!list.length) { $('sc').hidden = true; return; }
     const host = (u) => String(u || '').replace(/^https?:\/\//, '').replace(/\/$/, '');
     $('sc').innerHTML = list.map((w, i) => {
-      const x = w[lang], href = `case.html?id=${encodeURIComponent(w.id)}`;
+      const x = w[lang], href = esc(w.url || '#'), ext = w.url ? ' target="_blank" rel="noopener"' : '';
       return `<li class="pj-i ${rv}">
-        <a class="pj-shot" href="${href}" aria-label="${esc(d.sc_case)}: ${esc(x.name)}" tabindex="-1">
+        <a class="pj-shot" href="${href}"${ext} aria-label="${esc(d.sc_case)}: ${esc(x.name)}" tabindex="-1">
           <span class="pj-bar" aria-hidden="true"><i></i><i></i><i></i><em>${esc(/github\.io/.test(w.url) ? x.name : host(w.url) || x.name)}</em></span>
           <img src="${esc(w.shot || w.cover || '')}" alt="" loading="lazy" width="2016" height="1134">
         </a>
@@ -78,7 +78,7 @@
           <p class="pj-meta"><b>0${i + 1}</b><span aria-hidden="true"></span>${esc(x.niche)}</p>
           <h3>${esc(x.name)}</h3>
           <p class="pj-about">${esc(x.about || '')}</p>
-          <div class="pj-btns"><a class="btn btn-acc" href="${href}">${esc(d.sc_case)} <span aria-hidden="true">→</span></a>${w.url ? LX.link(w.url, `${esc(/github\.io/.test(w.url) ? d.pj_open : host(w.url))} <span aria-hidden="true">↗</span>`, 'pj-url') : ''}</div>
+          <div class="pj-btns"><a class="btn btn-acc" href="${href}"${ext}>${esc(d.sc_case)} <span aria-hidden="true">↗</span></a>${w.url ? LX.link(w.url, `${esc(/github\.io/.test(w.url) ? d.pj_open : host(w.url))} <span aria-hidden="true">↗</span>`, 'pj-url') : ''}</div>
         </div>
       </li>`;
     }).join('');
@@ -176,10 +176,6 @@
     const more = e.target.closest('[data-more]');
     if (more) { setMore(more.closest('.plan').classList.contains('more-open') ? -1 : +more.dataset.more); return; }
     if (!e.target.closest('.pm-pop') && document.querySelector('#plans .more-open')) setMore(-1);
-    const card = e.target.closest('#sc a[href^="case.html"]');
-    if (card) { // запомнить место, чтобы кнопка «Назад» вернула сюда же
-      try { sessionStorage.setItem('lx-home-y', String(Math.round(scrollY - $('works').offsetTop))); } catch (_) {}
-    }
     const pay = e.target.closest('[data-pay]');
     if (pay) { S.pay = pay.dataset.pay; updatePay(true); return; }
     if (e.target.closest('#table-btn')) { S.table = !S.table; renderTable(); updatePay(false); return; }
@@ -196,13 +192,4 @@
   LX.applyStatic();
   render();
 
-  // Возврат со страницы проекта — в то же место
-  try {
-    if (sessionStorage.getItem('lx-restore')) {
-      sessionStorage.removeItem('lx-restore');
-      history.scrollRestoration = 'manual';
-      const back = () => LX.scrollTo($('works').offsetTop + +sessionStorage.getItem('lx-home-y'));
-      back(); setTimeout(back, 60); addEventListener('load', () => { back(); setTimeout(() => { history.scrollRestoration = 'auto'; }, 500); });
-    }
-  } catch (_) {}
 })();
