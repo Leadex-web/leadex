@@ -197,9 +197,11 @@
     paint();
     if (focusStep) { const h = $('bd-panel').querySelector('h3, button, input'); if (h && S.step === 4) h.focus({ preventScroll: true }); }
   }
+  const NARROW = matchMedia('(max-width: 1000px)');
+  NARROW.addEventListener('change', () => paint());
   function paint(flash) {
     const t = d(), view = $('bd-view'), y = view.scrollTop;
-    $('bd-frame').classList.toggle('phone', S.dev === 'phone');
+    $('bd-frame').classList.toggle('phone', S.dev === 'phone' || NARROW.matches); // на телефоне и планшете превью всегда в корпусе iPhone
     view.innerHTML = mock(t);
     view.scrollTop = y;
     $('bd-sum').innerHTML = summary(t);
