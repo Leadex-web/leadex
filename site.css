@@ -891,15 +891,20 @@ a.it:hover{border-color:var(--acc);transform:translateY(-3px);color:var(--ink)}
 .mks .mk-cart svg{display:block;width:2.6em;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .mks .mk-cart em{position:absolute;top:-.7em;right:-.8em;min-width:1.7em;height:1.7em;border-radius:1em;background:var(--acc);color:#fff;font:700 1.05em/1.7em var(--body);font-style:normal;text-align:center;animation:mk-bump 2.6s 1.2s infinite}
 .mks .mk3 .mk-nav b+i{margin-left:1.4em}
-.iph18{position:relative;height:94%;aspect-ratio:9/19.5;padding:.9em;border-radius:5.4em;background:#1B1B1D;box-shadow:inset 0 0 0 .3em #3A3A3E,1.3em 1em 0 -.25em #2A2A2D,-2em 4em 6em -3em rgba(14,14,14,.55);transform:rotateY(-22deg) rotateX(6deg) rotateZ(2deg);animation:mk-in .8s var(--ease) both}
-.iph-btn{position:absolute;width:.4em;border-radius:.3em;background:#2A2A2D}
-.iph-btn.a{left:-.35em;top:17%;height:5%}.iph-btn.b{left:-.35em;top:25%;height:9%}.iph-btn.c{right:-.35em;top:23%;height:12%}
-.iph-scr{position:relative;display:flex;flex-direction:column;height:100%;border-radius:4.6em;background:#F2F1EE;overflow:hidden}
-.iph-isl{position:absolute;top:1.1em;left:50%;transform:translateX(-50%);width:34%;height:2.9em;border-radius:2em;background:#000;z-index:2}
+/* Демо-iPhone как в конструкторе: титановый ободок, тонкие рамки, Dynamic Island, строка статуса с часами, полоска «домой» */
+.iph18{position:relative;height:94%;aspect-ratio:9/19.5;padding:.75em;border-radius:5.8em;background:#1A1A1C;box-shadow:inset 0 0 0 .14em #9C978F,inset 0 0 0 .36em #3A3936,inset 0 0 0 .45em #111,1.1em .9em 0 -.3em #77736C,-2em 4em 6em -3em rgba(14,14,14,.55);transform:rotateY(-22deg) rotateX(6deg) rotateZ(2deg);animation:mk-in .8s var(--ease) both}
+.iph-btn{position:absolute;width:.3em;border-radius:.2em;background:linear-gradient(90deg,#6E6A64,#A8A39B)}
+.iph-btn.a{left:-.22em;top:17%;height:4.5%}.iph-btn.b{left:-.22em;top:25%;height:8%}.iph-btn.c{left:-.22em;top:35%;height:8%}
+.iph-btn.d{right:-.22em;top:28%;height:12%}.iph-btn.e{right:-.22em;top:55%;height:7%}
+.iph-scr{position:relative;display:flex;flex-direction:column;height:100%;border-radius:5.05em;background:#F2F1EE;overflow:hidden}
+.iph-isl{position:absolute;top:1em;left:50%;transform:translateX(-50%);width:33%;height:2.7em;border-radius:2em;background:#000;z-index:3}
+.iph-sb{position:absolute;z-index:2;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;height:3.25em;padding:0 9% 0 13%;font:600 1.45em/1 var(--body);letter-spacing:-.01em;color:#000}
+.iph-sb svg{width:2.9em;height:auto;fill:currentColor}
+.iph-home{position:absolute;z-index:3;bottom:.7em;left:50%;width:36%;height:.42em;transform:translateX(-50%);border-radius:.3em;background:#111;opacity:.85}
 .ch-hd{display:flex;align-items:center;gap:.8em;padding:5em 1.4em 1em;background:#fff;border-bottom:1px solid var(--line)}
 .ch-ava{display:grid;place-items:center;width:3.2em;height:3.2em;border-radius:50%;background:var(--ink);color:#fff;font:800 1.3em var(--head)}
 .ch-hd b{display:block;font:700 1.3em var(--head);color:var(--ink)}.ch-hd small{font:1em var(--mono);color:var(--mute)}
-.ch{flex:1;display:flex;flex-direction:column;gap:.7em;padding:1.2em;font-size:1.15em;line-height:1.3}
+.ch{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:.5em;padding:1em 1.1em;font-size:1.08em;line-height:1.25}
 .ch p{margin:0;max-width:86%;padding:.7em 1em;border-radius:1.2em;color:var(--ink);animation:mk-up .5s calc(.3s + var(--i) * .6s) var(--ease) both}
 .ch .bb{align-self:flex-start;background:#fff;border-bottom-left-radius:.3em}
 .ch .ub{align-self:flex-end;background:var(--acc);color:#fff;border-bottom-right-radius:.3em}
