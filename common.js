@@ -135,6 +135,7 @@
   // ---------- Квиз ----------
   const Q = { step: 0, answers: [], state: 'ask', error: '', name: '', contact: '' };
   function pack() {
+    if (Q.pre) return Q.pre; // нажали «Выбрать <тариф>» или «Узнать цену» у типа сайта — берём выбранное, а не подбираем по ответам
     const i = Q.answers[1] == null ? -1 : Q.answers[1]; // номер ответа на вопрос «Что вам нужно?»
     const usd = t().usd;
     if (i === 0) return ['Silver', usd(399)];
@@ -189,8 +190,17 @@
       if (f) f.focus();
     }
   }
-  function openQuiz() {
+  // pre — [пакет, цена, пакет для заявки] из кнопки: data-qplan="<номер тарифа>" или data-qty="<номер типа сайта>"
+  function presetFrom(el) {
+    const d = t(), plan = (i) => d.plans && d.plans[i] && [d.plans[i].name, d.usd(d.plans[i].amount)];
+    if (!el) return null;
+    if (el.dataset.qplan != null) return plan(+el.dataset.qplan) || null;
+    if (el.dataset.qty != null) { const i = +el.dataset.qty; return i < 3 ? plan(i) || null : [{ uz: 'Telegram-bot', en: 'Telegram bot' }[lang] || 'Telegram-бот', d.usd(299), 'Telegram-бот']; }
+    return null;
+  }
+  function openQuiz(pre) {
     lastFocus = document.activeElement;
+    Q.pre = Array.isArray(pre) ? pre : null;
     if (Q.state === 'done') { Q.step = 0; Q.answers = []; Q.state = 'ask'; }
     if (!Q.contact) { try { Q.contact = sessionStorage.getItem('lx-contact') || ''; } catch (e) {} } // контакт из формы внизу страницы
     modal.hidden = false;
@@ -246,7 +256,7 @@
     const ru = window.I18N.ru.quiz;
     const payload = {
       business: ru[0].o[Q.answers[0]], need: ru[1].o[Q.answers[1]], when: ru[2].o[Q.answers[2]],
-      pack: pack()[0], name: Q.name.slice(0, 100), contact: Q.contact.slice(0, 100),
+      pack: pack()[2] || pack()[0], name: Q.name.slice(0, 100), contact: Q.contact.slice(0, 100),
       lang, page: location.pathname + location.search, website: ''
     };
     Q.state = 'sending'; Q.error = ''; renderQuiz();
@@ -280,7 +290,7 @@
         else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
       }
     });
-    document.addEventListener('click', (e) => { if (e.target.closest('[data-quiz]')) { e.preventDefault(); openQuiz(); } });
+    document.addEventListener('click', (e) => { const q = e.target.closest('[data-quiz]'); if (q) { e.preventDefault(); openQuiz(presetFrom(q)); } });
     if (location.hash === '#quiz') setTimeout(openQuiz, 300);
   }
 

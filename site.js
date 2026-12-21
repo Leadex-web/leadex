@@ -145,7 +145,7 @@
     const tb = $('ty').querySelector(`[data-ty="${i}"]`), row = tb.parentNode; // на телефоне вкладки в ленте — подвинуть активную в видимую часть
     if (row.scrollWidth > row.clientWidth) row.scrollTo({ left: tb.offsetLeft - row.offsetLeft - 18, behavior: 'smooth' });
     $('ty').querySelector('.ty-info').innerHTML = `<p>${esc(x[2])}</p><ul>${x[3].map((li) => `<li>${LX.CHECK}<span>${esc(li)}</span></li>`).join('')}</ul>
-      <button type="button" class="btn btn-acc" data-quiz>${esc(t.types_btn)} <span aria-hidden="true">→</span></button>`;
+      <button type="button" class="btn btn-acc" data-quiz data-qty="${i}">${esc(t.types_btn)} <span aria-hidden="true">→</span></button>`;
   }
   $('ty').addEventListener('click', (e) => { const b = e.target.closest('[data-ty]'); if (b) { tyAuto = false; showType(+b.dataset.ty); } });
   $('ty').addEventListener('animationend', (e) => { if (e.animationName === 'ty-prog') showType(tyAuto ? (tyK + 1) % d().types.length : tyK); });

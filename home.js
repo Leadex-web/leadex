@@ -30,7 +30,7 @@
         <ul class="checks">${p.items.map((x) => `<li>${CHECK}<span>${esc(x)}</span></li>`).join('')}</ul>
         <p class="gift">${esc(d.gifts_title)}</p>
         <ul class="checks">${p.gifts.map((x) => `<li>${CHECK}<span>${esc(x)}</span></li>`).join('')}</ul></div></div></div></div>
-        <button type="button" class="btn" data-quiz>${esc(d.choose(p.name))}</button>
+        <button type="button" class="btn" data-quiz data-qplan="${i}">${esc(d.choose(p.name))}</button>
       </div>`;
     }).join('');
     $('prices-note').textContent = d.prices_note;
