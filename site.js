@@ -113,13 +113,20 @@
     const dm3 = WIN(m.url[2], `<div class="mk-nav"><b></b><i></i><i></i><span class="mk-cart"><svg viewBox="0 0 24 24"><path d="M4 5h2l2 11h10l2-8H7"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><em>3</em></span></div>
       <div class="mk-shop"><div class="mk-grid g3">${[0, 1, 2].map((i) => `<span class="mk-p" style="--i:${i}"><i class="ph"></i><i class="ln"></i><span class="mk-add">${esc(k.shop[1])}</span></span>`).join('')}</div>
       <div class="mk-pay"><i class="ln"></i><i class="ln s"></i><b>1 140 $</b><span class="mk-btn">${esc(k.shop[2])}</span><span class="mk-logos"><img src="logos/click.svg" alt=""><img src="logos/payme.svg" alt=""><img src="logos/uzum.svg" alt=""></span></div></div>`);
-    const dm4 = `<div class="iph18"><i class="iph-btn a"></i><i class="iph-btn b"></i><i class="iph-btn c"></i><div class="iph-scr"><i class="iph-isl"></i>
+    const dm4 = `<div class="iph18"><i class="iph-btn a"></i><i class="iph-btn b"></i><i class="iph-btn c"></i><i class="iph-btn d"></i><i class="iph-btn e"></i><div class="iph-scr"><i class="iph-isl"></i><span class="iph-sb"><span data-clock>${LX_CLOCK()}</span><svg viewBox="0 0 66 12"><path d="M1 9h2.4v2H1zM5 7h2.4v4H5zM9 4.5h2.4V11H9zM13 2h2.4v9H13z"/><path d="M28.5 3.2a9 9 0 0 1 11 0l-1.3 1.5a7 7 0 0 0-8.4 0zM31 6a5 5 0 0 1 6 0l-1.3 1.5a3 3 0 0 0-3.4 0zM34 11l-1.6-1.9a2.4 2.4 0 0 1 3.2 0z"/><rect x="45.5" y="1.5" width="17" height="9" rx="2.6" fill="none" stroke="currentColor" opacity=".4"/><rect x="47" y="3" width="12" height="6" rx="1.4"/><path d="M63.6 4.6v2.8a1.5 1.5 0 0 0 0-2.8z" opacity=".4"/></svg></span>
       <div class="ch-hd"><span class="ch-ava">L</span><span><b>${esc(m.bot)}</b><small>bot</small></span></div>
       <div class="ch"><p class="bb" style="--i:0">${esc(m.bot1)}</p><p class="kb" style="--i:1"><span>${esc(m.cat)}</span><span class="on">${esc(m.bot2)}</span></p><p class="ub" style="--i:2">${esc(m.bot2)}</p>
       <p class="bb" style="--i:3">${esc(m.bot3)}</p><p class="kb" style="--i:4"><span>10:00</span><span>12:30</span><span class="on">15:00</span></p><p class="ub" style="--i:5">15:00</p><p class="bb ok" style="--i:6">✓ ${esc(m.bot4)}</p></div>
-      <div class="ch-in"><i></i></div></div></div>`;
+      <div class="ch-in"><i></i></div><i class="iph-home"></i></div></div>`;
     return [dm1, dm2, dm3, dm4].map((h, i) => `<div class="mk mk${i + 1}">${h}</div>`).join('');
   }
+  // Часы в строке статуса демо-iPhone: время посетителя в его часовом поясе, без AM/PM, обновляются каждую минуту
+  const H12 = new Intl.DateTimeFormat(undefined, { hour: 'numeric' }).resolvedOptions().hourCycle?.startsWith('h1');
+  function LX_CLOCK() { const n = new Date(), h = n.getHours(); return `${H12 ? h % 12 || 12 : h}:${String(n.getMinutes()).padStart(2, '0')}`; }
+  (function tick() {
+    document.querySelectorAll('[data-clock]').forEach((e) => { e.textContent = LX_CLOCK(); });
+    const n = new Date(); setTimeout(tick, 60000 - n.getSeconds() * 1000 - n.getMilliseconds() + 50);
+  })();
   let tyK = 0, tyAuto = true;
   function buildTypes() {
     const t = d();
