@@ -197,6 +197,14 @@
     paint();
     if (focusStep) { const h = $('bd-panel').querySelector('h3, button, input'); if (h && S.step === 4) h.focus({ preventScroll: true }); }
   }
+  // Часы в строке статуса iPhone: текущее время посетителя в его часовом поясе, как на настоящем телефоне (без AM/PM)
+  const H12 = new Intl.DateTimeFormat(undefined, { hour: 'numeric' }).resolvedOptions().hourCycle?.startsWith('h1');
+  function tick() {
+    const n = new Date(), h = n.getHours();
+    $('bd-clock').textContent = `${H12 ? h % 12 || 12 : h}:${String(n.getMinutes()).padStart(2, '0')}`;
+    setTimeout(tick, 60000 - n.getSeconds() * 1000 - n.getMilliseconds() + 50);
+  }
+  tick();
   const NARROW = matchMedia('(max-width: 1000px)');
   NARROW.addEventListener('change', () => paint());
   function paint(flash) {
