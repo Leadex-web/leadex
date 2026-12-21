@@ -148,10 +148,10 @@
   const IND_ICON = ['<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/>', '<path d="M7 3C4.5 3 3 5 3 7.5c0 3 1.5 4.5 2 7 .5 2.5 1 6.5 3 6.5s2-4 4-4 2 4 4 4 2.5-4 3-6.5 2-4 2-7C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3z"/>', '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/>', '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/>', '<path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>', '<path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h2a2 2 0 0 1 0 4h-2M8 3v3M12 3v3"/>', '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12h18"/>', '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8 6.2 21l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.5-.7-.7-2.5z"/>', '<path d="M3 11l9-7 9 7v10H3z"/><path d="M9 21v-6h6v6"/>', '<path d="M4 21V3h10v18M14 9h6v12h-6M7 7h1M10 7h1M7 11h1M10 11h1M7 15h1M10 15h1M2 21h20"/>', '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>', '<path d="M3 21V10l6 4V10l6 4V6h6v15z"/>'];
   const IND_CASE = { 0: 'lesya-haircolor', 4: 'psshop', 10: 'aroma-team' }; // номер плитки → работа из works.js
   function buildInd() {
-    const t = d(), ids = new Set((window.WORKS || []).map((w) => w.id));
+    const t = d(), urls = Object.fromEntries((window.WORKS || []).filter((w) => w.url).map((w) => [w.id, w.url]));
     $('ind').innerHTML = t.ind.map((name, i) => {
       const id = IND_CASE[i], inner = `<svg viewBox="0 0 24 24" aria-hidden="true">${IND_ICON[i]}</svg><b>${esc(name)}</b>`;
-      return id && ids.has(id) ? `<a class="it reveal case" href="case.html?id=${encodeURIComponent(id)}">${inner}<em>${esc(t.ind_case)} ↗</em></a>` : `<div class="it reveal">${inner}</div>`;
+      return id && urls[id] ? `<a class="it reveal case" href="${esc(urls[id])}" target="_blank" rel="noopener">${inner}<em>${esc(t.ind_case)} ↗</em></a>` : `<div class="it reveal">${inner}</div>`;
     }).join('');
   }
 

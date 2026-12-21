@@ -368,9 +368,9 @@
   function viewWork(w, i) {
     const l = ST.wlang, x = w[l] || {};
     return `<div class="ad-head"><div><button class="ad-link" data-act="w-back">← Все проекты</button><h1>${esc((w.ru || {}).name || 'Новый проект')}</h1></div>
-      ${w.id ? `<a class="ad-btn" href="${esc(cfg.site)}case.html?id=${encodeURIComponent(w.id)}" target="_blank" rel="noopener">Открыть на сайте ↗</a>` : ''}</div>
+      ${w.url ? `<a class="ad-btn" href="${esc(w.url)}" target="_blank" rel="noopener">Открыть сайт проекта ↗</a>` : ''}</div>
       <section class="ad-card ad-sec"><h2>Основное</h2><div class="ad-grid">
-        ${inp('Адрес кейса', 'id', w.id, { ph: 'aroma-team', hint: 'Латиница и дефис. Страница будет case.html?id=…' })}
+        ${inp('Код проекта', 'id', w.id, { ph: 'aroma-team', hint: 'Латиница и дефис, служебное имя проекта' })}
         ${inp('Ссылка на сайт клиента', 'url', w.url, { ph: 'https://…' })}
         ${inp('Языки сайта', 'langs', w.langs, { ph: 'RU · UZ · EN' })}
         <label class="ad-f"><span>Тариф</span><select data-w="pack">${PACKS.map((p) => `<option value="${p}"${(w.pack || '') === p ? ' selected' : ''}>${p || '— не показывать'}</option>`).join('')}</select></label>
