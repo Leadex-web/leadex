@@ -36,6 +36,9 @@ revoke all on public.leads from anon, authenticated;
 grant insert (name, contact, business, need, "when", pack, lang, page) on public.leads to anon, authenticated;
 grant select on public.leads to authenticated;
 grant update (status, note) on public.leads to authenticated;
+-- функция admin (служебная роль) проверяет список админов; в новых проектах Supabase права на таблицы не выдаются сами
+grant select, insert, update, delete on public.admins to service_role;
+grant select, insert, update, delete on public.leads to service_role;
 
 drop policy if exists "site adds leads" on public.leads;
 create policy "site adds leads" on public.leads for insert to anon, authenticated

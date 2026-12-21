@@ -27,7 +27,8 @@ const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors, 'Content-Type': 'application/json' } });
 
 async function isAdmin(email: string) {
-  const { data } = await db.from('admins').select('email').eq('email', email.toLowerCase()).maybeSingle();
+  const { data, error } = await db.from('admins').select('email').eq('email', email.toLowerCase()).maybeSingle();
+  if (error) { console.error('admins', error); throw new Error('База админов недоступна: ' + error.message); }
   return !!data;
 }
 
@@ -46,12 +47,17 @@ Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
   if (req.method !== 'POST') return json({ message: 'Method not allowed' }, 405);
   const b = await req.json().catch(() => ({}));
+  try {
 
   if (b.action === 'login') {
     const email = String(b.email || '').trim().toLowerCase();
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ message: 'Проверьте адрес почты' }, 400);
     if (await isAdmin(email)) {
-      await db.auth.admin.createUser({ email, email_confirm: true }); // уже есть — Supabase просто вернёт ошибку, это нормально
+      const cu = await db.auth.admin.createUser({ email, email_confirm: true });
+      if (cu.error && !/already|exists|registered/i.test(cu.error.message)) {
+        console.error('createUser', cu.error);
+        return json({ message: 'Не удалось создать вход: ' + cu.error.message }, 502);
+      }
       const r = await fetch(`${URL}/auth/v1/otp?redirect_to=${encodeURIComponent(ADMIN_URL)}`, {
         method: 'POST',
         headers: { apikey: ANON, 'Content-Type': 'application/json' },
@@ -59,6 +65,7 @@ Deno.serve(async (req) => {
       });
       if (!r.ok) {
         const e = await r.json().catch(() => ({}));
+        console.error('otp', r.status, e);
         return json({ message: r.status === 429 ? 'Слишком часто. Подождите минуту и попробуйте снова.' : (e.msg || e.error_description || 'Не удалось отправить письмо') }, r.status === 429 ? 429 : 502);
       }
     }
@@ -89,4 +96,7 @@ Deno.serve(async (req) => {
   }
 
   return json({ message: 'Неизвестное действие' }, 400);
+  } catch (e) {
+    return json({ message: (e as Error).message || 'Ошибка функции' }, 500);
+  }
 });
