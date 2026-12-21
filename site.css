@@ -385,7 +385,7 @@ section{scroll-margin-top:84px}
 
 /* ===== Призыв ===== */
 .v-cta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center;padding:72px 64px;border-radius:32px;background:var(--ink);color:#fff}
-.v-cta-info h2{margin:0;font:800 clamp(32px,3.6vw,52px)/1.06 var(--head);letter-spacing:-.035em}
+.v-cta-info h2{margin:0 0 36px;font:800 clamp(32px,3.6vw,52px)/1.06 var(--head);letter-spacing:-.035em}
 .v-cta-info h2 i{color:var(--acc-b)}
 .v-cta-info>p{max-width:34em;margin:22px 0 40px;font-size:17px;line-height:1.6;color:#B9B9BE}
 .contacts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
