@@ -26,7 +26,7 @@
   const PAY1 = pr('pay1', 79), PAYN = pr('payN', 19);
   const payText = (s) => { let i = 0; return String(s).replace(/\d+/g, (m) => (i++ ? PAYN : PAY1)); };
   const FROM = ['calc', 'onec']; // цена «от»
-  // Короткие названия функций для заявки менеджеру (поле заявки — до 100 символов)
+  // Короткие названия функций для заявки менеджеру
   const SHORT = { cart: 'корзина', cabinet: 'кабинет', calc: 'калькулятор', gmaps: 'отзывы Google', maps: 'карты', insta: 'Instagram', bot: 'TG-бот', ai: 'ИИ-консультант', crm: 'CRM', sms: 'SMS', onec: '1С' };
   const GROUPS = [['pay', 'cart', 'cabinet', 'calc'], ['gmaps', 'maps', 'insta', 'bot', 'ai'], ['crm', 'sms', 'onec']];
   const BACKGROUND = ['crm', 'sms', 'onec']; // не видно на сайте — показываем подписью под превью
@@ -270,25 +270,19 @@
     if (LX.sentRecently()) return fail(t.q_wait);
     S.busy = true; S.err = ''; render();
     const ru = window.I18N.ru, p = price();
-    // В Telegram и базе у каждого поля лимит 100 символов, поэтому всё описание сборки делится на два поля по границе пунктов — ничего не обрезается.
+    // Что нужно — тип, цена, блоки, цвет; доп. функции — отдельным полем extras (сервер заявок выводит их строкой «Доп. функции»).
+    // when — то же для базы и админки («Детали», до 100 символов); полную сборку открывает ссылка page.
     const pays = PAYS.filter((k) => S.x.has(k)).map((k) => PAY_NAMES[k]).join('/');
-    const extras = [...(pays ? [pays] : []), ...Object.keys(X).filter((k) => S.x.has(k) && !included(k)).map((k) => SHORT[k])];
-    const parts = [`Конструктор: ${ru.bd_types[S.t][0]}`, `${p.from ? 'от ' : '≈ '}${p.sum} $`, `блоков: ${S.b.size}`, `${ru.bd_colors[S.c]}, ${ru.bd_themes[S.th].toLowerCase()}`];
-    parts.push('доп.: ' + (extras[0] || 'нет'), ...extras.slice(1));
-    let need = '', when = '';
-    parts.forEach((x, i) => {
-      const sep = i === 0 ? '' : i > 4 ? ', ' : ' · ';
-      if (!when && (need + sep + x).length <= 100) need += sep + x;
-      else when += (when ? (i > 4 ? ', ' : ' · ') : '') + x;
-    });
+    const extras = [...(pays ? [pays] : []), ...Object.keys(X).filter((k) => S.x.has(k) && !included(k)).map((k) => SHORT[k])].join(', ') || 'нет';
+    const need = `Конструктор: ${ru.bd_types[S.t][0]} · ${p.from ? 'от ' : '≈ '}${p.sum} $ · блоков: ${S.b.size} · ${ru.bd_colors[S.c]}, ${ru.bd_themes[S.th].toLowerCase()}`;
     try {
       await LX.sendLead({
-        need,
+        need: need.slice(0, 100), extras: extras.slice(0, 400),
         business: S.biz.trim().slice(0, 100),
-        when: (when || '—').slice(0, 100),
+        when: ('Доп.: ' + extras).slice(0, 100),
         pack: TYPES[S.t].plan,
         name: name.slice(0, 100), contact: phone.slice(0, 100), lang: LX.lang(),
-        page: (location.origin + location.pathname + query()).slice(0, 200), website: ''
+        page: (location.origin + location.pathname + query()).slice(0, 300), website: ''
       });
       S.sent = true; S.busy = false; render();
       const h = $('bd-panel').querySelector('h2'); if (h) h.focus();
