@@ -352,8 +352,18 @@ section{scroll-margin-top:84px}
 .faq-item{border-top:1px solid var(--line)}
 .faq-item:last-child{border-bottom:1px solid var(--line)}
 .faq-item button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;padding:20px 0;border:0;background:none;cursor:pointer;text-align:left;font:600 18px var(--body);color:var(--ink)}
-.faq-item button span:last-child{flex-shrink:0;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--bg2);color:var(--acc);font-size:20px}
-.faq-item p{margin:0 0 22px;max-width:720px;color:var(--soft);font-size:16px;line-height:1.65}
+.faq-item button .faq-ic{position:relative;flex-shrink:0;width:32px;height:32px;border-radius:50%;background:var(--bg2);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.faq-ic::before,.faq-ic::after{content:'';position:absolute;left:50%;top:50%;width:12px;height:2px;margin:-1px 0 0 -6px;border-radius:2px;background:var(--acc);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.faq-ic::after{transform:rotate(90deg)}
+.faq-item.open .faq-ic{transform:rotate(180deg)}
+.faq-item.open .faq-ic::after{transform:rotate(0deg)}
+/* Ответ раскрывается плавно: высота 0 → по содержимому, текст проявляется и чуть съезжает вниз */
+.faq-a{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}
+.faq-a>div{overflow:hidden;min-height:0}
+.faq-item.open .faq-a{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.faq-item p{margin:0 0 22px;max-width:720px;color:var(--soft);font-size:16px;line-height:1.65;opacity:0;transform:translateY(-8px);transition:opacity .3s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.faq-item.open p{opacity:1;transform:none;transition-delay:.08s}
+@media (prefers-reduced-motion:reduce){.faq-a,.faq-item p,.faq-ic,.faq-ic::before,.faq-ic::after{transition:none}}
 
 /* ===== Этапы ===== */
 .stg-sec{margin:40px 0;padding:96px 0;background:var(--ink);color:#fff;overflow:hidden}
