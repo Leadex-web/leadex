@@ -468,3 +468,7 @@ html{scroll-behavior:smooth}.journal main>section{scroll-margin-top:72px}
 @media(min-width:801px){.journal .sticky{display:none}}
 /* На телефоне фото мастера не прилипает, чтобы не закрывать текст */
 @media(max-width:900px){.journal .pics{position:static}}
+/* Одно фото в блоке мастера занимает всю ширину (пока нет портрета) */
+.journal .pics>:only-child{grid-column:1/-1}
+/* Нижняя кнопка на телефоне: надпись по центру */
+@media(max-width:800px){.journal .sticky{display:flex!important;align-items:center;justify-content:center}}
