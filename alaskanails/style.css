@@ -54,7 +54,7 @@ input::placeholder{color:inherit;opacity:.7}
 .sticky{display:block!important;position:fixed;inset:auto 16px 14px;z-index:6;opacity:0;visibility:hidden}
 .sticky.on{opacity:1;visibility:visible}
 }
-@media(max-width:800px){.journal .menu a{font-family:Cormorant,serif}.dark .menu a{font-family:Jost,sans-serif;font-weight:300}.bold .menu a{font-family:Sofia,sans-serif;font-weight:900;text-transform:uppercase}}
+@media(max-width:800px){.journal .menu a{font-family:Cormorant,serif}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 @media(max-width:460px){.top{gap:8px}.logo{font-size:22px!important}.langs button{min-width:38px}}
 .tip{display:none}.journal .tip{display:block}
@@ -69,9 +69,9 @@ h2{font-weight:300;font-size:clamp(2.6rem,6vw,5.2rem);line-height:.98;letter-spa
 .mast{position:absolute;top:70px;left:0;right:0;text-align:center;font-weight:500;font-size:25.5vw;line-height:.8;letter-spacing:-.035em;color:#fff;white-space:nowrap}
 .fan{--h:calc(1.04*min(1000px,max(720px,100svh)));position:absolute;left:0;right:0;margin-inline:auto;top:13%;height:var(--h);width:calc(var(--h)*.9375);transform-origin:50% 100%;pointer-events:none}
 /* Поле веера 900×960, ось поворота в точке 450,1120 */
-.arm{position:absolute;left:34.778%;top:.208%;width:30.444%;height:53.958%}
+
 .blade{display:block;width:100%;height:100%;max-width:none;will-change:transform}
-.arm,.blade{transform-origin:50% 215.83%}
+.blade{transform-origin:50% 215.83%}
 .master{position:relative;z-index:1;background:#fff}
 .tip{position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:22vw;background:#fff;border-radius:50% 50% 0 0/100% 100% 0 0;transform:scaleY(0);transform-origin:bottom}
 .cover{position:absolute;inset:auto 0 48px;display:flex;justify-content:space-between;align-items:end;gap:40px}
@@ -95,7 +95,7 @@ section:not(.hero){padding-block:clamp(72px,10vw,150px)}
 .p1{grid-column:1/8;aspect-ratio:4/3}.p2{grid-column:8/13}.p3{grid-column:1/5;aspect-ratio:3/4}.p4{grid-column:5/9}.p5{grid-column:9/13}
 .promo{border-block:1px solid #c3d0dd;padding-block:56px!important}
 .promo .wrap,.reviews .wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:40px;align-items:center}
-.cols{display:grid;gap:16px}
+
 .contacts{background:#0b1d38;color:#fff}
 .contacts .btn{background:#fff;color:#0b1d38}
 .two{display:grid;grid-template-columns:1.2fr 1fr;gap:8%}
@@ -113,7 +113,7 @@ h1{max-width:none}.cover .btn{width:100%}.lead{max-width:none;margin-bottom:14px
 
 /* Приёмы из галерей: меню, карточки, примерка цвета, шаги записи, подвал */
 .journal{--bg:#fff;--ink:#0b1d38;--cell:#edf2f6;--deep:#0b1d38;--line:#c3d0dd}
-.dark{--bg:#050d1c;--ink:#e6edf4;--cell:#14335c;--deep:#2b629c;--line:#2f5584}
+
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 /* Меню */
@@ -124,16 +124,16 @@ h1{max-width:none}.cover .btn{width:100%}.lead{max-width:none;margin-bottom:14px
 @media(min-width:1000px){.top.stuck .nav-cta{display:block;padding:13px 20px;font-size:15px}}
 
 /* Карточки о мастере */
-.master .bento{display:grid;grid-template-columns:5fr 3fr 4fr;grid-template-rows:1fr auto;gap:16px;align-items:stretch}
-.bento .portrait{grid-row:1/3;aspect-ratio:4/5;border-radius:20px}
-.bento .cell{background:var(--cell);border-radius:20px;padding:clamp(22px,2.6vw,40px)}
-.bento .bio{grid-column:2/4;order:0;display:flex;flex-direction:column;justify-content:space-between;gap:30px}
-.bento .bio .big{margin:0}
-.bento .years{background:var(--deep);color:#fff;display:flex;flex-direction:column;justify-content:space-between}
+
+
+
+
+
+
 .years b{font:300 clamp(6rem,11vw,10rem)/.8 Cormorant,Georgia,serif}
-.bento .facts{display:flex;flex-direction:column;justify-content:center}
-.bento .facts li{padding:14px 0;border-top:1px solid var(--line)}
-.bento .facts li:first-child{border-top:0}
+
+
+
 
 /* Примерка цвета */
 .shades{--shade:#10274a;background-color:color-mix(in srgb,var(--shade) 20%,var(--bg));transition:background-color .9s;padding-bottom:0!important;overflow:hidden;overflow:clip}
@@ -194,9 +194,9 @@ h1{max-width:none}.cover .btn{width:100%}.lead{max-width:none;margin-bottom:14px
 
 @media(min-width:801px){.shades{padding-top:72px!important}.shades h2{font-size:clamp(2.4rem,4.4vw,3.8rem)}.pick>p{max-width:none}.pick{padding-bottom:56px}.shades fieldset{margin:24px 0}.shades .skins{margin:0 0 22px}.shades .forms{margin:0 0 20px}.shades fieldset:not(.skins){grid-template-columns:repeat(6,minmax(0,1fr));max-width:none;gap:8px}.shades fieldset:not(.skins) label{font-size:14px}.forms span,.shades label span{overflow-wrap:anywhere}.shades label i{height:58px}}
 @media(max-width:800px){
-.master .bento{grid-template-columns:1fr 1fr;grid-template-rows:none;gap:10px}
-.bento .portrait,.bento .bio,.bento .facts{grid-column:1/-1;grid-row:auto}
-.bento .years{grid-column:1/-1;flex-direction:row;align-items:end;justify-content:flex-start;gap:16px}
+
+
+
 .shades .wrap{display:flex;flex-direction:column;align-items:stretch;gap:0}
 .shades{background:var(--bg);padding-top:20px!important;overflow:visible}
 .stage{--h:min(80vw - 32px,44vh,440px);order:-1;align-self:stretch;top:0;bottom:auto;z-index:2;margin:0 -20px;padding:12px 20px 8px;background:var(--bg)}
@@ -217,7 +217,7 @@ h1{max-width:none}.cover .btn{width:100%}.lead{max-width:none;margin-bottom:14px
 .intro .top,.intro .cover{visibility:hidden}
 /* Почти прозрачные, а не скрытые: браузер готовит их заранее, до удара хвостом */
 .intro .mast,.intro .fan{opacity:.001}
-.intro-sea{position:fixed;inset:0;z-index:30;width:100%;height:100%;touch-action:none}
+
 .mast span{display:inline-block;will-change:transform}
 
 .ph img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
@@ -230,7 +230,7 @@ h1{max-width:none}.cover .btn{width:100%}.lead{max-width:none;margin-bottom:14px
 .faq details p{padding:0 40px 24px 0;max-width:60ch}
 @media(max-width:800px){.faq .wrap{grid-template-columns:1fr}}
 blockquote{margin:0 0 24px}cite{font-style:normal}
-@media(min-width:801px){.master .bento.solo{grid-template-columns:6fr 3fr 4fr;grid-template-rows:auto}.solo .bio{grid-column:auto}.solo .years{min-height:300px}.services:not(:has(b)) .wrap{display:grid;grid-template-columns:1fr 1fr;gap:6%}.services:not(:has(b)) .prices{margin:0}}
+@media(min-width:801px){.services:not(:has(b)) .wrap{display:grid;grid-template-columns:1fr 1fr;gap:6%}.services:not(:has(b)) .prices{margin:0}}
 .services:not(:has(b)) li{border-top:1px solid #c3d0dd;padding:18px 0}
 
 /* Правки 21.12: обложка сразу с работами */
@@ -508,3 +508,32 @@ html{scroll-behavior:smooth}.journal main>section{scroll-margin-top:72px}
 @media(max-width:600px){.journal .groups .prices i{display:none}.journal .groups .prices li{align-items:baseline}.journal .groups .prices li>span{flex:1}}
 /* Аудит 2: ссылка на канал идей — удобная высота для пальца */
 .journal .designs a[href*="idmanalaska"]{display:inline-block;padding:10px 0}
+/* Полный анализ 23.12 */
+/* Достижения: без номеров — это не последовательность */
+.journal .pro .facts li{grid-template-columns:1fr}
+.journal .pro .facts li:before{content:none;display:none}
+/* Цветотип кожи: подписи у всех кружков, выбранный выделен */
+.shades .skins{flex-wrap:wrap;gap:16px 18px}
+.shades .skins label{display:flex;flex-direction:column;align-items:center;gap:8px;position:relative}
+.skins span{position:static;opacity:1;pointer-events:auto;font-size:14px;color:var(--soft)}
+.skins input:checked~span{color:var(--ink);font-weight:600}
+/* Шкала: скругления 8 / 14 / 24 (+ пилюли и круги), две тени, промежутки между фото 16 / 10 */
+.journal .kicker,.journal .groups h3,.journal .ico{border-radius:8px}
+.journal .btn,.journal .nav-cta,.journal .more{border-radius:14px}
+.journal .shot,.journal .gal .ph,.journal .cup,.journal .peds .ph,.journal .duo>div,.journal .groups>div,.journal .stats,.journal #form,.journal .channel .two,.journal .stage .card{border-radius:24px}
+.journal .contacts .msg{border-radius:14px}.journal .contacts .msg p{border-radius:14px 14px 14px 4px}
+.journal .stats{box-shadow:none}
+.journal .shots,.journal .pics,.journal .peds{gap:16px}.journal .gal{gap:16px}
+.journal .pro,.journal .shades .wrap,.journal .two{column-gap:6%}
+@media(max-width:800px){
+.journal .shots,.journal .pics,.journal .peds{gap:10px}.journal .gal{gap:10px}
+.journal .shot,.journal .gal .ph,.journal .cup{border-radius:14px}
+}
+/* Ровный ритм: у «Цвет, форма и длина» такие же отступы, как у остальных разделов */
+.journal main>section.shades{padding-block:clamp(72px,10vw,150px)}
+/* Telegram: фото на всю высоту колонки, без пустоты под ними */
+@media(min-width:801px){.journal .peds{align-self:stretch}.journal .peds .ph{aspect-ratio:auto;min-height:100%}}
+@media(max-width:800px){.journal .ph{border-radius:14px!important}.journal .peds .ph{border-radius:24px!important}}
+.journal .forms svg{border-radius:8px}
+.shades .skins label{align-items:flex-start}
+@media(max-width:800px){.shades .skins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 8px}}
