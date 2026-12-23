@@ -463,3 +463,6 @@ html{scroll-behavior:smooth}.journal main>section{scroll-margin-top:72px}
 .journal .groups .prices b,.stats b{font-family:Golos,sans-serif;font-weight:600}.journal .groups .prices b{font-size:1.05rem}
 @media(min-width:901px){.journal .top .nav-cta{display:inline-flex}}
 @media(max-width:900px){.journal .top .nav-cta{display:none}}
+
+/* Нижняя кнопка «Записаться» только для телефона: на компьютере запись есть в закреплённой шапке */
+@media(min-width:801px){.journal .sticky{display:none}}
