@@ -504,3 +504,7 @@ html{scroll-behavior:smooth}.journal main>section{scroll-margin-top:72px}
 .journal .stats div:last-child{border-bottom:0}
 .journal .stats b{margin:0;font-size:2.2rem}
 }
+/* Аудит 2: на телефоне строки прайса одинаковые — без точек, цена справа сверху */
+@media(max-width:600px){.journal .groups .prices i{display:none}.journal .groups .prices li{align-items:baseline}.journal .groups .prices li>span{flex:1}}
+/* Аудит 2: ссылка на канал идей — удобная высота для пальца */
+.journal .designs a[href*="idmanalaska"]{display:inline-block;padding:10px 0}
