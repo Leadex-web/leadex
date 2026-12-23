@@ -1,0 +1,47 @@
+/* Примерка на своей руке */
+.to-open{overflow:hidden}
+.tryon{border:0;padding:0;color:#0b1d38;background:#fff;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;font:400 16px/1.45 Golos,system-ui,sans-serif;overflow:hidden}
+.tryon[open]{display:flex;flex-direction:column}
+.tryon::backdrop{background:#0b1d38b3}
+.to-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 20px;flex:none}
+.tryon h2{font:500 24px/1.1 Cormorant,Georgia,serif;letter-spacing:0;clip-path:none!important}
+.tryon [data-step]{display:none}.tryon[data-step=intro] .to-intro,.tryon[data-step=work] .to-work{display:flex}.tryon[data-step=app] .to-app{display:flex}
+.tryon button,.tryon a{border-radius:14px;font:500 15px/1.2 Golos,sans-serif;min-height:44px;padding:8px 12px;border:1px solid #0b1d38;background:#fff;color:#0b1d38;cursor:pointer;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center}
+.tryon .to-main{background:#0b1d38;color:#fff;font-weight:600}
+.tryon button[aria-pressed=true]{background:#cfdce8}
+.tryon .to-x{border:0;font-size:30px;width:44px;padding:0}
+.to-intro{flex:1;min-height:0;overflow:auto;flex-direction:column;gap:20px;padding:0 20px 28px}
+.to-intro figure{margin:0;background:linear-gradient(#cfdce8,#edf2f6);display:flex;align-items:end;justify-content:center;flex:1 1 0;min-height:180px;overflow:hidden}
+.to-intro img{width:min(100%,420px);height:100%;object-fit:cover;object-position:top;display:block}
+.to-msg{font-weight:600;margin-top:12px}.to-msg:empty{display:none}
+.to-col{display:grid;gap:10px;margin:18px 0 12px}.to-col button{min-height:54px;width:100%}
+.to-priv{font-size:14px;text-align:center}
+.to-work{flex:1;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:20px}
+.to-work progress{width:min(300px,80%);height:8px;accent-color:#0b1d38}
+.to-app{flex:1;min-height:0;flex-direction:column}
+.to-stage{position:relative;flex:1 0 auto;min-height:44dvh;background:#e6edf4}
+.to-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.to-edit .to-stage canvas{touch-action:none}
+.to-stage canvas:focus-visible{outline-offset:-3px}
+.to-note{border-radius:14px;position:absolute;left:12px;right:12px;bottom:12px;background:#0b1d38;color:#fff;padding:8px 12px;font-size:14px;pointer-events:none}.to-note:empty{display:none}
+.to-panel{flex:0 1 auto;min-height:0;overflow:auto;padding:10px 16px calc(12px + env(safe-area-inset-bottom))}
+.tryon fieldset{border:0;padding:0;margin:0 0 8px;display:flex;justify-content:space-between;gap:6px;min-width:0}
+.tryon legend{padding:0;font-size:14px;margin-bottom:2px}
+.tryon label{position:relative;display:grid;place-items:center;min-width:44px;min-height:44px;cursor:pointer}
+.tryon label input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;padding:0;cursor:pointer}
+.to-colors i{width:34px;height:34px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px #0b1d3859}
+.tryon input:checked+i{outline:2px solid #0b1d38;outline-offset:3px}
+.to-forms svg{width:34px;height:46px;padding:3px;border-radius:8px}
+.to-forms path{fill:color-mix(in srgb,var(--shade) 75%,#fff);stroke:#0b1d38;stroke-width:3}
+.tryon input:checked+svg{outline:2px solid #0b1d38}
+.to-len label{flex:1;border-radius:12px;border:1px solid #c3d0dd;font-size:14px;min-height:38px}
+.to-len input:checked+span{font-weight:700}.to-len label:has(:checked){background:#cfdce8;border-color:#0b1d38}
+.tryon label:has(:focus-visible){outline:3px solid #6f9fd0;outline-offset:1px}
+.to-row{display:flex;gap:8px;margin-top:8px}.to-row>*{flex:1}
+.to-end{position:sticky;bottom:-12px;background:#fff;padding:6px 0 12px;margin-bottom:-12px}.to-end .to-main{flex:2}
+.to-fix{display:none}.to-edit .to-fix{display:block}.to-edit .to-pick{display:none}
+.to-fix p:not(.vh){font-size:14px}.to-fix .to-row{display:grid;grid-template-columns:1fr 1fr;margin:10px 0}.to-fix>.to-main{width:100%;min-height:50px}
+@media(min-width:900px),(orientation:landscape) and (min-width:640px){
+.to-app,.to-intro{flex-direction:row}.to-stage{min-height:0;flex:1}.to-panel{width:360px;overflow:auto;padding:20px}.to-intro{align-items:center}.to-intro>*{flex:1;height:100%}.to-intro>div{height:auto}.tryon fieldset{margin-bottom:18px}.to-row{flex-wrap:wrap}.to-end>*{flex:1 0 100%!important}
+}
+@media(min-width:900px) and (min-height:600px){.tryon{width:min(1120px,94vw);height:min(760px,92dvh);margin:auto}}
