@@ -242,6 +242,7 @@
     const res = await Promise.allSettled([toTelegram(payload), toBase(payload)]);
     if (!res.some((x) => x.status === 'fulfilled')) throw res[0].reason;
     try { localStorage.setItem('lx-sent', String(Date.now())); } catch (e) {}
+    try { if (window.ym) window.ym(115437880, 'reachGoal', 'lead'); } catch (e) {} // цель «Заявка» в Яндекс.Метрике
   }
 
   async function submit(form) {
