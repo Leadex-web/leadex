@@ -185,12 +185,14 @@ for (const el of all('.shades, .foot')) io.observe(el);
     olds.forEach(o => o.remove());
   });
 
-  const top = document.querySelector('.top');
+  const top = document.querySelector('.top'), desk = matchMedia('(min-width: 901px)');
   let last = scrollY;
   const onScroll = () => {
     if (document.body.classList.contains('menu-open')) return;
     const y = scrollY, d = y - last;
-    top.classList.toggle('stuck', y > innerHeight * .8);
+    // На компьютере шапка всегда закреплена сверху, на телефоне прячется при листании вниз
+    top.classList.toggle('stuck', desk.matches ? y > 0 : y > innerHeight * .8);
+    if (desk.matches) { top.classList.remove('away'); last = y; return; }
     if (Math.abs(d) < 6) return;
     // На телефоне шапка не закрывает закреплённую руку
     const r = document.querySelector('.stage')?.getBoundingClientRect();
