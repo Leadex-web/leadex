@@ -481,3 +481,26 @@ html{scroll-behavior:smooth}.journal main>section{scroll-margin-top:72px}
 .journal .contacts .msg{padding:14px 16px 16px}
 /* Текст в блоке Telegram не сжимается в узкий столбик */
 .journal .channel .big{max-width:34ch}
+/* Стиль 23.12 (по согласованию): без номеров разделов, без заглавных надписей, без стрелок на кнопках, ровные пилюли, шкала шрифтов */
+.journal main>section:not(.hero) h2:before{content:none;display:none}
+.journal .kicker{text-transform:none;letter-spacing:0;font-size:15px}
+.journal .btn:after,.journal .more:after,.more:after{content:none;display:none}
+.journal .stats{grid-template-columns:repeat(3,1fr)}
+.journal .chips li:nth-child(3n+1){background:#fff;border-color:var(--line)}
+/* Шкала текста: 14 / 15 / 17 / 19 / 21 px (крупные заголовки остаются тянущимися) */
+.journal .stats span{font-size:14px}
+.journal .services .note,.journal .contacts label>span{font-size:15px}
+.journal .groups .prices li>span,.journal .groups .prices b{font-size:17px}
+.journal .contacts .place{font-size:15px}
+.journal .hero .lead{font-size:19px}
+.journal .contacts a:not(.btn){font-size:19px}
+.journal .big{font-size:21px}
+.journal .services h3{font-size:21px}
+@media(max-width:900px){.journal .hero .lead{font-size:17px}.journal .big{font-size:19px}}
+/* Три цифры: на ПК в ряд, на телефоне строками (цифра слева, подпись справа) */
+@media(max-width:900px){
+.journal .stats{grid-template-columns:1fr;row-gap:0}
+.journal .stats div{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:14px;margin:0;padding:16px 0;border-right:0;border-bottom:1px solid var(--line)}
+.journal .stats div:last-child{border-bottom:0}
+.journal .stats b{margin:0;font-size:2.2rem}
+}
