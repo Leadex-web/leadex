@@ -472,3 +472,12 @@ html{scroll-behavior:smooth}.journal main>section{scroll-margin-top:72px}
 .journal .pics>:only-child{grid-column:1/-1}
 /* Нижняя кнопка на телефоне: надпись по центру */
 @media(max-width:800px){.journal .sticky{display:flex!important;align-items:center;justify-content:center}}
+/* Аудит 23.12. Номера разделов на тёмном фоне: светлый цвет перебивался общим правилом (контраст был 2.6:1, стал 6.7:1) */
+.journal main>section.care h2:before,.journal main>section.channel h2:before,.journal main>section.contacts h2:before{color:#8fa6bf}
+/* Палитра цветов: ровная сетка вместо рваного ряда, где ширину задавала длина подписи */
+.journal .shades fieldset:first-of-type{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:18px 8px}
+.journal .shades fieldset:first-of-type span{overflow-wrap:normal;word-break:normal;hyphens:none}
+/* «Ваше сообщение»: подпись и пузырь не прилипают к краю тёмной плашки */
+.journal .contacts .msg{padding:14px 16px 16px}
+/* Текст в блоке Telegram не сжимается в узкий столбик */
+.journal .channel .big{max-width:34ch}
