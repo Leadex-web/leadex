@@ -12,3 +12,10 @@
   for = "/img/*"
   [headers.values]
     Cache-Control = "public, max-age=2592000"
+
+# Навыки Claude Code (.claude/) лежат в репозитории, но на сайте их не показываем
+[[redirects]]
+  from = "/.claude/*"
+  to = "/404.html"
+  status = 404
+  force = true
