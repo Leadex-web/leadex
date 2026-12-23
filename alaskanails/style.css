@@ -466,3 +466,5 @@ html{scroll-behavior:smooth}.journal main>section{scroll-margin-top:72px}
 
 /* Нижняя кнопка «Записаться» только для телефона: на компьютере запись есть в закреплённой шапке */
 @media(min-width:801px){.journal .sticky{display:none}}
+/* На телефоне фото мастера не прилипает, чтобы не закрывать текст */
+@media(max-width:900px){.journal .pics{position:static}}
