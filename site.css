@@ -295,8 +295,8 @@ h1 i{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
   .plan>*{min-width:0}
   .plan .btn{align-self:end}
 }}
-.plan .btn:hover{background:var(--ink);color:#fff}
-.plan.hot .btn{background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink)}.plan.hot .btn:hover{background:var(--ink)}
+.plan .btn:hover{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 3px var(--acc)}
+.plan.hot .btn{background:var(--acc);color:#fff}.plan.hot .btn:hover{background:var(--acc-d)}
 .parts-link{margin:14px 0 0;text-align:center;font-size:15.5px;font-weight:600}
 .parts-link a{color:var(--acc);text-decoration:none;border-bottom:1px solid currentColor}
 .parts-link a:hover{border-color:transparent}
@@ -929,18 +929,53 @@ a.it:hover{border-color:var(--acc);transform:translateY(-3px);color:var(--ink)}
 @media (max-width:700px){.q-mark{left:auto;right:-10px}}
 /* 15. 8 бонусов от LEADEX огромным шрифтом */
 .bn-big{display:block;margin-bottom:44px}
-.bn-h{margin:0 0 20px;font:800 clamp(34px,4.2vw,56px)/1.04 var(--head);letter-spacing:-.035em}
+.bn-h{margin:0 0 20px;font:800 clamp(56px,10.5vw,170px)/.92 var(--head);letter-spacing:-.05em}
+.bn-h i{font:inherit;font-size:1em;letter-spacing:-.02em;color:var(--acc)}
 /* 16. Автоворонка */
 .duo .v-h{margin-bottom:18px}
 /* 18–21. Тарифы: два пути и наглядная оплата */
-.paths{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:920px;margin:36px auto 0}
-.path{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:center;padding:22px 24px;border-radius:22px;background:var(--bg2);border:1.5px solid transparent;color:var(--ink);transition:transform .3s var(--ease),border-color .3s}
-.path:hover{color:var(--ink);border-color:var(--acc);transform:translateY(-4px)}
-.path>b{grid-row:span 2;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--ink);color:#fff;font:800 22px var(--head)}
-.path strong{display:block;font:800 22px/1.15 var(--head);letter-spacing:-.02em}
-.path small{display:block;margin-top:4px;font-size:15px;line-height:1.4;color:var(--soft)}
-.path em{grid-column:2;font-style:normal;font-weight:600;font-size:15px;color:var(--acc-d)}
-.pay2{display:flex;flex-direction:column;align-items:center;gap:12px;margin:40px 0 36px}
+/* Тарифы: два варианта рядом, с цифрами */
+.vs{max-width:980px;margin:36px auto 0}
+.vs-k{display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:28px}
+.vs-k p{margin:0;font-weight:600;font-size:16px}
+.vs-k>div{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.vs-k button{min-height:44px;padding:0 18px;border:0;border-radius:99px;background:var(--bg2);color:var(--ink);font:600 15px var(--body);cursor:pointer;transition:background-color .25s,color .25s}
+.vs-k button:hover{background:var(--line)}
+.vs-k [aria-pressed="true"],.vs-k [aria-pressed="true"]:hover{background:var(--ink);color:#fff}
+.vs-g2{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.vs-c{display:flex;flex-direction:column;min-width:0;padding:32px;border-radius:26px}
+.vs-a{background:var(--ink);color:#fff}
+.vs-b{background:#fff;box-shadow:inset 0 0 0 1.5px var(--line2)}
+.vs-n{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:28px;margin:0;font-weight:600;font-size:14px;color:var(--soft)}
+.vs-a .vs-n,.vs-a .vs-p{color:rgba(255,255,255,.72)}
+.vs-n em{padding:5px 12px;border-radius:99px;background:var(--acc);color:#fff;font-style:normal;font-weight:700;font-size:13px}
+.vs-c h3{margin:10px 0 0;font:800 clamp(24px,2.6vw,32px)/1.1 var(--head);letter-spacing:-.03em}
+.vs-p{margin:10px 0 20px;font-size:15.5px;line-height:1.45;color:var(--soft)}
+.vs-l{list-style:none;margin:0 0 24px;padding:0}
+.vs-l li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.vs-a .vs-l li{border-color:rgba(255,255,255,.14)}
+.vs-l b{white-space:nowrap;font-weight:600}
+.vs-g s{margin-right:4px;font-weight:400;color:rgba(255,255,255,.6)}
+.vs-t{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;margin:auto 0 22px}
+.vs-t small{flex-basis:100%;font-size:14px;color:var(--soft)}
+.vs-a .vs-t small{color:rgba(255,255,255,.72)}
+.vs-t b{font:800 clamp(40px,4.6vw,60px)/1.1 var(--head);letter-spacing:-.04em;white-space:nowrap}
+.vs-t em{padding:6px 12px;border-radius:99px;background:var(--bg2);color:var(--soft);font-style:normal;font-weight:700;font-size:14px;white-space:nowrap}
+.vs-a .vs-t em{background:#fff;color:var(--acc-d)}
+.vs-c .btn{width:100%}
+.vs-b .btn{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.vs-or{position:absolute;left:50%;top:50%;z-index:2;display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px var(--line2),0 10px 26px -10px rgba(14,14,14,.4);font:800 16px var(--head);transform:translate(-50%,-50%)}
+/* Плашка выгоды: на компьютере выходит над тарифом при наведении, на сенсорных экранах видна сразу внутри карточки */
+.plan{position:relative}
+.plan-tip{margin:0 0 16px;padding:8px 12px;border-radius:12px;background:var(--acc-10);color:var(--acc-d);font-weight:700;font-size:14px;line-height:1.3;text-align:center}
+@media (hover:hover) and (pointer:fine){
+  .plan-tip{position:absolute;left:0;right:0;bottom:calc(100% + 8px);margin:0;padding:9px 8px;background:var(--acc);color:#fff;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .35s var(--ease),visibility .25s;pointer-events:none}
+  .plan-tip::after{content:"";position:absolute;left:50%;top:100%;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:var(--acc)}
+  .plan:hover .plan-tip,.plan:focus-within .plan-tip{opacity:1;visibility:visible;transform:none}
+  .plan:not(.hot):hover{border-color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc),var(--shadow)}
+}
+.ft-tg{flex-shrink:0;width:24px;height:24px;fill:var(--acc)}
+.pay2{display:flex;flex-direction:column;align-items:center;gap:12px;margin:72px 0 64px}
 .pay2-q{margin:0;font:600 13px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
 .pay2-b{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(100%,560px)}
 .pay2-b button{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:76px;padding:14px 12px;border-radius:18px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-family:var(--body);transition:border-color .25s,background-color .25s,color .25s,transform .25s}
@@ -964,7 +999,7 @@ a.it:hover{border-color:var(--acc);transform:translateY(-3px);color:var(--ink)}
 .pm-in{padding:18px 16px 20px}
 .plan.more-open .pm-pop{grid-template-rows:1fr;visibility:visible;opacity:1;transform:none;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1),opacity .25s,transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s}
 @media (prefers-reduced-motion:reduce){.pm-pop{transition:none}}
-@media (max-width:700px){.paths{grid-template-columns:1fr}.path{padding:18px}.path strong{font-size:19px}.pay2-b b{font-size:16px}}
+@media (max-width:700px){.pay2-b b{font-size:16px}}
 /* 22–25. Этапы: страница листается свободно, стрелки под карточками, кнопка на стыке */
 .stg-sec{position:relative;overflow-x:clip;overflow-y:visible;margin-bottom:80px;padding-bottom:110px}
 .stg-body{min-width:0}
@@ -974,7 +1009,7 @@ a.it:hover{border-color:var(--acc);transform:translateY(-3px);color:var(--ink)}
 .stg-dots i{width:8px;height:8px;border-radius:4px;background:rgba(255,255,255,.25);transition:width .3s,background-color .3s}
 .stg-dots i.on{width:24px;background:var(--acc)}
 .stg-cta{position:absolute;left:50%;bottom:0;z-index:3;margin:0;transform:translate(-50%,50%)}
-.stg-cta .btn{background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink),0 0 0 8px #fff,0 18px 40px -14px rgba(14,14,14,.4)}
+.stg-cta .btn{box-shadow:0 0 0 8px #fff,0 18px 40px -14px rgba(224,22,40,.8)}
 .stg-c{min-height:0}
 @media (max-width:1000px){.stg-nav{display:flex}}
 @media (max-width:700px){.stg-sec{padding-bottom:96px}.stg-arr{width:46px;height:46px}}
@@ -989,3 +1024,20 @@ a.it:hover{border-color:var(--acc);transform:translateY(-3px);color:var(--ink)}
 @media (pointer:fine){.stg-list{scroll-snap-type:none}}
 .lang button{display:inline-flex;align-items:center;white-space:nowrap}
 .stg-cta .btn{white-space:nowrap}
+
+/* Два варианта на телефоне: стоят рядом и видны одновременно, подробный список скрыт */
+@media (max-width:700px){
+  .vs-k button{padding:0 14px;font-size:14px}
+  .vs-g2{gap:10px}
+  .vs-c{padding:18px 14px;border-radius:20px}
+  .vs-n{flex-direction:column;align-items:flex-start;justify-content:flex-start;min-height:54px;font-size:13px}
+  .vs-c h3{font-size:20px}
+  .vs-p{font-size:14px;margin-bottom:16px}
+  .vs-l{display:none}
+  .vs-t b{font-size:clamp(32px,10vw,40px)}
+  .vs-t em{padding:5px 9px;font-size:clamp(11.5px,3.4vw,13px);letter-spacing:-.01em}
+  .vs-c .btn{padding:0 8px;font-size:14px}
+  .vs-or{top:58px;width:36px;height:36px;font-size:13px}
+  .pay2{margin:48px 0 32px}
+}
+@media (max-width:350px){.vs-c{padding:16px 10px}.vs-t em{padding:4px 6px}.vs-c .btn{font-size:13px}}

@@ -40,6 +40,7 @@
     const q = new URLSearchParams(location.search), t = TYPES.findIndex((x) => x.id === q.get('t'));
     if (t < 0) return;
     S.t = t;
+    S.b = new Set(TYPES[t].blocks);
     if (q.get('b')) S.b = new Set(q.get('b').split('.').filter((b) => BLOCKS.includes(b)));
     S.c = Math.min(COLORS.length - 1, Math.max(0, +q.get('c') || 0));
     S.th = q.get('th') === '1' ? 1 : 0;

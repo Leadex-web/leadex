@@ -1,9 +1,34 @@
 // Главная страница: рисует работы, тарифы, таблицу, вопросы, шаги.
 (function () {
   const { esc, CHECK, TRI, t } = LX;
-  const S = { work: 0, pay: 'full', table: false, faq: 0, plan: 1, closed: {} };
+  const S = { vs: 1, work: 0, pay: 'full', table: false, faq: 0, plan: 1, closed: {} };
   let first = true; // анимация появления только при первой отрисовке
   const $ = (id) => document.getElementById(id);
+
+  // Выгода тарифа: сколько стоят его функции по отдельности (цены из блока «Дополнительные функции»)
+  const X = (window.LX_PRICE || { x: {} }).x, sum = (...k) => k.reduce((n, id) => n + (X[id] || 0), 0);
+  const PARTS = [
+    [['maps', sum('maps')], ['gmaps', sum('gmaps')], ['insta', sum('insta')]],
+    [['pay', sum('pay1')], ['crm', sum('crm')], ['sms', sum('sms')], ['calc', sum('calc')], ['m3', sum('maps', 'gmaps', 'insta')]],
+    [['shop', sum('cart', 'pay1', 'payN', 'payN')], ['cabinet', sum('cabinet')], ['bot', sum('bot')], ['c3', sum('crm', 'sms', 'calc')], ['m3', sum('maps', 'gmaps', 'insta')]]
+  ];
+  const saved = (i) => PARTS[i].reduce((n, p) => n + p[1], 0);
+  const AGENT = 149 * 3; // ИИ-агент для Instagram: 3 месяца бесплатно в VIP
+  const VS_T = ['landing', 'company', 'shop'];
+
+  function renderVs() {
+    const d = t(), v = d.vs, i = S.vs, p = d.plans[i], s = saved(i);
+    const rows = (gift) => `<ul class="vs-l"><li><span>${esc(v.kinds[i])}</span><b>${esc(d.usd(p.amount))}</b></li>${PARTS[i].map(([k, n]) =>
+      `<li><span>${esc(v.f[k])}</span>${gift ? `<b class="vs-g"><s>${esc(d.usd(n))}</s> ${esc(v.gift)}</b>` : `<b>+ ${esc(d.usd(n))}</b>`}</li>`).join('')}</ul>`;
+    const card = (n, cls, name, text, gift, total, tag, btn) => `<div class="vs-c ${cls}"><p class="vs-n">${esc(v.n)} ${n}${gift ? `<em>${esc(v.best)}</em>` : ''}</p>
+      <h3>${esc(name)}</h3><p class="vs-p">${esc(text)}</p>${rows(gift)}
+      <div class="vs-t"><small>${esc(v.total)}</small><b>${esc(d.usd(total))}</b><em>${esc(tag)}</em></div>${btn}</div>`;
+    $('vs').innerHTML = `<div class="vs-k" role="group" aria-label="${esc(v.ask)}"><p>${esc(v.ask)}</p><div>${v.kinds.map((k, n) =>
+      `<button type="button" data-vs="${n}" aria-pressed="${n === i}">${esc(k)}</button>`).join('')}</div></div>
+      <div class="vs-g2">${card(1, 'vs-a', v.a, v.a_p, true, p.amount, v.diff(s), `<button type="button" class="btn btn-acc" data-quiz data-qplan="${i}">${esc(v.a_b(p.name))}</button>`)}
+      <span class="vs-or" aria-hidden="true">${esc(v.or)}</span>
+      ${card(2, 'vs-b', v.b, v.b_p, false, p.amount + s, v.over(s), `<a class="btn btn-line" href="builder.html?t=${VS_T[i]}">${esc(v.b_b)}</a>`)}</div>`;
+  }
 
   function render() {
     const d = t(), lang = LX.lang();
@@ -12,10 +37,12 @@
     // Наши последние проекты: витрина — выбранный проект на MacBook и iPhone, слева список (до 5 работ)
     renderShowcase(rv);
 
-    // Тарифы
+    // Тарифы: сравнение двух вариантов и карточки
+    renderVs();
     $('pay-switch').setAttribute('aria-label', d.pay_label);
     $('plans').innerHTML = d.plans.map((p, i) => {
       return `<div class="plan ${rv}${p.hot ? ' hot' : ''}">
+        <p class="plan-tip">${esc(p.name === 'VIP' ? d.plan_tip_vip(AGENT) : d.plan_tip(saved(i)))}</p>
         <div class="plan-top"><span class="plan-name">${esc(p.name)}</span>${p.hot ? `<span class="badge">${esc(d.recommend)}</span>` : ''}</div>
         <p class="ptype">${esc(p.type)}</p>
         <div class="price"><b data-price="${i}"></b><s data-old="${i}"></s></div>
@@ -175,6 +202,8 @@
     if (more) { setMore(more.closest('.plan').classList.contains('more-open') ? -1 : +more.dataset.more); return; }
     if (!e.target.closest('.pm-pop') && document.querySelector('#plans .more-open')) setMore(-1);
     const pay = e.target.closest('[data-pay]');
+    const vk = e.target.closest('[data-vs]');
+    if (vk) { S.vs = +vk.dataset.vs; renderVs(); document.querySelector(`[data-vs="${S.vs}"]`).focus(); return; }
     if (pay) { S.pay = pay.dataset.pay; updatePay(true); return; }
     if (e.target.closest('#table-btn')) { S.table = !S.table; renderTable(); updatePay(false); return; }
     const g = e.target.closest('[data-grp]');
