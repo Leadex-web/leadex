@@ -15,12 +15,10 @@
     // Тарифы
     $('pay-switch').setAttribute('aria-label', d.pay_label);
     $('plans').innerHTML = d.plans.map((p, i) => {
-      const tag = p.old ? d.save(p.old - p.amount) : p.badge || '';
       return `<div class="plan ${rv}${p.hot ? ' hot' : ''}">
         <div class="plan-top"><span class="plan-name">${esc(p.name)}</span>${p.hot ? `<span class="badge">${esc(d.recommend)}</span>` : ''}</div>
         <p class="ptype">${esc(p.type)}</p>
         <div class="price"><b data-price="${i}"></b><s data-old="${i}"></s></div>
-        <span class="save">${esc(tag)}</span>
         <p class="term">${esc(p.term)}</p>
         <p class="who">${esc(p.who)}</p>
         <p class="note" data-note="${i}"></p>
@@ -67,7 +65,7 @@
     const d = t(), lang = LX.lang(), list = window.WORKS.slice(0, 5);
     if (!list.length) { $('sc').hidden = true; return; }
     const host = (u) => String(u || '').replace(/^https?:\/\//, '').replace(/\/$/, '');
-    $('sc').innerHTML = list.map((w, i) => {
+    $('sc').innerHTML = list.map((w) => {
       const x = w[lang], href = esc(w.url || '#'), ext = w.url ? ' target="_blank" rel="noopener"' : '';
       return `<li class="pj-i ${rv}">
         <a class="pj-shot" href="${href}"${ext} aria-label="${esc(d.sc_case)}: ${esc(x.name)}" tabindex="-1">
@@ -75,10 +73,10 @@
           <img src="${esc(w.shot || w.cover || '')}" alt="" loading="lazy" width="2016" height="1134">
         </a>
         <div class="pj-info">
-          <p class="pj-meta"><b>0${i + 1}</b><span aria-hidden="true"></span>${esc(x.niche)}</p>
+          <p class="pj-meta">${esc(x.niche)}</p>
           <h3>${esc(x.name)}</h3>
           <p class="pj-about">${esc(x.about || '')}</p>
-          <div class="pj-btns"><a class="btn btn-acc" href="${href}"${ext}>${esc(d.sc_case)} <span aria-hidden="true">↗</span></a></div>
+          <div class="pj-btns"><a class="btn btn-line" href="${href}"${ext}>${esc(d.sc_case)} <span aria-hidden="true">↗</span></a></div>
         </div>
       </li>`;
     }).join('');
@@ -94,7 +92,7 @@
       shown[i] = to;
       const els = document.querySelectorAll(`[data-price="${i}"]`);
       document.querySelectorAll(`[data-old="${i}"]`).forEach((e) => { e.textContent = d.usd(p.amount); e.classList.toggle('off', !full); });
-      document.querySelectorAll(`[data-note="${i}"]`).forEach((e) => { e.textContent = full ? d.note_full(p.amount) : d.note_split(p.amount / 2); });
+      document.querySelectorAll(`[data-note="${i}"]`).forEach((e) => { e.textContent = full ? '' : d.note_split(p.amount / 2); });
       if (!anim || matchMedia('(prefers-reduced-motion: reduce)').matches) { els.forEach((e) => { e.textContent = d.usd(to); }); return; }
       els.forEach((e) => { e.classList.remove('bump'); void e.offsetWidth; e.classList.add('bump'); });
       const t0 = performance.now();

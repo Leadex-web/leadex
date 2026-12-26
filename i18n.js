@@ -862,7 +862,7 @@ Object.assign(window.I18N.en, {
   const I = window.I18N;
   const put = (l, o) => Object.assign(I[l], o);
   put('ru', {
-    v_lead: 'Делаем сайты, которые приводят заявки: от лендинга до интернет-магазина. Каждая заявка сразу приходит в ваш Telegram.',
+    v_lead: 'От лендинга до интернет-магазина. Каждая заявка сразу приходит в ваш Telegram.',
     works_hint: 'Сайты, которые мы запустили недавно. Откройте кейс, покажем, что сделали.',
     pj_open: 'Открыть сайт',
     types_p: 'Выберите тип сайта и посмотрите пример из наших работ.', types_case: 'Смотреть кейс',
@@ -875,7 +875,7 @@ Object.assign(window.I18N.en, {
     foot_ch: 'Telegram-канал', foot_city: 'Ташкент'
   });
   put('uz', {
-    v_lead: 'Ariza olib keladigan saytlar qilamiz: lendingdan internet-do‘kongacha. Har bir ariza darhol Telegramingizga keladi.',
+    v_lead: 'Lendingdan internet-do‘kongacha. Har bir ariza darhol Telegramingizga keladi.',
     works_hint: 'Yaqinda ishga tushirgan saytlarimiz. Keysni oching, nima qilganimizni ko‘rsatamiz.',
     pj_open: 'Saytni ochish',
     types_p: 'Sayt turini tanlang va ishlarimizdan namuna ko‘ring.', types_case: 'Keysni ko‘rish',
@@ -888,7 +888,7 @@ Object.assign(window.I18N.en, {
     foot_ch: 'Telegram-kanal', foot_city: 'Toshkent'
   });
   put('en', {
-    v_lead: 'We build websites that bring in leads, from landing pages to online stores. Every lead goes straight to your Telegram.',
+    v_lead: 'From landing pages to online stores. Every lead goes straight to your Telegram.',
     works_hint: 'Websites we launched recently. Open a case to see what we did.',
     pj_open: 'Open the site',
     types_p: 'Pick a type of site and see an example from our work.', types_case: 'View the case',
@@ -923,6 +923,9 @@ I.ru.trust[1] = ['до 3', '', 'языков на сайте']; I.uz.trust[1] = 
   const I = window.I18N;
   const put = (l, o) => Object.assign(I[l], o);
   put('ru', {
+    v_h1: 'Делаем сайты, которые <i>приводят заявки.</i>',
+    fm_e_name: 'Напишите имя', fm_e_phone: 'Напишите телефон', fm_e_contact: 'Напишите телефон или Telegram',
+    bd_pay_one: 'Одна система входит в цену, каждая следующая — {n}', bd_pay_all: 'Все три системы входят в цену',
     types_p: 'Выберите тип сайта и посмотрите, как он выглядит.', nm_lead: 'лиды', nm_ex: 'эксперты',
     fn: { src: ['Instagram', 'Google', 'Telegram'], url: 'ваш-сайт.uz', site: 'Ваш сайт', btn: 'Оставить заявку', lead: 'Новая заявка', who: 'Азиз, +998 90 *** ** 12', out: ['Telegram', 'Таблица', 'CRM'], cap: 'Сайт + автоматизация заявок' },
     works_h: 'Наши <span class="o">последние</span> <i>проекты</i>',
@@ -941,6 +944,9 @@ I.ru.trust[1] = ['до 3', '', 'языков на сайте']; I.uz.trust[1] = 
     mk: { land: ['Студия красоты', 'Запишитесь онлайн', 'Записаться'], cat: ['Мебель на заказ', 'Каталог', 'Кухни', 'Шкафы', 'Диваны'], shop: ['Магазин', 'В корзину', 'Оплатить'] }
   });
   put('uz', {
+    v_h1: 'Ariza <i>olib keladigan</i> saytlar qilamiz.',
+    fm_e_name: 'Ismingizni yozing', fm_e_phone: 'Telefoningizni yozing', fm_e_contact: 'Telefon yoki Telegramni yozing',
+    bd_pay_one: 'Bitta tizim narxga kiradi, har bir keyingisi — {n}', bd_pay_all: 'Uchala tizim ham narxga kiradi',
     types_p: 'Sayt turini tanlang va qanday ko‘rinishini ko‘ring.', nm_lead: 'lidlar', nm_ex: 'ekspertlar',
     fn: { src: ['Instagram', 'Google', 'Telegram'], url: 'saytingiz.uz', site: 'Saytingiz', btn: 'Ariza qoldirish', lead: 'Yangi ariza', who: 'Aziz, +998 90 *** ** 12', out: ['Telegram', 'Jadval', 'CRM'], cap: 'Sayt + arizalarni avtomatlashtirish' },
     works_h: '<span class="o">So‘nggi</span> <i>loyihalarimiz</i>',
@@ -959,6 +965,9 @@ I.ru.trust[1] = ['до 3', '', 'языков на сайте']; I.uz.trust[1] = 
     mk: { land: ['Go‘zallik studiyasi', 'Onlayn yoziling', 'Yozilish'], cat: ['Buyurtma mebel', 'Katalog', 'Oshxona', 'Shkaf', 'Divan'], shop: ['Do‘kon', 'Savatga', 'To‘lash'] }
   });
   put('en', {
+    v_h1: 'We build websites that <i>bring in leads.</i>',
+    fm_e_name: 'Enter your name', fm_e_phone: 'Enter your phone number', fm_e_contact: 'Enter a phone number or Telegram',
+    bd_pay_one: 'One system is included, each next one is {n}', bd_pay_all: 'All three systems are included',
     types_p: 'Pick a type of site and see what it looks like.', nm_lead: 'leads', nm_ex: 'experts',
     fn: { src: ['Instagram', 'Google', 'Telegram'], url: 'your-site.uz', site: 'Your website', btn: 'Leave a request', lead: 'New lead', who: 'Aziz, +998 90 *** ** 12', out: ['Telegram', 'Sheet', 'CRM'], cap: 'Website + automated leads' },
     works_h: 'Our <span class="o">latest</span> <i>projects</i>',

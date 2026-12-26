@@ -33,7 +33,7 @@
   const COLORS = ['#E01628', '#2563EB', '#16A34A', '#7C3AED', '#EA580C', '#1A1A1A'];
   const FONTS = ['var(--body)', 'var(--head)', 'var(--serif)'];
 
-  const S = { step: 0, t: 1, b: new Set(TYPES[1].blocks), c: 0, th: 0, f: 1, x: new Set(), dev: 'desk', sent: false, busy: false, err: '', name: '', phone: '', biz: '', ok: true };
+  const S = { step: 0, t: 1, b: new Set(TYPES[1].blocks), c: 0, th: 0, f: 1, x: new Set(), dev: 'desk', sent: false, busy: false, err: '', bad: {}, name: '', phone: '', biz: '', ok: true };
 
   // ---------- сборка в адресе страницы ----------
   function readUrl() {
@@ -105,7 +105,7 @@
     const row = (k) => {
       if (k === 'pay') {
         const c = payCost(), inc = TYPES[S.t].pay;
-        return `<div class="bd-pay"><div class="bd-pay-h"><span><b>${esc(t.bd_pay)}</b><small>${esc(payText(t.bd_pay_sub))}</small></span><em>${c ? '+' + esc(money(c)) : inc ? esc(t.bd_inc) : ''}</em></div>
+        return `<div class="bd-pay"><div class="bd-pay-h"><span><b>${esc(t.bd_pay)}</b><small>${esc(inc >= PAYS.length ? t.bd_pay_all : inc ? t.bd_pay_one.replace('{n}', money(PAYN)) : payText(t.bd_pay_sub))}</small></span><em>${c ? '+' + esc(money(c)) : inc ? esc(t.bd_inc) : ''}</em></div>
           <div class="bd-pay-o">${PAYS.map((p) => `<label><input type="checkbox" data-x="${p}"${on(p) ? ' checked' : ''}${S.t === 2 ? ' disabled' : ''}><span>${PAY_NAMES[p]}</span></label>`).join('')}</div></div>`;
       }
       const inc = included(k), [n, sub] = t.bd_x[k];
@@ -120,8 +120,8 @@
     return `<h3 class="bd-sh">${esc(t.bd_send_h)}</h3><p class="bd-sp">${esc(t.bd_send_p)}</p>
       <form class="bd-form" id="bd-form" novalidate>
         <div class="fm-two">
-          <label class="fm-f"><span>${esc(t.fm_name)}<i>*</i></span><input name="name" type="text" maxlength="60" autocomplete="name" placeholder="${esc(t.fm_name_ph)}" value="${esc(S.name)}"></label>
-          <label class="fm-f"><span>${esc(t.fm_phone)}<i>*</i></span><input name="phone" type="tel" maxlength="24" autocomplete="tel" inputmode="tel" placeholder="${esc(t.fm_phone_ph)}" value="${esc(S.phone)}"></label>
+          <label class="fm-f"><span>${esc(t.fm_name)}<i>*</i></span><input name="name" type="text" maxlength="60" autocomplete="name" placeholder="${esc(t.fm_name_ph)}" value="${esc(S.name)}"${S.bad.name ? ' aria-invalid="true" aria-describedby="bd-e-name"' : ''}>${S.bad.name ? `<small class="fm-e" id="bd-e-name">${esc(t.fm_e_name)}</small>` : ''}</label>
+          <label class="fm-f"><span>${esc(t.fm_phone)}<i>*</i></span><input name="phone" type="tel" maxlength="24" autocomplete="tel" inputmode="tel" placeholder="${esc(t.fm_phone_ph)}" value="${esc(S.phone)}"${S.bad.phone ? ' aria-invalid="true" aria-describedby="bd-e-phone"' : ''}>${S.bad.phone ? `<small class="fm-e" id="bd-e-phone">${esc(t.fm_e_phone)}</small>` : ''}</label>
         </div>
         <label class="fm-f"><span>${esc(t.fm_biz)}</span><input name="biz" type="text" maxlength="100" placeholder="${esc(t.fm_biz_ph)}" value="${esc(S.biz)}"></label>
         <input name="website" type="text" tabindex="-1" autocomplete="off" class="fm-trap" aria-hidden="true">
@@ -252,6 +252,7 @@
   document.addEventListener('input', (e) => {
     const n = e.target.name;
     if (!e.target.closest('#bd-form')) return;
+    if (e.target.getAttribute('aria-invalid')) { e.target.removeAttribute('aria-invalid'); const m = e.target.parentNode.querySelector('.fm-e'); if (m) m.remove(); delete S.bad[n]; }
     if (n === 'phone') { const v = e.target.value.replace(/^\+998\s*\+?\s*998/, '+998'); if (v !== e.target.value) e.target.value = v; }
     if (n === 'ok') S.ok = e.target.checked; else if (n in S) S[n] = e.target.value;
   });
@@ -260,15 +261,15 @@
     if (e.target.id !== 'bd-form') return;
     e.preventDefault();
     if (S.busy) return;
-    const t = d(), f = e.target, fail = (msg, field) => { S.err = msg; S.busy = false; render(); const x = field && $('bd-form') && $('bd-form').querySelector(`[name="${field}"]`); if (x) x.focus(); };
+    const t = d(), f = e.target, fail = (msg, field, bad = {}) => { S.err = msg; S.bad = bad; S.busy = false; render(); const x = field && $('bd-form') && $('bd-form').querySelector(`[name="${field}"]`); if (x) x.focus(); };
     if (f.website.value) { S.sent = true; return render(); }
     S.ok = f.ok.checked;
     const name = S.name.trim(), phone = S.phone.trim();
-    if (!name) return fail(t.fm_need_in, 'name');
-    if (phone.replace(/\D/g, '').length < 9) return fail(t.fm_need_in, 'phone');
+    const bad = { name: !name, phone: phone.replace(/\D/g, '').length < 9 };
+    if (bad.name || bad.phone) return fail('', bad.name ? 'name' : 'phone', bad);
     if (!S.ok) return fail(t.fm_need_ok, 'ok');
     if (LX.sentRecently()) return fail(t.q_wait);
-    S.busy = true; S.err = ''; render();
+    S.busy = true; S.err = ''; S.bad = {}; render();
     const ru = window.I18N.ru, p = price();
     // Что нужно — тип, цена, блоки, цвет; доп. функции — отдельным полем extras (сервер заявок выводит их строкой «Доп. функции»).
     // when — то же для базы и админки («Детали», до 100 символов); полную сборку открывает ссылка page.

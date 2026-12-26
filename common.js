@@ -64,7 +64,7 @@
         <a ${sec('works')} data-i18n="nav_works"></a>
         <a ${sec('prices')} data-i18n="nav_prices"></a>
         <a ${sec('steps')} data-i18n="nav_steps"></a>
-        <a class="btn btn-acc nav-call" href="${esc(window.LEADEX.manager)}" target="_blank" rel="noopener" data-i18n="discuss"></a>
+        <a class="btn btn-line nav-call" href="${esc(window.LEADEX.manager)}" target="_blank" rel="noopener" data-i18n="discuss"></a>
       </nav>
       <div class="head-right">
         <div class="lang" role="group" aria-label="Language">
@@ -72,7 +72,7 @@
           <button type="button" data-lang="uz">UZ</button>
           <button type="button" data-lang="en">EN</button>
         </div>
-        <a class="btn btn-acc btn-sm head-cta" href="${esc(window.LEADEX.manager)}" target="_blank" rel="noopener" data-i18n="discuss"></a>
+        <a class="btn btn-line btn-sm head-cta" href="${esc(window.LEADEX.manager)}" target="_blank" rel="noopener" data-i18n="discuss"></a>
         <button type="button" class="burger" aria-expanded="false" aria-controls="nav">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
@@ -112,7 +112,7 @@
     <footer class="footer">
       <div class="ft-line" aria-hidden="true"><div class="ft-cut"><span class="ft-word">LEADEX</span></div></div>
       <div class="wrap ft-top">
-        <div class="ft-main"><h2 data-i18n-html="foot_h"></h2><p data-i18n="foot_p"></p>${link(L.manager, '<span data-i18n="foot_btn"></span> <span aria-hidden="true">→</span>', 'btn btn-acc')}</div>
+        <div class="ft-main"><h2 data-i18n-html="foot_h"></h2><p data-i18n="foot_p"></p>${link(L.manager, '<span data-i18n="foot_btn"></span> <span aria-hidden="true">→</span>', 'btn btn-line')}</div>
         <div class="ft-links"><a href="${TEL}">${esc(L.phone)}</a>${link(L.manager, '@' + esc(L.manager.split('/').pop()))}${link(L.telegram, '<span data-i18n="foot_ch"></span>')}${link(L.instagram, 'Instagram')}<small>© ${new Date().getFullYear()} Leadex, <span data-i18n="foot_city"></span></small></div>
       </div>
       <span class="ft-word" aria-hidden="true">LEADEX</span>
@@ -133,7 +133,7 @@
   }
 
   // ---------- Квиз ----------
-  const Q = { step: 0, answers: [], state: 'ask', error: '', name: '', contact: '' };
+  const Q = { step: 0, answers: [], state: 'ask', error: '', bad: {}, name: '', contact: '' };
   function pack() {
     if (Q.pre) return Q.pre; // нажали «Выбрать <тариф>» или «Узнать цену» у типа сайта — берём выбранное, а не подбираем по ответам
     const i = Q.answers[1] == null ? -1 : Q.answers[1]; // номер ответа на вопрос «Что вам нужно?»
@@ -161,8 +161,8 @@
       body = `<h2 id="quiz-title" style="margin-bottom:8px">${esc(d.q_pack(p))}</h2>
         <p class="soft" style="margin:0 0 20px">${esc(d.q_price(price))}</p>
         <form id="quiz-form" novalidate>
-          <label class="field"><span>${esc(d.q_name)}</span><input name="name" autocomplete="name" placeholder="${esc(d.q_name_ph)}" value="${esc(Q.name)}" required></label>
-          <label class="field"><span>${esc(d.q_contact)}</span><input name="contact" autocomplete="tel" placeholder="${esc(d.q_contact_ph)}" value="${esc(Q.contact)}" required></label>
+          <label class="field"><span>${esc(d.q_name)}</span><input name="name" autocomplete="name" placeholder="${esc(d.q_name_ph)}" value="${esc(Q.name)}" required${Q.bad.name ? ' aria-invalid="true" aria-describedby="q-e-name"' : ''}>${Q.bad.name ? `<small class="fm-e" id="q-e-name">${esc(d.fm_e_name)}</small>` : ''}</label>
+          <label class="field"><span>${esc(d.q_contact)}</span><input name="contact" autocomplete="tel" placeholder="${esc(d.q_contact_ph)}" value="${esc(Q.contact)}" required${Q.bad.contact ? ' aria-invalid="true" aria-describedby="q-e-contact"' : ''}>${Q.bad.contact ? `<small class="fm-e" id="q-e-contact">${esc(d.fm_e_contact)}</small>` : ''}</label>
           <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
           ${Q.error ? `<p class="err" role="alert">${esc(Q.error)}</p>` : ''}
           ${Q.error === d.q_fail ? `<a class="btn btn-line" style="width:100%;margin-bottom:12px" href="${TEL}">${esc(window.LEADEX.phone)}</a>` : ''}
@@ -186,7 +186,7 @@
       const f = modal.querySelector('.opt, input[name="name"], .done h2, .quiz-close');
       if (f) { if (f.tagName === 'H2') f.tabIndex = -1; f.focus(); }
     } else if (had) { // перерисовали окно (отправка, ошибка) — фокус остаётся внутри, иначе Esc и Tab перестают работать
-      const f = (Q.error && modal.querySelector('.quiz .btn-line')) || (field && modal.querySelector(`[name="${field}"]`)) || modal.querySelector('input[name="name"], .quiz-close');
+      const f = modal.querySelector('[aria-invalid="true"]') || (Q.error && modal.querySelector('.quiz .btn-line')) || (field && modal.querySelector(`[name="${field}"]`)) || modal.querySelector('input[name="name"], .quiz-close');
       if (f) f.focus();
     }
   }
@@ -254,7 +254,8 @@
     Q.name = String(fd.get('name') || '').trim();
     Q.contact = String(fd.get('contact') || '').trim();
     if (fd.get('website')) { Q.state = 'done'; renderQuiz(true); return; } // бот-ловушка
-    if (!Q.name || Q.contact.length < 4) { Q.error = d.q_need; renderQuiz(); return; }
+    Q.error = ''; Q.bad = {};
+    if (!Q.name || Q.contact.length < 4) { Q.bad = { name: !Q.name, contact: Q.contact.length < 4 }; renderQuiz(); return; }
     if (sentRecently()) { Q.error = d.q_wait; renderQuiz(); return; }
 
     const ru = window.I18N.ru.quiz;
@@ -281,10 +282,10 @@
       if (e.target === modal || e.target.closest('[data-close]')) return closeQuiz();
       const o = e.target.closest('[data-opt]');
       if (o) { Q.answers = Q.answers.slice(0, Q.step); Q.answers[Q.step] = +o.dataset.opt; Q.step++; Q.error = ''; return renderQuiz(true); }
-      if (e.target.closest('[data-back]')) { Q.step = Math.max(0, Q.step - 1); Q.error = ''; return renderQuiz(true); }
+      if (e.target.closest('[data-back]')) { Q.step = Math.max(0, Q.step - 1); Q.error = ''; Q.bad = {}; return renderQuiz(true); }
     });
     modal.addEventListener('submit', (e) => { e.preventDefault(); submit(e.target); });
-    modal.addEventListener('input', (e) => { if (e.target.name === 'name') Q.name = e.target.value; if (e.target.name === 'contact') Q.contact = e.target.value; });
+    modal.addEventListener('input', (e) => { if (e.target.getAttribute('aria-invalid')) { e.target.removeAttribute('aria-invalid'); const m = e.target.parentNode.querySelector('.fm-e'); if (m) m.remove(); delete Q.bad[e.target.name]; } if (e.target.name === 'name') Q.name = e.target.value; if (e.target.name === 'contact') Q.contact = e.target.value; });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) closeQuiz(); }); // Esc закрывает окно, где бы ни был фокус
     modal.addEventListener('keydown', (e) => {
       if (e.key === 'Tab') { // держим фокус внутри окна
