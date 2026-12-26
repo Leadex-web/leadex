@@ -223,7 +223,7 @@
 
   // ---------- Форма «Оставить заявку»: заявка сразу уходит в Telegram ----------
   const fm = $('lead-form');
-  const FM = { need: 0, biz: '', name: '', phone: '', ok: true, state: 'ask', err: '' };
+  const FM = { need: 0, biz: '', name: '', phone: '', ok: true, state: 'ask', err: '', bad: {} }; // bad — какие поля не заполнены
   function buildForm() {
     const t = d();
     if (FM.state === 'done') {
@@ -232,8 +232,8 @@
     }
     const busy = FM.state === 'sending';
     fm.innerHTML = `<div class="fm-two">
-        <label class="fm-f"><span>${esc(t.fm_name)}<i>*</i></span><input name="name" type="text" maxlength="60" autocomplete="name" placeholder="${esc(t.fm_name_ph)}" value="${esc(FM.name)}" required></label>
-        <label class="fm-f"><span>${esc(t.fm_phone)}<i>*</i></span><input name="phone" type="tel" maxlength="24" autocomplete="tel" inputmode="tel" placeholder="${esc(t.fm_phone_ph)}" value="${esc(FM.phone)}" required></label>
+        <label class="fm-f"><span>${esc(t.fm_name)}<i>*</i></span><input name="name" type="text" maxlength="60" autocomplete="name" placeholder="${esc(t.fm_name_ph)}" value="${esc(FM.name)}" required${FM.bad.name ? ' aria-invalid="true" aria-describedby="fm-e-name"' : ''}>${FM.bad.name ? `<small class="fm-e" id="fm-e-name">${esc(t.fm_e_name)}</small>` : ''}</label>
+        <label class="fm-f"><span>${esc(t.fm_phone)}<i>*</i></span><input name="phone" type="tel" maxlength="24" autocomplete="tel" inputmode="tel" placeholder="${esc(t.fm_phone_ph)}" value="${esc(FM.phone)}" required${FM.bad.phone ? ' aria-invalid="true" aria-describedby="fm-e-phone"' : ''}>${FM.bad.phone ? `<small class="fm-e" id="fm-e-phone">${esc(t.fm_e_phone)}</small>` : ''}</label>
       </div>
       <fieldset class="fm-f fm-chips"><legend>${esc(t.fm_need)}</legend><div>${t.fm_opts.map((o, i) => `<label><input type="radio" name="need" value="${i}"${i === FM.need ? ' checked' : ''}><span>${esc(o)}</span></label>`).join('')}</div></fieldset>
       <label class="fm-f"><span>${esc(t.fm_biz)}</span><input name="biz" type="text" maxlength="150" placeholder="${esc(t.fm_biz_ph)}" value="${esc(FM.biz)}"></label>
@@ -245,6 +245,7 @@
   }
   fm.addEventListener('input', (e) => {
     const n = e.target.name;
+    if (e.target.getAttribute('aria-invalid')) { e.target.removeAttribute('aria-invalid'); const m = e.target.parentNode.querySelector('.fm-e'); if (m) m.remove(); delete FM.bad[n]; }
     if (n === 'phone') { // вставили номер целиком поверх подставленного +998 — убираем повтор
       const v = e.target.value.replace(/^\+998\s*\+?\s*998/, '+998');
       if (v !== e.target.value) e.target.value = v;
@@ -257,14 +258,14 @@
   fm.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (FM.state === 'sending') return;
-    const t = d(), fail = (msg, field) => { FM.err = msg; buildForm(); const f = field && fm.querySelector(`[name="${field}"]`); if (f) f.focus(); };
+    const t = d(), fail = (msg, field, bad = {}) => { FM.err = msg; FM.bad = bad; buildForm(); const f = field && fm.querySelector(`[name="${field}"]`); if (f) f.focus(); };
     if (fm.website.value) { FM.state = 'done'; return buildForm(); } // бот-ловушка
     const name = FM.name.trim(), phone = FM.phone.trim();
-    if (!name) return fail(t.fm_need_in, 'name');
-    if (phone.replace(/\D/g, '').length < 9) return fail(t.fm_need_in, 'phone');
+    const bad = { name: !name, phone: phone.replace(/\D/g, '').length < 9 };
+    if (bad.name || bad.phone) return fail('', bad.name ? 'name' : 'phone', bad);
     if (!FM.ok) return fail(t.fm_need_ok, 'ok');
     if (LX.sentRecently()) return fail(t.q_wait);
-    FM.state = 'sending'; FM.err = ''; buildForm();
+    FM.state = 'sending'; FM.err = ''; FM.bad = {}; buildForm();
     try {
       await LX.sendLead({
         need: window.I18N.ru.fm_opts[FM.need], business: FM.biz.trim().slice(0, 150), when: 'Форма «Оставить заявку»', pack: '',

@@ -71,7 +71,7 @@ window.I18N = {
         ['Лента Instagram на сайте', '6 $', '', 'Silver, Gold, Platinum, VIP'] ] }
     ],
     bonus_title: 'Бонусы от Leadex — бесплатно', bonus_sub: 'Идут бесплатно к любому тарифу и к сайту, собранному по частям.',
-    bonus: ['Онлайн-чат на сайте — отвечаете из Telegram', 'Заявки в Google Таблицу', 'Третий язык — английский', 'Помощь с выбором домена и его настройка', 'Видео-инструкция: как самому менять тексты, цены и фото', 'QR-код на сайт — для визиток, витрины, меню', 'Гарантия 30 дней: сломалось по нашей вине — исправим бесплатно', 'Первый месяц аналитики с презентацией — бесплатно'],
+    bonus: ['Онлайн-чат на сайте — отвечаете из Telegram', 'Заявки в Google Таблицу', 'Третий язык — английский', 'Помощь с выбором домена и его настройка', 'Видео-инструкция: как самому менять тексты, цены и фото', 'QR-код на сайт — для визиток, витрины, меню', 'Гарантия 1 год: сломалось по нашей вине — исправим бесплатно', 'Первый месяц аналитики с презентацией — бесплатно'],
     monthly_title: 'Ежемесячные услуги',
     monthly: [
       ['Поддержка сайта', '40 $/мес', 'Мелкие правки, обновления, контроль работы'],
@@ -100,7 +100,7 @@ window.I18N = {
         ['ИИ-агент для Instagram', '—', '—', '—', '3 месяца'] ] },
       { g: 'Поддержка', rows: [
         ['Правки', '5', '10', '∞ 1 месяц', '∞ 3 месяца'],
-        ['Гарантия 30 дней', '✓', '✓', '✓', '✓'],
+        ['Гарантия 1 год', '✓', '✓', '✓', '✓'],
         ['Гарантия заявок', '—', '—', '—', '✓'] ] }
     ],
     faq_title: 'Условия работы',
@@ -110,7 +110,7 @@ window.I18N = {
       ['С какого дня считается срок?', 'Со дня оплаты, заполненного технического задания и получения всех материалов: тексты, фото, логотип. Если материалы задерживаются, срок сдвигается.'],
       ['Что считается правкой?', 'Мелкая правка — текст, фото, цена, цвет кнопки — входит в число правок тарифа. Крупная — новый блок, новая функция, другой дизайн — оплачивается отдельно по договорённости.'],
       ['Что оплачивается отдельно?', 'Сторонние сервисы клиент оплачивает напрямую: SMS (Eskiz), подписка на ИИ, лицензии CRM и 1С, комиссии платёжных систем. Договор с Click, Payme или Uzum заключает владелец бизнеса — мы помогаем с подключением. ИИ-консультант и 1С / МойСклад не входят в Silver, Gold и Platinum — их можно докупить. В VIP входит всё.'],
-      ['Есть ли гарантия?', 'Гарантия 30 дней на все тарифы: если что-то перестало работать по нашей вине — исправим бесплатно. В VIP дополнительно: нет заявок за первый месяц — бесплатно доработаем первый экран и тексты.'],
+      ['Есть ли гарантия?', 'Гарантия 1 год на все тарифы: если что-то перестало работать по нашей вине — исправим бесплатно. В VIP дополнительно: нет заявок за первый месяц — бесплатно доработаем первый экран и тексты.'],
       ['Цены могут вырасти?', 'Цены действуют весь 2027 год для договоров, заключённых по этому прайсу.'],
       ['Не знаю, какой тариф выбрать', 'Начните с Silver или Gold — перейти на тариф выше можно в течение 3 месяцев, доплатив только разницу. Или расскажите о бизнесе — подберём тариф и посчитаем сайт бесплатно.']
     ],
@@ -218,7 +218,7 @@ window.I18N = {
         ['Saytda Instagram lentasi', '6 $', '', 'Silver, Gold, Platinum, VIP'] ] }
     ],
     bonus_title: 'Leadex bonuslari — bepul', bonus_sub: 'Istalgan tarifga ham, qismlab yig‘ilgan saytga ham bepul beriladi.',
-    bonus: ['Saytda onlayn-chat — Telegramdan javob berasiz', 'Arizalar Google Jadvalga', 'Uchinchi til — ingliz tili', 'Domen tanlashda yordam va uni sozlash', 'Video-qo‘llanma: matn, narx va rasmlarni o‘zingiz qanday o‘zgartirasiz', 'Sayt uchun QR-kod — vizitka, vitrina, menyu uchun', '30 kunlik kafolat: bizning aybimiz bilan buzilsa — bepul tuzatamiz', 'Taqdimotli analitikaning birinchi oyi — bepul'],
+    bonus: ['Saytda onlayn-chat — Telegramdan javob berasiz', 'Arizalar Google Jadvalga', 'Uchinchi til — ingliz tili', 'Domen tanlashda yordam va uni sozlash', 'Video-qo‘llanma: matn, narx va rasmlarni o‘zingiz qanday o‘zgartirasiz', 'Sayt uchun QR-kod — vizitka, vitrina, menyu uchun', '1 yillik kafolat: bizning aybimiz bilan buzilsa — bepul tuzatamiz', 'Taqdimotli analitikaning birinchi oyi — bepul'],
     monthly_title: 'Oylik xizmatlar',
     monthly: [
       ['Saytni qo‘llab-quvvatlash', '40 $/oy', 'Kichik tuzatishlar, yangilanishlar, ishlashini nazorat qilish'],
@@ -247,7 +247,7 @@ window.I18N = {
         ['Instagram uchun AI-agent', '—', '—', '—', '3 oy'] ] },
       { g: 'Qo‘llab-quvvatlash', rows: [
         ['Tuzatishlar', '5', '10', '∞ 1 oy', '∞ 3 oy'],
-        ['30 kunlik kafolat', '✓', '✓', '✓', '✓'],
+        ['1 yillik kafolat', '✓', '✓', '✓', '✓'],
         ['Arizalar kafolati', '—', '—', '—', '✓'] ] }
     ],
     faq_title: 'Ish shartlari',
@@ -257,7 +257,7 @@ window.I18N = {
       ['Muddat qaysi kundan hisoblanadi?', 'To‘lov, to‘ldirilgan texnik topshiriq va barcha materiallar (matnlar, rasmlar, logotip) olingan kundan. Materiallar kechiksa, muddat suriladi.'],
       ['Tuzatish deb nima hisoblanadi?', 'Kichik tuzatish — matn, rasm, narx, tugma rangi — tarifdagi tuzatishlar soniga kiradi. Katta o‘zgarish — yangi blok, yangi funksiya, boshqa dizayn — kelishuv bo‘yicha alohida to‘lanadi.'],
       ['Nimalar alohida to‘lanadi?', 'Uchinchi tomon xizmatlarini mijoz to‘g‘ridan-to‘g‘ri to‘laydi: SMS (Eskiz), AI obunasi, CRM va 1C litsenziyalari, to‘lov tizimlari komissiyalari. Click, Payme yoki Uzum bilan shartnomani biznes egasi tuzadi — ulashda yordam beramiz. AI-maslahatchi va 1C / MoySklad Silver, Gold va Platinumga kirmaydi — ularni qo‘shimcha sotib olish mumkin. VIPga hammasi kiradi.'],
-      ['Kafolat bormi?', 'Barcha tariflarga 30 kunlik kafolat: bizning aybimiz bilan biror narsa ishlamay qolsa — bepul tuzatamiz. VIPda qo‘shimcha: birinchi oyda ariza bo‘lmasa — birinchi ekran va matnlarni bepul qayta ishlaymiz.'],
+      ['Kafolat bormi?', 'Barcha tariflarga 1 yillik kafolat: bizning aybimiz bilan biror narsa ishlamay qolsa — bepul tuzatamiz. VIPda qo‘shimcha: birinchi oyda ariza bo‘lmasa — birinchi ekran va matnlarni bepul qayta ishlaymiz.'],
       ['Narxlar oshishi mumkinmi?', 'Narxlar ushbu prays bo‘yicha tuzilgan shartnomalar uchun butun 2027 yil davomida amal qiladi. Yaqin orada narxlar oshishi mumkin — shartlarni hozir qotirib qo‘ying.'],
       ['Qaysi tarifni tanlashni bilmayman', 'Silver yoki Gold’dan boshlang — 3 oy ichida faqat farqini to‘lab yuqoriroq tarifga o‘tish mumkin. Yoki biznesingiz haqida aytib bering — tarifni tanlab, saytni bepul hisoblab beramiz.']
     ],
@@ -354,7 +354,7 @@ window.I18N = {
         ['Instagram feed on your site', '$6', '', 'Silver, Gold, Platinum, VIP'] ] }
     ],
     bonus_title: 'Leadex bonuses — free', bonus_sub: 'Free with any plan and with a site built piece by piece.',
-    bonus: ['On-site live chat — you reply from Telegram', 'Leads in Google Sheets', 'Third language — English', 'Help choosing and setting up a domain', 'Video guide: how to change texts, prices and photos yourself', 'QR code for your site — for business cards, storefronts, menus', '30-day guarantee: if it breaks through our fault, we fix it for free', 'First month of analytics with a presentation — free'],
+    bonus: ['On-site live chat — you reply from Telegram', 'Leads in Google Sheets', 'Third language — English', 'Help choosing and setting up a domain', 'Video guide: how to change texts, prices and photos yourself', 'QR code for your site — for business cards, storefronts, menus', '1-year guarantee: if it breaks through our fault, we fix it for free', 'First month of analytics with a presentation — free'],
     monthly_title: 'Monthly services',
     monthly: [
       ['Site support', '$40/mo', 'Small edits, updates, uptime monitoring'],
@@ -383,7 +383,7 @@ window.I18N = {
         ['AI agent for Instagram', '—', '—', '—', '3 months'] ] },
       { g: 'Support', rows: [
         ['Revisions', '5', '10', '∞ 1 month', '∞ 3 months'],
-        ['30-day guarantee', '✓', '✓', '✓', '✓'],
+        ['1-year guarantee', '✓', '✓', '✓', '✓'],
         ['Leads guarantee', '—', '—', '—', '✓'] ] }
     ],
     faq_title: 'Terms of work',
@@ -393,7 +393,7 @@ window.I18N = {
       ['When does the timeline start?', 'From the day we have your payment, a completed brief and all materials: texts, photos, logo. If materials are delayed, the deadline moves accordingly.'],
       ['What counts as a revision?', 'A small change — text, photo, price, button color — counts toward your plan’s revisions. A big one — a new section, a new feature, a different design — is priced separately by agreement.'],
       ['What is paid separately?', 'You pay third-party services directly: SMS (Eskiz), AI subscription, CRM and 1C licenses, payment system fees. The contract with Click, Payme or Uzum is signed by the business owner — we help you connect. The AI consultant and 1C / MoySklad are not included in Silver, Gold and Platinum — you can add them. VIP includes everything.'],
-      ['Is there a guarantee?', 'All plans come with a 30-day guarantee: if something stops working through our fault, we fix it for free. VIP adds one more: no leads in the first month — we rework the first screen and copy for free.'],
+      ['Is there a guarantee?', 'All plans come with a 1-year guarantee: if something stops working through our fault, we fix it for free. VIP adds one more: no leads in the first month — we rework the first screen and copy for free.'],
       ['Can prices go up?', 'Prices hold throughout 2027 for contracts signed under this price list. They may rise soon — lock in your terms now.'],
       ['Not sure which plan to choose?', 'Start with Silver or Gold — you can move to a higher plan within 3 months and pay only the difference. Or tell us about your business — we’ll pick a plan and price your site for free.']
     ],
@@ -451,7 +451,7 @@ Object.assign(window.I18N.ru, {
   v_glue_chip: 'зачем сайт',
   v_glue: 'Мы не продаём визитки. Мы <i>запускаем</i> бизнес.',
   v_glue_p: 'Каждый клиент Leadex получает пакет бонусов бесплатно — без доплат и скрытых условий.',
-  bn: [['Онлайн-чат на сайте', 'Отвечаете клиентам прямо из Telegram'], ['Заявки в Google Таблицу', 'Все заявки сохраняются автоматически'], ['Третий язык — английский', 'Добавим к русскому и узбекскому'], ['Помощь с доменом', 'Подскажем, где купить, и всё настроим'], ['Видео-инструкция', 'Как самому менять тексты, цены и фото'], ['QR-код на сайт', 'Для визиток, витрины и меню'], ['Гарантия 30 дней', 'Сломалось по нашей вине — исправим'], ['Месяц аналитики', 'Первый месяц с презентацией']],
+  bn: [['Онлайн-чат на сайте', 'Отвечаете клиентам прямо из Telegram'], ['Заявки в Google Таблицу', 'Все заявки сохраняются автоматически'], ['Третий язык — английский', 'Добавим к русскому и узбекскому'], ['Помощь с доменом', 'Подскажем, где купить, и всё настроим'], ['Видео-инструкция', 'Как самому менять тексты, цены и фото'], ['QR-код на сайт', 'Для визиток, витрины и меню'], ['Гарантия 1 год', 'Сломалось по нашей вине — исправим'], ['Месяц аналитики', 'Первый месяц с презентацией']],
   bn_on: 'активирован',
   v_tg_h: 'Заявки там, где вы <i>уже</i> есть',
   v_tg_p: 'Не нужно заходить в админку. Заявка приходит в Telegram — отвечаете клиенту в одно касание.',
@@ -473,7 +473,7 @@ Object.assign(window.I18N.ru, {
   v_speed: ['телефон', 'компьютер', 'планшет'],
   v_stats_chip: 'в цифрах',
   v_stats_h: 'Говорим <i>цифрами.</i>',
-  v_stats: [['7', 'дней', 'самый быстрый запуск'], ['3', 'языка', 'в каждом сайте'], ['24/7', '', 'сайт работает за вас'], ['30', 'дней', 'гарантия после запуска'], ['8', 'бонусов', 'бесплатно каждому клиенту']],
+  v_stats: [['7', 'дней', 'самый быстрый запуск'], ['3', 'языка', 'в каждом сайте'], ['24/7', '', 'сайт работает за вас'], ['1', 'год', 'гарантия после запуска'], ['8', 'бонусов', 'бесплатно каждому клиенту']],
   v_cta_h: 'Сайт, который вы <i>давно</i> хотели.',
   v_cta_p: 'Ответьте на 4 вопроса — пришлём цену в Telegram в течение дня.',
   v_cta_ph: 'Ваш Telegram или телефон', v_cta_btn: 'Узнать цену'
@@ -491,7 +491,7 @@ Object.assign(window.I18N.uz, {
   v_glue_chip: 'sayt nima uchun',
   v_glue: 'Biz vizitka sotmaymiz. Biz biznesni <i>ishga tushiramiz.</i>',
   v_glue_p: 'Leadex’ning har bir mijozi bonuslar to‘plamini bepul oladi — qo‘shimcha to‘lov va yashirin shartlarsiz.',
-  bn: [['Saytda onlayn-chat', 'Mijozlarga Telegramdan javob berasiz'], ['Arizalar Google Jadvalda', 'Barcha arizalar avtomatik saqlanadi'], ['Uchinchi til — ingliz tili', 'Rus va o‘zbek tillariga qo‘shib beramiz'], ['Domen bo‘yicha yordam', 'Qayerdan olishni aytamiz va sozlaymiz'], ['Video-qo‘llanma', 'Matn, narx va rasmlarni o‘zingiz o‘zgartirasiz'], ['Sayt uchun QR-kod', 'Vizitka, vitrina va menyu uchun'], ['30 kunlik kafolat', 'Bizning aybimiz bilan buzilsa, tuzatamiz'], ['Bir oylik analitika', 'Birinchi oy taqdimot bilan']],
+  bn: [['Saytda onlayn-chat', 'Mijozlarga Telegramdan javob berasiz'], ['Arizalar Google Jadvalda', 'Barcha arizalar avtomatik saqlanadi'], ['Uchinchi til — ingliz tili', 'Rus va o‘zbek tillariga qo‘shib beramiz'], ['Domen bo‘yicha yordam', 'Qayerdan olishni aytamiz va sozlaymiz'], ['Video-qo‘llanma', 'Matn, narx va rasmlarni o‘zingiz o‘zgartirasiz'], ['Sayt uchun QR-kod', 'Vizitka, vitrina va menyu uchun'], ['1 yillik kafolat', 'Bizning aybimiz bilan buzilsa, tuzatamiz'], ['Bir oylik analitika', 'Birinchi oy taqdimot bilan']],
   bn_on: 'faollashdi',
   v_tg_h: 'Arizalar siz <i>allaqachon</i> bor joyda',
   v_tg_p: 'Admin panelga kirish shart emas. Ariza Telegramga keladi — mijozga bir bosishda javob berasiz.',
@@ -513,7 +513,7 @@ Object.assign(window.I18N.uz, {
   v_speed: ['telefon', 'kompyuter', 'planshet'],
   v_stats_chip: 'raqamlarda',
   v_stats_h: '<i>Raqamlar</i> bilan gapiramiz.',
-  v_stats: [['7', 'kun', 'eng tez ishga tushirish'], ['3', 'til', 'har bir saytda'], ['24/7', '', 'sayt siz uchun ishlaydi'], ['30', 'kun', 'ishga tushgach kafolat'], ['8', 'bonus', 'har bir mijozga bepul']],
+  v_stats: [['7', 'kun', 'eng tez ishga tushirish'], ['3', 'til', 'har bir saytda'], ['24/7', '', 'sayt siz uchun ishlaydi'], ['1', 'yil', 'ishga tushgach kafolat'], ['8', 'bonus', 'har bir mijozga bepul']],
   v_cta_h: 'Siz <i>ancha</i> vaqtdan beri xohlagan sayt.',
   v_cta_p: '4 savolga javob bering — narxni bir kun ichida Telegramga yuboramiz.',
   v_cta_ph: 'Telegram yoki telefoningiz', v_cta_btn: 'Narxni bilish'
@@ -531,7 +531,7 @@ Object.assign(window.I18N.en, {
   v_glue_chip: 'why a website',
   v_glue: 'We don’t sell business cards. We <i>launch</i> businesses.',
   v_glue_p: 'Every Leadex client gets a bonus package for free — no extra fees, no hidden terms.',
-  bn: [['On-site live chat', 'Reply to customers right from Telegram'], ['Leads in Google Sheets', 'Every lead is saved automatically'], ['Third language — English', 'On top of Russian and Uzbek'], ['Help with your domain', 'We’ll advise where to buy and set it up'], ['Video guide', 'Change texts, prices and photos yourself'], ['QR code for your site', 'For business cards, storefronts and menus'], ['30-day guarantee', 'If it breaks through our fault, we fix it'], ['A month of analytics', 'First month with a presentation']],
+  bn: [['On-site live chat', 'Reply to customers right from Telegram'], ['Leads in Google Sheets', 'Every lead is saved automatically'], ['Third language — English', 'On top of Russian and Uzbek'], ['Help with your domain', 'We’ll advise where to buy and set it up'], ['Video guide', 'Change texts, prices and photos yourself'], ['QR code for your site', 'For business cards, storefronts and menus'], ['1-year guarantee', 'If it breaks through our fault, we fix it'], ['A month of analytics', 'First month with a presentation']],
   bn_on: 'activated',
   v_tg_h: 'Leads where you <i>already</i> are',
   v_tg_p: 'No admin panel to log in to. Leads arrive in Telegram and you reply in one tap.',
@@ -553,7 +553,7 @@ Object.assign(window.I18N.en, {
   v_speed: ['phone', 'computer', 'tablet'],
   v_stats_chip: 'in numbers',
   v_stats_h: 'We let the <i>numbers</i> talk.',
-  v_stats: [['7', 'days', 'our fastest launch'], ['3', 'languages', 'on every site'], ['24/7', '', 'your site works for you'], ['30', 'days', 'guarantee after launch'], ['8', 'bonuses', 'free for every client']],
+  v_stats: [['7', 'days', 'our fastest launch'], ['3', 'languages', 'on every site'], ['24/7', '', 'your site works for you'], ['1', 'year', 'guarantee after launch'], ['8', 'bonuses', 'free for every client']],
   v_cta_h: 'The site you’ve wanted for a <i>long</i> time.',
   v_cta_p: 'Answer 4 questions and we’ll send a price in Telegram within a day.',
   v_cta_ph: 'Your Telegram or phone', v_cta_btn: 'Get a price'
@@ -608,7 +608,7 @@ Object.assign(window.I18N.ru, {
   ind_chip: 'Отрасли', ind_h: 'Сайты для любой <i>отрасли.</i>', ind_p: 'Знаем, что важно клиентам в каждой нише. Отмеченные плитки ведут на наши работы.', ind_case: 'Сайт',
   ind: ['Салоны красоты', 'Стоматологии', 'Клиники', 'Учебные центры', 'Магазины', 'Кафе и рестораны', 'Отели и туризм', 'Автосервисы', 'Строительство и ремонт', 'Недвижимость', 'Услуги для бизнеса', 'Производство'],
   ab_h: 'Почему Leadex.',
-  ab: [['Цена не вырастет.', 'Стоимость фиксируем в договоре до начала работы.'], ['Запуск от 7 дней.', 'Срок прописан в тарифе, этапы понятны заранее.'], ['Заявки сразу в Telegram.', 'И копия каждой заявки в Google Таблице.'], ['Три языка без доплаты.', 'Русский, узбекский и английский в каждом сайте.'], ['Домен — ваш.', 'Покупаете его сами и остаётесь владельцем, мы всё настроим.'], ['Гарантия и поддержка.', '30 дней гарантии, дальше — поддержка по желанию.']]
+  ab: [['Цена не вырастет.', 'Стоимость фиксируем в договоре до начала работы.'], ['Запуск от 7 дней.', 'Срок прописан в тарифе, этапы понятны заранее.'], ['Заявки сразу в Telegram.', 'И копия каждой заявки в Google Таблице.'], ['Три языка без доплаты.', 'Русский, узбекский и английский в каждом сайте.'], ['Домен — ваш.', 'Покупаете его сами и остаётесь владельцем, мы всё настроим.'], ['Гарантия и поддержка.', '1 год гарантии, дальше — поддержка по желанию.']]
 });
 Object.assign(window.I18N.uz, {
   types_chip: 'Nima qilamiz', types_h: 'Qanday saytlar <i>qilamiz.</i>', types_p: 'Sayt turini tanlang — qanday ishlashini ko‘rsatamiz.', types_btn: 'Narxni bilish',
@@ -623,7 +623,7 @@ Object.assign(window.I18N.uz, {
   ind_chip: 'Sohalar', ind_h: 'Har qanday <i>soha</i> uchun saytlar.', ind_p: 'Har bir sohada mijozlar uchun nima muhimligini bilamiz. Belgilangan plitkalar ishlarimizga olib boradi.', ind_case: 'Sayt',
   ind: ['Go‘zallik salonlari', 'Stomatologiyalar', 'Klinikalar', 'O‘quv markazlari', 'Do‘konlar', 'Kafe va restoranlar', 'Mehmonxona va turizm', 'Avtoservislar', 'Qurilish va ta’mir', 'Ko‘chmas mulk', 'Biznes uchun xizmatlar', 'Ishlab chiqarish'],
   ab_h: 'Nega Leadex.',
-  ab: [['Narx oshmaydi.', 'Narxni ish boshlanishidan oldin shartnomada qotiramiz.'], ['7 kundan ishga tushirish.', 'Muddat tarifda yozilgan, bosqichlar oldindan aniq.'], ['Arizalar darhol Telegramda.', 'Har bir arizaning nusxasi Google Jadvalda.'], ['Uchta til qo‘shimcha to‘lovsiz.', 'Har bir saytda rus, o‘zbek va ingliz tillari.'], ['Domen — sizniki.', 'Uni o‘zingiz sotib olasiz va egasi bo‘lib qolasiz, hammasini sozlab beramiz.'], ['Kafolat va qo‘llab-quvvatlash.', '30 kun kafolat, keyin — xohishingizga ko‘ra qo‘llab-quvvatlash.']]
+  ab: [['Narx oshmaydi.', 'Narxni ish boshlanishidan oldin shartnomada qotiramiz.'], ['7 kundan ishga tushirish.', 'Muddat tarifda yozilgan, bosqichlar oldindan aniq.'], ['Arizalar darhol Telegramda.', 'Har bir arizaning nusxasi Google Jadvalda.'], ['Uchta til qo‘shimcha to‘lovsiz.', 'Har bir saytda rus, o‘zbek va ingliz tillari.'], ['Domen — sizniki.', 'Uni o‘zingiz sotib olasiz va egasi bo‘lib qolasiz, hammasini sozlab beramiz.'], ['Kafolat va qo‘llab-quvvatlash.', '1 yil kafolat, keyin — xohishingizga ko‘ra qo‘llab-quvvatlash.']]
 });
 Object.assign(window.I18N.en, {
   types_chip: 'What we build', types_h: 'The websites we <i>build.</i>', types_p: 'Pick a type and we’ll show you how it works.', types_btn: 'Get a price',
@@ -638,7 +638,7 @@ Object.assign(window.I18N.en, {
   ind_chip: 'Industries', ind_h: 'Websites for any <i>industry.</i>', ind_p: 'We know what matters to customers in each niche. Marked tiles lead to our work.', ind_case: 'Site',
   ind: ['Beauty salons', 'Dental clinics', 'Clinics', 'Learning centers', 'Shops', 'Cafés and restaurants', 'Hotels and travel', 'Car services', 'Construction and repair', 'Real estate', 'Business services', 'Manufacturing'],
   ab_h: 'Why Leadex.',
-  ab: [['The price won’t grow.', 'We fix the cost in the contract before work starts.'], ['Launch from 7 days.', 'The timeline is set in your plan, every stage is clear upfront.'], ['Leads straight to Telegram.', 'Plus a copy of every lead in Google Sheets.'], ['Three languages, no extra fee.', 'Russian, Uzbek and English on every site.'], ['The domain is yours.', 'You buy it and stay its owner; we set everything up.'], ['Guarantee and support.', '30-day guarantee, then support if you want it.']]
+  ab: [['The price won’t grow.', 'We fix the cost in the contract before work starts.'], ['Launch from 7 days.', 'The timeline is set in your plan, every stage is clear upfront.'], ['Leads straight to Telegram.', 'Plus a copy of every lead in Google Sheets.'], ['Three languages, no extra fee.', 'Russian, Uzbek and English on every site.'], ['The domain is yours.', 'You buy it and stay its owner; we set everything up.'], ['Guarantee and support.', '1-year guarantee, then support if you want it.']]
 });
 
 // Этапы разработки (2026-12): номер, этап, что делаем, что вы получаете
@@ -652,7 +652,7 @@ Object.assign(window.I18N.ru, {
     ['Договор и оплата', '100% сразу со скидкой 5% или 50 / 50. Срок считаем с дня оплаты и получения материалов.', 'Договор с фиксированной ценой и сроком'],
     ['Дизайн и разработка', 'Делаем сайт в срок тарифа — 7, 14 или 30 дней. Три языка и удобство на телефоне с первого дня.', 'Готовый сайт на показ'],
     ['Правки', 'Дорабатываем по вашим замечаниям: от 5 правок в Silver до правок без ограничений в Platinum и VIP.', 'Сайт, который вас устраивает'],
-    ['Запуск', 'Подключаем домен, заявки в Telegram и Google Таблицу, присылаем видео-инструкцию по управлению сайтом.', 'Работающий сайт и 30 дней гарантии']
+    ['Запуск', 'Подключаем домен, заявки в Telegram и Google Таблицу, присылаем видео-инструкцию по управлению сайтом.', 'Работающий сайт и 1 год гарантии']
   ]
 });
 Object.assign(window.I18N.uz, {
@@ -665,7 +665,7 @@ Object.assign(window.I18N.uz, {
     ['Shartnoma va to‘lov', 'Birdaniga 100% 5% chegirma bilan yoki 50 / 50. Muddat to‘lov va materiallar olingan kundan hisoblanadi.', 'Qat’iy narx va muddatli shartnoma'],
     ['Dizayn va ishlab chiqish', 'Saytni tarif muddatida qilamiz — 7, 14 yoki 30 kun. Birinchi kundan uchta til va telefonda qulaylik.', 'Ko‘rsatishga tayyor sayt'],
     ['Tuzatishlar', 'Izohlaringiz bo‘yicha qayta ishlaymiz: Silverda 5 ta tuzatishdan Platinum va VIPda cheksiz tuzatishgacha.', 'Sizga ma’qul bo‘lgan sayt'],
-    ['Ishga tushirish', 'Domenni ulaymiz, arizalarni Telegram va Google Jadvalga yo‘naltiramiz, saytni boshqarish bo‘yicha video-qo‘llanma yuboramiz.', 'Ishlayotgan sayt va 30 kun kafolat']
+    ['Ishga tushirish', 'Domenni ulaymiz, arizalarni Telegram va Google Jadvalga yo‘naltiramiz, saytni boshqarish bo‘yicha video-qo‘llanma yuboramiz.', 'Ishlayotgan sayt va 1 yil kafolat']
   ]
 });
 Object.assign(window.I18N.en, {
@@ -678,7 +678,7 @@ Object.assign(window.I18N.en, {
     ['Contract and payment', '100% upfront with 5% off, or 50 / 50. The timeline starts once we have payment and materials.', 'A contract with a fixed price and timeline'],
     ['Design and development', 'We build the site within your plan’s timeline — 7, 14 or 30 days. Three languages and mobile-friendly from day one.', 'A finished site to review'],
     ['Revisions', 'We refine it based on your feedback: from 5 revisions in Silver to unlimited in Platinum and VIP.', 'A site you’re happy with'],
-    ['Launch', 'We connect the domain, leads to Telegram and Google Sheets, and send a video guide to managing the site.', 'A live site and a 30-day guarantee']
+    ['Launch', 'We connect the domain, leads to Telegram and Google Sheets, and send a video guide to managing the site.', 'A live site and a 1-year guarantee']
   ]
 });
 
@@ -862,7 +862,7 @@ Object.assign(window.I18N.en, {
   const I = window.I18N;
   const put = (l, o) => Object.assign(I[l], o);
   put('ru', {
-    v_lead: 'Делаем сайты, которые приводят заявки: от лендинга до интернет-магазина. Каждая заявка сразу приходит в ваш Telegram.',
+    v_lead: 'Эксперты по лидам и воронкам. Каждая заявка приходит в Telegram.',
     works_hint: 'Сайты, которые мы запустили недавно. Откройте кейс, покажем, что сделали.',
     pj_open: 'Открыть сайт',
     types_p: 'Выберите тип сайта и посмотрите пример из наших работ.', types_case: 'Смотреть кейс',
@@ -875,7 +875,7 @@ Object.assign(window.I18N.en, {
     foot_ch: 'Telegram-канал', foot_city: 'Ташкент'
   });
   put('uz', {
-    v_lead: 'Ariza olib keladigan saytlar qilamiz: lendingdan internet-do‘kongacha. Har bir ariza darhol Telegramingizga keladi.',
+    v_lead: 'Lidlar va voronkalar bo‘yicha ekspertlar. Har bir ariza Telegramga keladi.',
     works_hint: 'Yaqinda ishga tushirgan saytlarimiz. Keysni oching, nima qilganimizni ko‘rsatamiz.',
     pj_open: 'Saytni ochish',
     types_p: 'Sayt turini tanlang va ishlarimizdan namuna ko‘ring.', types_case: 'Keysni ko‘rish',
@@ -888,7 +888,7 @@ Object.assign(window.I18N.en, {
     foot_ch: 'Telegram-kanal', foot_city: 'Toshkent'
   });
   put('en', {
-    v_lead: 'We build websites that bring in leads, from landing pages to online stores. Every lead goes straight to your Telegram.',
+    v_lead: 'Experts in leads and funnels. Every lead goes straight to Telegram.',
     works_hint: 'Websites we launched recently. Open a case to see what we did.',
     pj_open: 'Open the site',
     types_p: 'Pick a type of site and see an example from our work.', types_case: 'View the case',
@@ -923,6 +923,11 @@ I.ru.trust[1] = ['до 3', '', 'языков на сайте']; I.uz.trust[1] = 
   const I = window.I18N;
   const put = (l, o) => Object.assign(I[l], o);
   put('ru', {
+    v_h1: 'Делаем сайты и автоматизируем <i>бизнесы Ташкента.</i>',
+    fm_e_name: 'Напишите имя', fm_e_phone: 'Напишите телефон', fm_e_contact: 'Напишите телефон или Telegram',
+    bd_mode: (n) => `Считаем по тарифу ${n}.`, bd_mode_b: 'Собрать по частям',
+    bd_types: [['Лендинг / визитка', 'Одна страница: кто вы, что предлагаете, кнопка заявки.', '7 дней'], ['Сайт компании', 'Несколько страниц: услуги, каталог с фильтрами, команда, вопросы.', '14 дней'], ['Интернет-магазин', 'Каталог товаров, акции, отзывы. Корзина и оплата на шаге «Функции».', '30 дней']],
+    bd_pay_one: 'Одна система входит в цену, каждая следующая — {n}', bd_pay_all: 'Все три системы входят в цену',
     types_p: 'Выберите тип сайта и посмотрите, как он выглядит.', nm_lead: 'лиды', nm_ex: 'эксперты',
     fn: { src: ['Instagram', 'Google', 'Telegram'], url: 'ваш-сайт.uz', site: 'Ваш сайт', btn: 'Оставить заявку', lead: 'Новая заявка', who: 'Азиз, +998 90 *** ** 12', out: ['Telegram', 'Таблица', 'CRM'], cap: 'Сайт + автоматизация заявок' },
     works_h: 'Наши <span class="o">последние</span> <i>проекты</i>',
@@ -930,17 +935,26 @@ I.ru.trust[1] = ['до 3', '', 'языков на сайте']; I.uz.trust[1] = 
     ind_h: 'Делаем сайты для любого <i>бизнеса.</i>',
     v_glue: '8 бонусов от <i>LEADEX</i>',
     af_h: '<i>Авто</i>воронка', af_p: 'Заявки не нужно обрабатывать вручную. Сайт сам отправляет каждую в Telegram и записывает в Google Таблицу.',
-    prices_title: 'Тарифы', prices_lead: 'Два пути: готовый тариф или сайт по частям.',
-    path1_t: 'Готовый тариф', path1_p: 'Всё включено, дешевле, чем по частям', path1_b: 'Тарифы ниже ↓',
-    path2_t: 'Собрать по частям', path2_p: 'В конструкторе, только то, что нужно', path2_b: 'Открыть конструктор →',
+    prices_title: 'Тарифы', prices_lead: 'Есть два варианта. Выберите свой.',
+    extras_title: 'Дополнительные функции для сайта',
+    plan_tip: (n) => `На ${n} $ выгоднее, чем по частям`, plan_tip_vip: (n) => `В подарок ИИ-агент на ${n} $`,
+    vs: { ask: 'Какой сайт нужен?', kinds: ['Лендинг', 'Сайт компании', 'Интернет-магазин'], or: 'или', best: 'Выгоднее', n: 'Вариант',
+      a: 'Готовый тариф', a_p: 'Функции уже внутри, доплачивать не нужно.', b: 'Собрать по частям', b_p: 'Каждую функцию выбираете и оплачиваете отдельно.',
+      gift: 'в подарок', total: 'Итого', diff: (n) => `Экономия ${n} $`, over: (n) => `Дороже на ${n} $`, a_b: (n) => `Выбрать ${n}`, b_b: 'Собрать самому',
+      f: { maps: 'Карточка на картах', gmaps: 'Отзывы с карт', insta: 'Лента Instagram', m3: 'Карты, отзывы, Instagram', pay: 'Онлайн-оплата', crm: 'CRM', sms: 'SMS клиентам', calc: 'Калькулятор', shop: 'Корзина и 3 системы оплаты', cabinet: 'Личный кабинет', bot: 'Telegram-бот', c3: 'CRM, SMS, калькулятор' } },
     pay_q: 'Как будете платить?', pay_full: 'Сразу 100%', pay_full_s: 'скидка 5%', pay_split: 'Частями 50 / 50', pay_split_s: 'без скидки',
     plan_more: 'Что входит', prices_note: 'Цены в долларах · оплата в сумах по курсу ЦБ',
     steps_title: 'Этапы нашей <i>совместной работы</i>',
-    steps: [['Знакомство', 'Рассказываете о бизнесе, подбираем тариф.', 'Цену и срок'], ['Бриф', 'Вместе решаем, что будет на сайте.', 'План сайта'], ['Договор и оплата', '100% со скидкой 5% или 50 / 50.', 'Фиксированную цену'], ['Разработка', 'Делаем сайт за 7, 14 или 30 дней.', 'Готовый сайт'], ['Правки', 'Дорабатываем по вашим замечаниям.', 'Сайт, как вы хотели'], ['Запуск', 'Подключаем домен и заявки в Telegram.', '30 дней гарантии']],
+    steps: [['Знакомство', 'Рассказываете о бизнесе, подбираем тариф.', 'Цену и срок'], ['Бриф', 'Вместе решаем, что будет на сайте.', 'План сайта'], ['Договор и оплата', '100% со скидкой 5% или 50 / 50.', 'Фиксированную цену'], ['Разработка', 'Делаем сайт за 7, 14 или 30 дней.', 'Готовый сайт'], ['Правки', 'Дорабатываем по вашим замечаниям.', 'Сайт, как вы хотели'], ['Запуск', 'Подключаем домен и заявки в Telegram.', '1 год гарантии']],
     cs_h: 'Оставьте заявку, <i>обсудим ваш сайт</i>',
     mk: { land: ['Студия красоты', 'Запишитесь онлайн', 'Записаться'], cat: ['Мебель на заказ', 'Каталог', 'Кухни', 'Шкафы', 'Диваны'], shop: ['Магазин', 'В корзину', 'Оплатить'] }
   });
   put('uz', {
+    v_h1: 'Sayt yaratamiz va Toshkent biznesini <i>avtomatlashtiramiz.</i>',
+    fm_e_name: 'Ismingizni yozing', fm_e_phone: 'Telefoningizni yozing', fm_e_contact: 'Telefon yoki Telegramni yozing',
+    bd_mode: (n) => `${n} tarifi bo‘yicha hisoblanmoqda.`, bd_mode_b: 'Qismlab yig‘ish',
+    bd_types: [['Landing / vizitka', 'Bitta sahifa: kimsiz, nima taklif qilasiz, ariza tugmasi.', '7 kun'], ['Kompaniya sayti', 'Bir nechta sahifa: xizmatlar, filtrli katalog, jamoa, savollar.', '14 kun'], ['Internet-do‘kon', 'Mahsulotlar katalogi, aksiyalar, sharhlar. Savat va to‘lov «Funksiyalar» bosqichida.', '30 kun']],
+    bd_pay_one: 'Bitta tizim narxga kiradi, har bir keyingisi — {n}', bd_pay_all: 'Uchala tizim ham narxga kiradi',
     types_p: 'Sayt turini tanlang va qanday ko‘rinishini ko‘ring.', nm_lead: 'lidlar', nm_ex: 'ekspertlar',
     fn: { src: ['Instagram', 'Google', 'Telegram'], url: 'saytingiz.uz', site: 'Saytingiz', btn: 'Ariza qoldirish', lead: 'Yangi ariza', who: 'Aziz, +998 90 *** ** 12', out: ['Telegram', 'Jadval', 'CRM'], cap: 'Sayt + arizalarni avtomatlashtirish' },
     works_h: '<span class="o">So‘nggi</span> <i>loyihalarimiz</i>',
@@ -948,17 +962,26 @@ I.ru.trust[1] = ['до 3', '', 'языков на сайте']; I.uz.trust[1] = 
     ind_h: 'Har qanday <i>biznes</i> uchun sayt qilamiz.',
     v_glue: '<i>LEADEX</i>dan 8 ta bonus',
     af_h: '<i>Avto</i>voronka', af_p: 'Arizalarni qo‘lda ishlash shart emas. Sayt har birini o‘zi Telegramga yuboradi va Google Jadvalga yozadi.',
-    prices_title: 'Tariflar', prices_lead: 'Ikki yo‘l: tayyor tarif yoki saytni qismlab yig‘ish.',
-    path1_t: 'Tayyor tarif', path1_p: 'Hammasi ichida, qismlab olgandan arzon', path1_b: 'Tariflar pastda ↓',
-    path2_t: 'Qismlab yig‘ish', path2_p: 'Konstruktorda, faqat keraklisi', path2_b: 'Konstruktorni ochish →',
+    prices_title: 'Tariflar', prices_lead: 'Ikki variant bor. O‘zingiznikini tanlang.',
+    extras_title: 'Sayt uchun qo‘shimcha funksiyalar',
+    plan_tip: (n) => `Qismlab olgandan ${n} $ arzon`, plan_tip_vip: (n) => `${n} $lik AI-agent sovg‘a`,
+    vs: { ask: 'Qanday sayt kerak?', kinds: ['Lending', 'Kompaniya sayti', 'Internet-do‘kon'], or: 'yoki', best: 'Foydaliroq', n: 'Variant',
+      a: 'Tayyor tarif', a_p: 'Funksiyalar ichida, qo‘shimcha to‘lov yo‘q.', b: 'Qismlab yig‘ish', b_p: 'Har bir funksiyani alohida tanlab, alohida to‘laysiz.',
+      gift: 'sovg‘a', total: 'Jami', diff: (n) => `${n} $ tejaysiz`, over: (n) => `${n} $ qimmatroq`, a_b: (n) => `${n}ni tanlash`, b_b: 'O‘zim yig‘aman',
+      f: { maps: 'Xaritalardagi kartochka', gmaps: 'Xaritadagi sharhlar', insta: 'Instagram lentasi', m3: 'Xarita, sharhlar, Instagram', pay: 'Onlayn to‘lov', crm: 'CRM', sms: 'Mijozlarga SMS', calc: 'Kalkulyator', shop: 'Savat va 3 ta to‘lov tizimi', cabinet: 'Shaxsiy kabinet', bot: 'Telegram-bot', c3: 'CRM, SMS, kalkulyator' } },
     pay_q: 'Qanday to‘laysiz?', pay_full: 'Birdaniga 100%', pay_full_s: '5% chegirma', pay_split: 'Bo‘lib 50 / 50', pay_split_s: 'chegirmasiz',
     plan_more: 'Nimalar kiradi', prices_note: 'Narxlar dollarda · to‘lov so‘mda, MB kursi bo‘yicha',
     steps_title: 'Birgalikdagi <i>ishimiz bosqichlari</i>',
-    steps: [['Tanishuv', 'Biznesingiz haqida aytasiz, tarif tanlaymiz.', 'Narx va muddat'], ['Brif', 'Saytda nima bo‘lishini birga hal qilamiz.', 'Sayt rejasi'], ['Shartnoma va to‘lov', '100% 5% chegirma bilan yoki 50 / 50.', 'Qat’iy narx'], ['Ishlab chiqish', 'Saytni 7, 14 yoki 30 kunda qilamiz.', 'Tayyor sayt'], ['Tuzatishlar', 'Izohlaringiz bo‘yicha qayta ishlaymiz.', 'Siz xohlagan sayt'], ['Ishga tushirish', 'Domen va Telegramga arizalarni ulaymiz.', '30 kun kafolat']],
+    steps: [['Tanishuv', 'Biznesingiz haqida aytasiz, tarif tanlaymiz.', 'Narx va muddat'], ['Brif', 'Saytda nima bo‘lishini birga hal qilamiz.', 'Sayt rejasi'], ['Shartnoma va to‘lov', '100% 5% chegirma bilan yoki 50 / 50.', 'Qat’iy narx'], ['Ishlab chiqish', 'Saytni 7, 14 yoki 30 kunda qilamiz.', 'Tayyor sayt'], ['Tuzatishlar', 'Izohlaringiz bo‘yicha qayta ishlaymiz.', 'Siz xohlagan sayt'], ['Ishga tushirish', 'Domen va Telegramga arizalarni ulaymiz.', '1 yil kafolat']],
     cs_h: 'Ariza qoldiring, <i>saytingizni muhokama qilamiz</i>',
     mk: { land: ['Go‘zallik studiyasi', 'Onlayn yoziling', 'Yozilish'], cat: ['Buyurtma mebel', 'Katalog', 'Oshxona', 'Shkaf', 'Divan'], shop: ['Do‘kon', 'Savatga', 'To‘lash'] }
   });
   put('en', {
+    v_h1: 'We build websites and automate <i>Tashkent businesses.</i>',
+    fm_e_name: 'Enter your name', fm_e_phone: 'Enter your phone number', fm_e_contact: 'Enter a phone number or Telegram',
+    bd_mode: (n) => `Priced on the ${n} plan.`, bd_mode_b: 'Go piece by piece',
+    bd_types: [['Landing / business card', 'One page: who you are, what you offer, a request button.', '7 days'], ['Company website', 'Several pages: services, a catalog with filters, team, FAQ.', '14 days'], ['Online store', 'Product catalog, offers, reviews. Cart and payments are in the “Features” step.', '30 days']],
+    bd_pay_one: 'One system is included, each next one is {n}', bd_pay_all: 'All three systems are included',
     types_p: 'Pick a type of site and see what it looks like.', nm_lead: 'leads', nm_ex: 'experts',
     fn: { src: ['Instagram', 'Google', 'Telegram'], url: 'your-site.uz', site: 'Your website', btn: 'Leave a request', lead: 'New lead', who: 'Aziz, +998 90 *** ** 12', out: ['Telegram', 'Sheet', 'CRM'], cap: 'Website + automated leads' },
     works_h: 'Our <span class="o">latest</span> <i>projects</i>',
@@ -966,13 +989,17 @@ I.ru.trust[1] = ['до 3', '', 'языков на сайте']; I.uz.trust[1] = 
     ind_h: 'We build websites for any <i>business.</i>',
     v_glue: '8 bonuses from <i>LEADEX</i>',
     af_h: '<i>Auto</i>-funnel', af_p: 'No need to handle leads by hand. The site sends each one to Telegram and logs it in Google Sheets automatically.',
-    prices_title: 'Pricing', prices_lead: 'Two ways: a ready-made plan or a site built piece by piece.',
-    path1_t: 'Ready-made plan', path1_p: 'Everything included, cheaper than piece by piece', path1_b: 'Plans below ↓',
-    path2_t: 'Build it piece by piece', path2_p: 'In the builder, only what you need', path2_b: 'Open the builder →',
+    prices_title: 'Pricing', prices_lead: 'You have two options. Pick yours.',
+    extras_title: 'Extra features for your site',
+    plan_tip: (n) => `$${n} cheaper than piece by piece`, plan_tip_vip: (n) => `AI agent worth $${n} for free`,
+    vs: { ask: 'What site do you need?', kinds: ['Landing page', 'Company site', 'Online store'], or: 'or', best: 'Better value', n: 'Option',
+      a: 'Ready-made plan', a_p: 'Features are already inside, nothing to add.', b: 'Piece by piece', b_p: 'You pick and pay for every feature separately.',
+      gift: 'free', total: 'Total', diff: (n) => `You save $${n}`, over: (n) => `$${n} more`, a_b: (n) => `Choose ${n}`, b_b: 'Build it myself',
+      f: { maps: 'Map listings', gmaps: 'Map reviews', insta: 'Instagram feed', m3: 'Maps, reviews, Instagram', pay: 'Online payment', crm: 'CRM', sms: 'Customer SMS', calc: 'Calculator', shop: 'Cart and 3 payment systems', cabinet: 'Customer account', bot: 'Telegram bot', c3: 'CRM, SMS, calculator' } },
     pay_q: 'How will you pay?', pay_full: 'Pay 100% upfront', pay_full_s: '5% off', pay_split: 'Split 50 / 50', pay_split_s: 'no discount',
     plan_more: 'What’s included', prices_note: 'Prices in US dollars · paid in UZS at the Central Bank rate',
     steps_title: 'How we <i>work together</i>',
-    steps: [['Intro', 'You tell us about your business, we pick a plan.', 'A price and timeline'], ['Brief', 'We decide together what goes on the site.', 'A site plan'], ['Contract and payment', '100% with 5% off, or 50 / 50.', 'A fixed price'], ['Development', 'We build the site in 7, 14 or 30 days.', 'A finished site'], ['Revisions', 'We refine it based on your feedback.', 'The site you wanted'], ['Launch', 'We connect the domain and leads to Telegram.', 'A 30-day guarantee']],
+    steps: [['Intro', 'You tell us about your business, we pick a plan.', 'A price and timeline'], ['Brief', 'We decide together what goes on the site.', 'A site plan'], ['Contract and payment', '100% with 5% off, or 50 / 50.', 'A fixed price'], ['Development', 'We build the site in 7, 14 or 30 days.', 'A finished site'], ['Revisions', 'We refine it based on your feedback.', 'The site you wanted'], ['Launch', 'We connect the domain and leads to Telegram.', 'A 1-year guarantee']],
     cs_h: 'Leave a request, <i>let’s talk about your site</i>',
     mk: { land: ['Beauty studio', 'Book online', 'Book now'], cat: ['Custom furniture', 'Catalog', 'Kitchens', 'Wardrobes', 'Sofas'], shop: ['Store', 'Add to cart', 'Pay'] }
   });
