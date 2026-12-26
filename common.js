@@ -223,7 +223,7 @@
   // Заявка уходит в Telegram и (если настроен Supabase, файл supabase.js) в базу — её видно в админке.
   // Считаем отправленной, если дошла хотя бы куда-то одна.
   const toTelegram = async (payload) => {
-    const r = await fetch(LEAD_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+    const r = await fetch(LEAD_URL, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
     if (!r.ok) throw new Error('HTTP ' + r.status);
   };
   const toBase = async (p) => {
@@ -232,15 +232,18 @@
     if (p.website) return; // бот-ловушка
     const cut = (v, n = 100) => String(v || '').trim().slice(0, n);
     const r = await fetch(S.url + '/rest/v1/leads', {
-      method: 'POST',
+      method: 'POST', keepalive: true,
       headers: { apikey: S.anon, Authorization: 'Bearer ' + S.anon, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
       body: JSON.stringify({ name: cut(p.name), contact: cut(p.contact), business: cut(p.business), need: cut(p.need), when: cut(p.when), pack: cut(p.pack, 20), lang: cut(p.lang, 5), page: cut(p.page, 300) })
     });
     if (!r.ok) throw new Error('HTTP ' + r.status);
   };
   async function sendLead(payload) {
-    const res = await Promise.allSettled([toTelegram(payload), toBase(payload)]);
-    if (!res.some((x) => x.status === 'fulfilled')) throw res[0].reason;
+    // Ждём первого, кто принял заявку: второй досылается в фоне (keepalive — даже если страницу закрыли).
+    await new Promise((ok, fail) => {
+      let left = 2;
+      [toTelegram(payload), toBase(payload)].forEach((p) => p.then(ok, (e) => { if (!--left) fail(e); }));
+    });
     try { localStorage.setItem('lx-sent', String(Date.now())); } catch (e) {}
     try { if (window.ym) window.ym(115437880, 'reachGoal', 'lead'); } catch (e) {} // цель «Заявка» в Яндекс.Метрике
   }
