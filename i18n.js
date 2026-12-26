@@ -925,6 +925,8 @@ I.ru.trust[1] = ['до 3', '', 'языков на сайте']; I.uz.trust[1] = 
   put('ru', {
     v_h1: 'Делаем сайты и автоматизируем <i>бизнесы Ташкента.</i>',
     fm_e_name: 'Напишите имя', fm_e_phone: 'Напишите телефон', fm_e_contact: 'Напишите телефон или Telegram',
+    bd_mode: (n) => `Считаем по тарифу ${n}.`, bd_mode_b: 'Собрать по частям',
+    bd_types: [['Лендинг / визитка', 'Одна страница: кто вы, что предлагаете, кнопка заявки.', '7 дней'], ['Сайт компании', 'Несколько страниц: услуги, каталог с фильтрами, команда, вопросы.', '14 дней'], ['Интернет-магазин', 'Каталог товаров, акции, отзывы. Корзина и оплата на шаге «Функции».', '30 дней']],
     bd_pay_one: 'Одна система входит в цену, каждая следующая — {n}', bd_pay_all: 'Все три системы входят в цену',
     types_p: 'Выберите тип сайта и посмотрите, как он выглядит.', nm_lead: 'лиды', nm_ex: 'эксперты',
     fn: { src: ['Instagram', 'Google', 'Telegram'], url: 'ваш-сайт.uz', site: 'Ваш сайт', btn: 'Оставить заявку', lead: 'Новая заявка', who: 'Азиз, +998 90 *** ** 12', out: ['Telegram', 'Таблица', 'CRM'], cap: 'Сайт + автоматизация заявок' },
@@ -950,6 +952,8 @@ I.ru.trust[1] = ['до 3', '', 'языков на сайте']; I.uz.trust[1] = 
   put('uz', {
     v_h1: 'Sayt yaratamiz va Toshkent biznesini <i>avtomatlashtiramiz.</i>',
     fm_e_name: 'Ismingizni yozing', fm_e_phone: 'Telefoningizni yozing', fm_e_contact: 'Telefon yoki Telegramni yozing',
+    bd_mode: (n) => `${n} tarifi bo‘yicha hisoblanmoqda.`, bd_mode_b: 'Qismlab yig‘ish',
+    bd_types: [['Landing / vizitka', 'Bitta sahifa: kimsiz, nima taklif qilasiz, ariza tugmasi.', '7 kun'], ['Kompaniya sayti', 'Bir nechta sahifa: xizmatlar, filtrli katalog, jamoa, savollar.', '14 kun'], ['Internet-do‘kon', 'Mahsulotlar katalogi, aksiyalar, sharhlar. Savat va to‘lov «Funksiyalar» bosqichida.', '30 kun']],
     bd_pay_one: 'Bitta tizim narxga kiradi, har bir keyingisi — {n}', bd_pay_all: 'Uchala tizim ham narxga kiradi',
     types_p: 'Sayt turini tanlang va qanday ko‘rinishini ko‘ring.', nm_lead: 'lidlar', nm_ex: 'ekspertlar',
     fn: { src: ['Instagram', 'Google', 'Telegram'], url: 'saytingiz.uz', site: 'Saytingiz', btn: 'Ariza qoldirish', lead: 'Yangi ariza', who: 'Aziz, +998 90 *** ** 12', out: ['Telegram', 'Jadval', 'CRM'], cap: 'Sayt + arizalarni avtomatlashtirish' },
@@ -975,6 +979,8 @@ I.ru.trust[1] = ['до 3', '', 'языков на сайте']; I.uz.trust[1] = 
   put('en', {
     v_h1: 'We build websites and automate <i>Tashkent businesses.</i>',
     fm_e_name: 'Enter your name', fm_e_phone: 'Enter your phone number', fm_e_contact: 'Enter a phone number or Telegram',
+    bd_mode: (n) => `Priced on the ${n} plan.`, bd_mode_b: 'Go piece by piece',
+    bd_types: [['Landing / business card', 'One page: who you are, what you offer, a request button.', '7 days'], ['Company website', 'Several pages: services, a catalog with filters, team, FAQ.', '14 days'], ['Online store', 'Product catalog, offers, reviews. Cart and payments are in the “Features” step.', '30 days']],
     bd_pay_one: 'One system is included, each next one is {n}', bd_pay_all: 'All three systems are included',
     types_p: 'Pick a type of site and see what it looks like.', nm_lead: 'leads', nm_ex: 'experts',
     fn: { src: ['Instagram', 'Google', 'Telegram'], url: 'your-site.uz', site: 'Your website', btn: 'Leave a request', lead: 'New lead', who: 'Aziz, +998 90 *** ** 12', out: ['Telegram', 'Sheet', 'CRM'], cap: 'Website + automated leads' },

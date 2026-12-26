@@ -8,6 +8,8 @@
   const $ = (id) => document.getElementById(id);
   const d = () => window.I18N[LX.lang()];
 
+  // По умолчанию сайт собирается по частям: цена типа + каждая функция отдельно (S.m = 0).
+  // «Перейти на тариф» включает S.m = 1: функции из inc и pay входят в цену.
   // Тип сайта = база тарифа. inc — что уже входит в тариф (отдельно не платится), pay — сколько систем оплаты входит
   const PR = window.LX_PRICE || { plan: {}, x: {} };
   const pr = (k, def) => (PR.x[k] != null ? PR.x[k] : def);
@@ -33,13 +35,14 @@
   const COLORS = ['#E01628', '#2563EB', '#16A34A', '#7C3AED', '#EA580C', '#1A1A1A'];
   const FONTS = ['var(--body)', 'var(--head)', 'var(--serif)'];
 
-  const S = { step: 0, t: 1, b: new Set(TYPES[1].blocks), c: 0, th: 0, f: 1, x: new Set(), dev: 'desk', sent: false, busy: false, err: '', bad: {}, name: '', phone: '', biz: '', ok: true };
+  const S = { m: 0, step: 0, t: 1, b: new Set(TYPES[1].blocks), c: 0, th: 0, f: 1, x: new Set(), dev: 'desk', sent: false, busy: false, err: '', bad: {}, name: '', phone: '', biz: '', ok: true };
 
   // ---------- сборка в адресе страницы ----------
   function readUrl() {
     const q = new URLSearchParams(location.search), t = TYPES.findIndex((x) => x.id === q.get('t'));
     if (t < 0) return;
     S.t = t;
+    S.m = q.get('m') === '1' ? 1 : 0;
     S.b = new Set(TYPES[t].blocks);
     if (q.get('b')) S.b = new Set(q.get('b').split('.').filter((b) => BLOCKS.includes(b)));
     S.c = Math.min(COLORS.length - 1, Math.max(0, +q.get('c') || 0));
@@ -48,7 +51,7 @@
     S.x = new Set((q.get('x') || '').split('.').filter((x) => x in X || PAYS.includes(x)));
     fixBlocks();
   }
-  const query = () => `?t=${TYPES[S.t].id}&b=${[...S.b].join('.')}&c=${S.c}&th=${S.th}&f=${S.f}${S.x.size ? '&x=' + [...S.x].join('.') : ''}`;
+  const query = () => `?t=${TYPES[S.t].id}&b=${[...S.b].join('.')}&c=${S.c}&th=${S.th}&f=${S.f}${S.m ? '&m=1' : ''}${S.x.size ? '&x=' + [...S.x].join('.') : ''}`;
   const syncUrl = () => { try { history.replaceState(null, '', location.pathname + query()); } catch (e) {} };
 
   // ---------- правила и цена ----------
@@ -62,18 +65,19 @@
       while (S.b.size > LAND_MAX && extra.length) S.b.delete(extra.pop());
     }
   }
-  const included = (k, t = S.t) => (PAYS.includes(k) ? false : TYPES[t].inc.includes(k));
-  const payCost = (t = S.t) => {
-    const n = PAYS.filter((p) => S.x.has(p)).length, extra = Math.max(0, n - TYPES[t].pay);
-    return extra ? (TYPES[t].pay ? PAYN * extra : PAY1 + PAYN * (extra - 1)) : 0;
+  const included = (k, t = S.t, m = S.m) => !!m && !PAYS.includes(k) && TYPES[t].inc.includes(k);
+  const payInc = (t = S.t, m = S.m) => (m ? TYPES[t].pay : 0); // сколько систем оплаты уже в цене
+  const payCost = (t = S.t, m = S.m) => {
+    const n = PAYS.filter((p) => S.x.has(p)).length, extra = Math.max(0, n - payInc(t, m));
+    return extra ? (payInc(t, m) ? PAYN * extra : PAY1 + PAYN * (extra - 1)) : 0;
   };
-  function price(t = S.t) {
-    let sum = TYPES[t].price + payCost(t), from = false;
-    for (const k in X) if (S.x.has(k) && !included(k, t)) { sum += X[k]; if (FROM.includes(k)) from = true; }
+  function price(t = S.t, m = S.m) {
+    let sum = TYPES[t].price + payCost(t, m), from = false;
+    for (const k in X) if (S.x.has(k) && !included(k, t, m)) { sum += X[k]; if (FROM.includes(k)) from = true; }
     return { sum, from };
   }
   // включено в превью: выбрано клиентом или входит в тип
-  const on = (k) => S.x.has(k) || included(k) || (PAYS.includes(k) && S.t === 2);
+  const on = (k) => S.x.has(k) || included(k) || (PAYS.includes(k) && payInc() >= PAYS.length);
   const money = (n) => (LX.lang() === 'en' ? `$${n}` : `${n} $`);
   const pdisc = (n) => Math.round(n * 0.95);
 
@@ -81,7 +85,7 @@
   function stepTypes(t) {
     return `<div class="bd-types">${t.bd_types.map(([h, p, days], i) => `
       <button type="button" class="bd-type" data-type="${i}" aria-pressed="${S.t === i}">
-        <span class="bd-ty-top"><b>${esc(h)}</b><i>${esc(TYPES[i].plan)}</i></span>
+        <span class="bd-ty-top"><b>${esc(h)}</b>${S.m ? `<i>${esc(TYPES[i].plan)}</i>` : ''}</span>
         <span class="bd-ty-p">${esc(p)}</span>
         <span class="bd-ty-m"><strong>${esc(t.bd_from + money(TYPES[i].price))}</strong><small>${esc(days)}</small></span>
       </button>`).join('')}</div>`;
@@ -105,9 +109,9 @@
   function stepExtras(t) {
     const row = (k) => {
       if (k === 'pay') {
-        const c = payCost(), inc = TYPES[S.t].pay;
+        const c = payCost(), inc = payInc();
         return `<div class="bd-pay"><div class="bd-pay-h"><span><b>${esc(t.bd_pay)}</b><small>${esc(inc >= PAYS.length ? t.bd_pay_all : inc ? t.bd_pay_one.replace('{n}', money(PAYN)) : payText(t.bd_pay_sub))}</small></span><em>${c ? '+' + esc(money(c)) : inc ? esc(t.bd_inc) : ''}</em></div>
-          <div class="bd-pay-o">${PAYS.map((p) => `<label><input type="checkbox" data-x="${p}"${on(p) ? ' checked' : ''}${S.t === 2 ? ' disabled' : ''}><span>${PAY_NAMES[p]}</span></label>`).join('')}</div></div>`;
+          <div class="bd-pay-o">${PAYS.map((p) => `<label><input type="checkbox" data-x="${p}"${on(p) ? ' checked' : ''}${inc >= PAYS.length ? ' disabled' : ''}><span>${PAY_NAMES[p]}</span></label>`).join('')}</div></div>`;
       }
       const inc = included(k), [n, sub] = t.bd_x[k];
       return `<label class="bd-opt bd-x"><input type="checkbox" data-x="${k}"${on(k) ? ' checked' : ''}${inc ? ' disabled' : ''}>
@@ -175,11 +179,15 @@
   function summary(t) {
     const p = price(), T = TYPES[S.t];
     let better = '';
-    for (let i = S.t + 1; i < TYPES.length && !better; i++) {
-      const q = price(i);
-      if (q.sum < p.sum) better = `<p class="bd-better">${esc(t.bd_better(TYPES[i].plan, q.sum, p.sum - q.sum))} <button type="button" class="bd-link" data-up="${i}">${esc(t.bd_switch(TYPES[i].plan))}</button></p>`;
+    // Самый выгодный тариф: свой или старше, если с теми же функциями он дешевле сборки по частям
+    let best = null;
+    for (let i = S.t + S.m; i < TYPES.length; i++) { const q = price(i, 1); if (q.sum < p.sum && (!best || q.sum < best.sum)) best = { i, sum: q.sum }; }
+    if (best) {
+      const i = best.i, q = best;
+      better = `<p class="bd-better">${esc(t.bd_better(TYPES[i].plan, q.sum, p.sum - q.sum))} <button type="button" class="bd-link" data-up="${i}">${esc(t.bd_switch(TYPES[i].plan))}</button></p>`;
     }
-    if (!better && p.sum >= VIP) better = `<p class="bd-better">${esc(t.bd_vip)}</p>`;
+    if (S.m) better = `<p class="bd-better">${esc(t.bd_mode(T.plan))} <button type="button" class="bd-link" data-parts>${esc(t.bd_mode_b)}</button></p>` + better;
+    if (!best && p.sum >= VIP) better = `<p class="bd-better">${esc(t.bd_vip)}</p>`;
     const bg = BACKGROUND.filter((k) => on(k));
     return `<div class="bd-sum-row"><div><small>${esc(t.bd_total)}</small><b class="bd-price">${p.from ? `<span>${esc(t.bd_from)}</span>` : '≈ '}${esc(money(p.sum))}</b></div>
       <div class="bd-sum-meta"><span>${esc(t.bd_days(T.days))}</span><span>${esc(t.bd_disc(pdisc(p.sum)))}</span></div></div>
@@ -234,7 +242,8 @@
     const ty = e.target.closest('[data-type]');
     if (ty) { S.t = +ty.dataset.type; S.b = new Set(TYPES[S.t].blocks); fixBlocks(); refresh(); return; }
     const up = e.target.closest('[data-up]');
-    if (up) { S.t = +up.dataset.up; fixBlocks(); refresh(); return; }
+    if (up) { S.m = 1; S.t = +up.dataset.up; fixBlocks(); refresh(); return; }
+    if (e.target.closest('[data-parts]')) { S.m = 0; refresh(); return; }
     const dv = e.target.closest('[data-dev]');
     if (dv) { S.dev = dv.dataset.dev; render(); }
   });
@@ -282,7 +291,7 @@
         need: need.slice(0, 100), extras: extras.slice(0, 400),
         business: S.biz.trim().slice(0, 100),
         when: ('Доп.: ' + extras).slice(0, 100),
-        pack: TYPES[S.t].plan,
+        pack: S.m ? TYPES[S.t].plan : 'По частям',
         name: name.slice(0, 100), contact: phone.slice(0, 100), lang: LX.lang(),
         page: (location.origin + location.pathname + query()).slice(0, 300), website: ''
       });
