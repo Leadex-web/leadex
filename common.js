@@ -222,9 +222,25 @@
   const sentRecently = () => { let last = 0; try { last = +localStorage.getItem('lx-sent') || 0; } catch (e) {} return Date.now() - last < 60000; };
   // Заявка уходит в Telegram и (если настроен Supabase, файл supabase.js) в базу — её видно в админке.
   // Считаем отправленной, если дошла хотя бы куда-то одна.
+  // Не ответил или ошибка сервера — пробуем ещё 3 раза; если страницу закрыли в паузе, отправляем последний раз вдогонку.
+  const RETRY = [1000, 3000, 8000];
+  const postLead = (payload, signal) => fetch(LEAD_URL, { method: 'POST', keepalive: true, signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
   const toTelegram = async (payload) => {
-    const r = await fetch(LEAD_URL, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-    if (!r.ok) throw new Error('HTTP ' + r.status);
+    for (let i = 0; ; i++) {
+      const c = new AbortController(), timer = setTimeout(() => c.abort(), 12000);
+      let err, again = true;
+      try {
+        const r = await postLead(payload, c.signal);
+        if (r.ok) return;
+        err = new Error('HTTP ' + r.status);
+        again = r.status >= 500 || r.status === 429; // остальные ошибки повтор не исправит
+      } catch (e) { err = e; } finally { clearTimeout(timer); }
+      if (!again || i >= RETRY.length) throw err;
+      const last = () => { postLead(payload).catch(() => {}); };
+      addEventListener('pagehide', last, { once: true });
+      await new Promise((r) => setTimeout(r, RETRY[i]));
+      removeEventListener('pagehide', last);
+    }
   };
   const toBase = async (p) => {
     const S = window.LX_SUPA || {};
