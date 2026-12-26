@@ -732,7 +732,14 @@ a.it:hover{border-color:var(--acc);transform:translateY(-3px);color:var(--ink)}
   .it{min-height:112px;padding:16px}
   .pj-shot{border-radius:14px}
   .pj-about{font-size:15.5px}
-  .pj-btns{margin-top:24px}
+  /* телефон: «Смотреть сайт» стоит в одной строке с названием проекта, адрес сайта — под описанием */
+  .pj-info{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center}
+  .pj-meta,.pj-about,.pj-url{grid-column:1/-1}
+  .pj-info h3{grid-area:2/1;font-size:clamp(21px,6vw,28px)}
+  .pj-btns{display:contents}
+  .pj-btns .btn{grid-area:2/2;min-height:44px;padding:0 15px;gap:6px;font-size:14px;white-space:nowrap}
+  .pj-about{margin-top:14px}
+  .pj-url{justify-self:start;margin-top:18px}
   .ty-tabs{margin:0 -18px;padding:0 18px 4px}
   .ty-tabs b{font-size:15px}
   .bw-bar{height:30px}
