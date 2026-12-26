@@ -923,7 +923,7 @@ I.ru.trust[1] = ['до 3', '', 'языков на сайте']; I.uz.trust[1] = 
   const I = window.I18N;
   const put = (l, o) => Object.assign(I[l], o);
   put('ru', {
-    v_h1: 'Делаем сайты, которые <i>приводят заявки.</i>',
+    v_h1: 'Делаем сайты и автоматизируем <i>бизнесы Ташкента.</i>',
     fm_e_name: 'Напишите имя', fm_e_phone: 'Напишите телефон', fm_e_contact: 'Напишите телефон или Telegram',
     bd_pay_one: 'Одна система входит в цену, каждая следующая — {n}', bd_pay_all: 'Все три системы входят в цену',
     types_p: 'Выберите тип сайта и посмотрите, как он выглядит.', nm_lead: 'лиды', nm_ex: 'эксперты',
@@ -944,7 +944,7 @@ I.ru.trust[1] = ['до 3', '', 'языков на сайте']; I.uz.trust[1] = 
     mk: { land: ['Студия красоты', 'Запишитесь онлайн', 'Записаться'], cat: ['Мебель на заказ', 'Каталог', 'Кухни', 'Шкафы', 'Диваны'], shop: ['Магазин', 'В корзину', 'Оплатить'] }
   });
   put('uz', {
-    v_h1: 'Ariza <i>olib keladigan</i> saytlar qilamiz.',
+    v_h1: 'Sayt yaratamiz va Toshkent biznesini <i>avtomatlashtiramiz.</i>',
     fm_e_name: 'Ismingizni yozing', fm_e_phone: 'Telefoningizni yozing', fm_e_contact: 'Telefon yoki Telegramni yozing',
     bd_pay_one: 'Bitta tizim narxga kiradi, har bir keyingisi — {n}', bd_pay_all: 'Uchala tizim ham narxga kiradi',
     types_p: 'Sayt turini tanlang va qanday ko‘rinishini ko‘ring.', nm_lead: 'lidlar', nm_ex: 'ekspertlar',
@@ -965,7 +965,7 @@ I.ru.trust[1] = ['до 3', '', 'языков на сайте']; I.uz.trust[1] = 
     mk: { land: ['Go‘zallik studiyasi', 'Onlayn yoziling', 'Yozilish'], cat: ['Buyurtma mebel', 'Katalog', 'Oshxona', 'Shkaf', 'Divan'], shop: ['Do‘kon', 'Savatga', 'To‘lash'] }
   });
   put('en', {
-    v_h1: 'We build websites that <i>bring in leads.</i>',
+    v_h1: 'We build websites and automate <i>Tashkent businesses.</i>',
     fm_e_name: 'Enter your name', fm_e_phone: 'Enter your phone number', fm_e_contact: 'Enter a phone number or Telegram',
     bd_pay_one: 'One system is included, each next one is {n}', bd_pay_all: 'All three systems are included',
     types_p: 'Pick a type of site and see what it looks like.', nm_lead: 'leads', nm_ex: 'experts',

@@ -81,7 +81,7 @@ h1 i{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 /* ===== Первый экран ===== */
 .hero{padding-top:72px;padding-bottom:40px}
 .hero-g{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
-.hero h1{margin:22px 0 24px;font:800 clamp(44px,5.4vw,76px)/1.02 var(--head);letter-spacing:-.035em}
+.hero h1{margin:22px 0 24px;font:800 clamp(44px,4.5vw,58px)/1.05 var(--head);letter-spacing:-.035em}
 .hero h1 i{font-size:1.08em;line-height:1}
 .lead{margin:0 0 34px;font-size:19px;line-height:1.55;color:var(--soft);max-width:540px}
 .actions{display:flex;gap:12px;flex-wrap:wrap}
@@ -794,7 +794,7 @@ a.it:hover{border-color:var(--acc);transform:translateY(-3px);color:var(--ink)}
   .hero-g{display:flex;flex-direction:column;align-items:flex-start;gap:0}
   .hero-g .devices{order:1;margin:20px auto 34px}
   .hero-g .lead{margin:16px 0 22px}.hero-g .fnl{order:3;margin-top:36px}.hero-g .trust{order:4;width:100%}
-  .hero h1{margin-bottom:0}
+  .hero h1{margin-bottom:0;font-size:clamp(30px,10.4vw,60px)}
   .hero-line{display:none}
   .devices::before{content:'';position:absolute;top:-4%;bottom:-8%;left:34%;aspect-ratio:.6;background:var(--ink);clip-path:polygon(66.67% 0,100% 0,33.33% 100%,0 100%)}
   .duo-t{order:0}.duo>.lf{order:1}
