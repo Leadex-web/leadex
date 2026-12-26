@@ -862,7 +862,7 @@ Object.assign(window.I18N.en, {
   const I = window.I18N;
   const put = (l, o) => Object.assign(I[l], o);
   put('ru', {
-    v_lead: 'Эксперты по лидам и воронкам. Каждая заявка приходит в ваш Telegram.',
+    v_lead: 'Эксперты по лидам и воронкам. Каждая заявка приходит в Telegram.',
     works_hint: 'Сайты, которые мы запустили недавно. Откройте кейс, покажем, что сделали.',
     pj_open: 'Открыть сайт',
     types_p: 'Выберите тип сайта и посмотрите пример из наших работ.', types_case: 'Смотреть кейс',
@@ -875,7 +875,7 @@ Object.assign(window.I18N.en, {
     foot_ch: 'Telegram-канал', foot_city: 'Ташкент'
   });
   put('uz', {
-    v_lead: 'Lidlar va voronkalar bo‘yicha ekspertlar. Har bir ariza Telegramingizga keladi.',
+    v_lead: 'Lidlar va voronkalar bo‘yicha ekspertlar. Har bir ariza Telegramga keladi.',
     works_hint: 'Yaqinda ishga tushirgan saytlarimiz. Keysni oching, nima qilganimizni ko‘rsatamiz.',
     pj_open: 'Saytni ochish',
     types_p: 'Sayt turini tanlang va ishlarimizdan namuna ko‘ring.', types_case: 'Keysni ko‘rish',
@@ -888,7 +888,7 @@ Object.assign(window.I18N.en, {
     foot_ch: 'Telegram-kanal', foot_city: 'Toshkent'
   });
   put('en', {
-    v_lead: 'Experts in leads and funnels. Every lead goes straight to your Telegram.',
+    v_lead: 'Experts in leads and funnels. Every lead goes straight to Telegram.',
     works_hint: 'Websites we launched recently. Open a case to see what we did.',
     pj_open: 'Open the site',
     types_p: 'Pick a type of site and see an example from our work.', types_case: 'View the case',
