@@ -43,5 +43,18 @@ window.WORKS = [
       uz: [['Diffuzorlar katalogi', 'Maydon bo‘yicha filtr, narx bo‘yicha saralash'], ['Hidlar katalogi', 'Turi bo‘yicha filtr, har bir hidning notalari'], ['Arizalar Telegramda', 'Forma kompaniya bilan chatni darhol ochadi'], ['Ikki til: RU va UZ', 'Bir tugma bilan almashtirish'], ['Narxlar va shartlar', 'Qurilmalar, xizmat, yangi mijozlarga chegirma'], ['Telefon uchun versiya', 'Mobil qurilmadan tanlash va buyurtma berish qulay']],
       en: [['Diffuser catalog', 'Filter by room size, sort by price'], ['Fragrance catalog', 'Filter by type, notes for every scent'], ['Leads in Telegram', 'The form opens a chat with the company'], ['Two languages: RU and UZ', 'Switch with one button'], ['Prices and terms', 'Devices, service, new-client discount'], ['Mobile version', 'Easy to choose and order from a phone']]
     }
+  },
+  {
+    id: 'alaska-nails', url: 'https://leadex.uz/alaskanails/',
+    logo: { name: 'ALASKAnails', glow: '#9fb8d0' },
+    cover: '', shot: 'img/alaska-main.webp', phones: [],
+    ru: { name: 'ALASKAnails', niche: 'Мастер маникюра', about: 'Анастасия — мастер маникюра из Алмалыка, призёр международного чемпионата. На сайте живые работы, прайс и подбор цвета, формы и длины ногтей.' },
+    uz: { name: 'ALASKAnails', niche: 'Manikyur ustasi', about: 'Anastasiya — olmaliqlik manikyur ustasi, xalqaro chempionat sovrindori. Saytda haqiqiy ishlar, narxlar hamda tirnoq rangi, shakli va uzunligini tanlash bor.' },
+    en: { name: 'ALASKAnails', niche: 'Nail artist', about: 'Anastasia is a nail artist in Almalyk and an international championship prize winner. The site has real work, prices and a tool to try nail color, shape and length.' },
+    done: {
+      ru: [['Подбор маникюра', 'Цвет, форма и длина сразу видны на ногтях'], ['Живые работы', 'Настоящие фото мастера'], ['Прайс', 'Маникюр, наращивание, педикюр, дизайн'], ['Запись в Telegram', 'Сообщение с данными уже готово'], ['Три языка: RU, UZ, EN', 'Переключение одной кнопкой']],
+      uz: [['Manikyur tanlash', 'Rang, shakl va uzunlik darhol tirnoqda ko‘rinadi'], ['Haqiqiy ishlar', 'Ustaning haqiqiy suratlari'], ['Narxlar', 'Manikyur, uzaytirish, pedikyur, dizayn'], ['Telegram orqali yozilish', 'Ma’lumotlar bilan xabar tayyor'], ['Uchta til: RU, UZ, EN', 'Bir tugma bilan almashtirish']],
+      en: [['Nail try-on', 'Color, shape and length show on the nails right away'], ['Real work', 'The artist’s own photos'], ['Prices', 'Manicure, extensions, pedicure, design'], ['Booking in Telegram', 'The message is filled in for you'], ['Three languages: RU, UZ, EN', 'Switch with one button']]
+    }
   }
 ];
