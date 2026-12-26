@@ -498,8 +498,6 @@ html.lenis{scroll-behavior:auto}
 .pj-info h3{margin:0;font:800 clamp(28px,3vw,40px)/1.08 var(--head);letter-spacing:-.03em}
 .pj-about{margin:18px 0 0;max-width:34em;font-size:16.5px;line-height:1.65;color:var(--soft)}
 .pj-btns{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:30px}
-.pj-url{font:500 14px var(--mono);color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:2px;transition:color .2s,border-color .2s}
-.pj-url:hover{color:var(--acc);border-color:var(--acc)}
 
 /* ===== Какие сайты мы делаем ===== */
 .ty{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:48px;align-items:start}
@@ -677,6 +675,14 @@ a.it:hover{border-color:var(--acc);transform:translateY(-3px);color:var(--ink)}
   .ty-info{margin-top:0}
 }
 /* ===== Телефон ===== */
+/* телефон и планшет (в том числе iPad горизонтально): «Смотреть сайт» стоит в одной строке с названием проекта */
+@media (max-width:1000px),(hover:none) and (pointer:coarse){
+  .pj-info{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center}
+  .pj-meta,.pj-about{grid-column:1/-1}
+  .pj-info h3{grid-area:2/1}
+  .pj-btns{display:contents}
+  .pj-btns .btn{grid-area:2/2;min-height:44px;padding:0 20px;font-size:15px;white-space:nowrap}
+}
 @media (max-width:700px){
   .wrap{padding-left:18px;padding-right:18px}
   .header .wrap{height:64px}
@@ -732,14 +738,9 @@ a.it:hover{border-color:var(--acc);transform:translateY(-3px);color:var(--ink)}
   .it{min-height:112px;padding:16px}
   .pj-shot{border-radius:14px}
   .pj-about{font-size:15.5px}
-  /* телефон: «Смотреть сайт» стоит в одной строке с названием проекта, адрес сайта — под описанием */
-  .pj-info{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center}
-  .pj-meta,.pj-about,.pj-url{grid-column:1/-1}
-  .pj-info h3{grid-area:2/1;font-size:clamp(21px,6vw,28px)}
-  .pj-btns{display:contents}
-  .pj-btns .btn{grid-area:2/2;min-height:44px;padding:0 15px;gap:6px;font-size:14px;white-space:nowrap}
+  .pj-info h3{font-size:clamp(21px,6vw,28px)}
+  .pj-btns .btn{padding:0 15px;gap:6px;font-size:14px}
   .pj-about{margin-top:14px}
-  .pj-url{justify-self:start;margin-top:18px}
   .ty-tabs{margin:0 -18px;padding:0 18px 4px}
   .ty-tabs b{font-size:15px}
   .bw-bar{height:30px}
