@@ -78,7 +78,7 @@
           <p class="pj-meta"><b>0${i + 1}</b><span aria-hidden="true"></span>${esc(x.niche)}</p>
           <h3>${esc(x.name)}</h3>
           <p class="pj-about">${esc(x.about || '')}</p>
-          <div class="pj-btns"><a class="btn btn-acc" href="${href}"${ext}>${esc(d.sc_case)} <span aria-hidden="true">↗</span></a>${w.url ? LX.link(w.url, `${esc(/github\.io/.test(w.url) ? d.pj_open : host(w.url))} <span aria-hidden="true">↗</span>`, 'pj-url') : ''}</div>
+          <div class="pj-btns"><a class="btn btn-acc" href="${href}"${ext}>${esc(d.sc_case)} <span aria-hidden="true">↗</span></a></div>
         </div>
       </li>`;
     }).join('');
